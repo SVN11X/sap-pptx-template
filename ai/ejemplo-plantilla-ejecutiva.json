@@ -1,0 +1,406 @@
+{
+  "titulo_presentacion": "Modernización a SAP S/4HANA Cloud y SAP BTP con arquitectura Clean Core",
+  "modo_uso": "propuesta_ejecutiva",
+  "organizacion_autora": "",
+  "pie_marca": "Modernización SAP S/4HANA y SAP BTP | Evaluación ejecutiva 2026",
+  "tesis_central": "¿Es viable modernizar hacia SAP S/4HANA Cloud y SAP BTP sin cortes operativos y recuperar la inversión en menos de 9 meses?",
+  "fecha_estimacion": "Diciembre 2026",
+  "creditos_incluidos": true,
+  "transiciones": {"modo": "morph_y_fade", "animaciones_progresivas": true},
+  "capitulos": [
+    {"titulo": "Impacto", "resumen": "Qué gana el negocio y con qué evidencia medible", "icono": "kpi-corporate-performance"},
+    {"titulo": "Arquitectura y Seguridad", "resumen": "Cómo opera Clean Core y cómo se protege cada capa", "icono": "s4hana"},
+    {"titulo": "FinOps y Alcance", "resumen": "Cuánto cuesta, qué entra primero y qué riesgos acotamos", "icono": "currency"},
+    {"titulo": "Plan y Decisiones", "resumen": "Cómo llegamos en 16 semanas y qué aprobar hoy", "icono": "flag"}
+  ],
+  "laminas": [
+    {
+      "tipo": "portada",
+      "etiqueta": "Propuesta ejecutiva",
+      "titulo": "Modernización a\nSAP S/4HANA Cloud y SAP BTP",
+      "subtitulo": "Arquitectura Clean Core, menor TCO operativo y seguridad por capas.",
+      "notas": "APERTURA (30 s): presenta el propósito del comité en una frase y anuncia las tres decisiones del cierre. ESCENARIO: el comité necesita saber si modernizar con Clean Core es viable sin cortes. DICCIONARIO: si el proyecto incluye co-branding, coloca tu logotipo primero y luego el de SAP con el mismo peso visual."
+    },
+    {
+      "tipo": "agenda",
+      "titular": "Cuatro capítulos responden si conviene modernizar [[sin cortes]]",
+      "notas": "AGENDA: 15 minutos para los cuatro capítulos y 10 minutos para el anexo de respaldos Q&A. Se genera desde 'capitulos', por lo que coincide con los separadores."
+    },
+    {"tipo": "portadilla_capitulo", "capitulo": 1, "notas": "SEPARADOR 1: abrimos con el impacto medido antes de entrar al detalle de arquitectura SAP."},
+    {
+      "tipo": "kpi_heroe",
+      "capitulo": 1,
+      "subtema": "Resumen ejecutivo",
+      "titular": "Clean Core reduce [[34 % el TCO]] y acelera [[2.8x]] entregas",
+      "pregunta": "¿Es viable modernizar hacia **SAP S/4HANA Cloud** y **SAP BTP** sin cortes y recuperar la inversión en **menos de 9 meses**?",
+      "kpis": [
+        {"valor": "-34 %", "etiqueta": "Gasto operativo mensual", "evidencia": "De **USD 18,400** a **USD 12,150/mes** en piloto", "color": "verde"},
+        {"valor": "2.8x", "etiqueta": "Entregas más rápidas", "evidencia": "De **14 días** a **5 días** al desacoplar extensiones", "color": "azul"},
+        {"valor": "99.95 %", "etiqueta": "Disponibilidad objetivo", "evidencia": "Operación gestionada con **monitoreo continuo**", "color": "oscuro"}
+      ],
+      "notas": "GUION (30 s): tres cifras ancla con su comparación. ESCENARIO: ancla el cierre financiero mensual o la aprobación de órdenes de venta. DICCIONARIO: EJEMPLO A PERSONALIZAR con estimación real de SAP Discovery Center. 18,400 - 12,150 = 6,250 USD/mes = 33.97 %, redondeado a 34 %. 14 / 5 = 2.8x. Validar SLAs contractuales en sap.com/about/trust-center."
+    },
+    {
+      "tipo": "concepto_visual",
+      "capitulo": 1,
+      "subtema": "Escenario actual",
+      "titular": "El [[código Z acoplado]] frena actualizaciones y eleva costos",
+      "etiqueta_rail": "IMPLICACIONES",
+      "visual": {
+        "tabla": {
+          "encabezados": ["Sistema actual", "Estado As-Is", "Objetivo To-Be"],
+          "anchos": [0.27, 0.36, 0.37],
+          "filas": [
+            ["ERP con código Z", "Personalizaciones en el núcleo frenan **upgrades**.", "Extensiones **side-by-side** en **SAP BTP**."],
+            ["Interfaces manuales", "Batch y scripts exigen **11 h/sem** de soporte.", "APIs **OData** y eventos en **Integration Suite**."],
+            ["Infraestructura fija", "Gasto fijo de **USD 18,400/mes** con ociosidad.", "Créditos **BTPEA** elásticos (**-34 %** TCO)."],
+            ["Accesos y operación", "Claves dispersas y alertas sin trazabilidad.", "**SSO federado** y monitoreo **SAP Cloud ALM**."]
+          ]
+        }
+      },
+      "pasos": [
+        {"titulo": "Código Z en el núcleo", "detalle": "Cada actualización exige **semanas de pruebas**."},
+        {"titulo": "Interfaces manuales", "detalle": "**11 h por semana** en monitoreo operativo."},
+        {"titulo": "Infraestructura fija", "detalle": "**USD 18,400/mes** con capacidad ociosa."}
+      ],
+      "hallazgo": "El freno no es el negocio, es mantener personalizaciones dentro del núcleo ERP.",
+      "notas": "ESCENARIO ACTUAL: tabla nativa SAP Horizon comparando los cuatro sistemas actuales (As-Is) frente al objetivo Clean Core (To-Be). EJEMPLO A PERSONALIZAR."
+    },
+    {"tipo": "portadilla_capitulo", "capitulo": 2, "notas": "SEPARADOR 2: gama SAP Blue / Navy Horizon para arquitectura Clean Core en SAP BTP."},
+    {
+      "tipo": "arquitectura",
+      "capitulo": 2,
+      "subtema": "Arquitectura",
+      "titular": "Clean Core en SAP BTP reduce [[73 % la carga operativa]]",
+      "metrica": {
+        "valor": "-73 %",
+        "etiqueta": "Carga operativa semanal",
+        "evidencia": "De **11 h** a **3 h** por semana."
+      },
+      "zonas": [
+        {
+          "titulo": "01 Experiencia",
+          "servicios": [
+            {"servicio": "SAP Build Work Zone", "funcion": "Portal por rol", "icon_type": "core", "icon_id": "sap-build-work-zone"},
+            {"servicio": "SAP Build Process Automation", "funcion": "Flujos y aprobaciones", "icon_type": "core", "icon_id": "sap-build-process-automation"}
+          ]
+        },
+        {
+          "titulo": "02 Integración",
+          "servicios": [
+            {"servicio": "SAP Integration Suite", "funcion": "APIs y eventos", "icon_type": "core", "icon_id": "sap-integration-suite"},
+            {"servicio": "Cloud Foundry", "funcion": "Apps SAP CAP", "icon_type": "core", "icon_id": "sap-btp-cloud-foundry-runtime"}
+          ]
+        },
+        {
+          "titulo": "03 Datos e IA",
+          "servicios": [
+            {"servicio": "SAP HANA Cloud", "funcion": "Base multimodelo", "icon_type": "core", "icon_id": "sap-hana-cloud"},
+            {"servicio": "SAP AI Core", "funcion": "IA empresarial", "icon_type": "core", "icon_id": "sap-ai-core"}
+          ]
+        }
+      ],
+      "resumen": "Extiende procesos **fuera del núcleo** sin bloquear actualizaciones **ERP**.",
+      "respaldos": ["R4", "R5", "R6"],
+      "notas": "POSTURA TÉCNICA: cada zona usa iconos oficiales SAP BTP Solution Diagrams (grupo homogéneo core). El 73 % refleja bajar la operación manual de 11 h a 3 h por semana (8 / 11 = 72.7 %). DICCIONARIO: conectividad segura hacia el núcleo mediante Cloud Connector o APIs OData liberadas."
+    },
+    {
+      "tipo": "antes_despues",
+      "capitulo": 2,
+      "subtema": "Comparativa",
+      "titular": "Clean Core sustituye código invasivo por [[extensiones desacopladas]]",
+      "criterios": [
+        {"criterio": "Actualizaciones", "actual": "**6 semanas** por código Z", "propuesta": "**APIs liberadas** y pruebas automatizadas", "delta": "Sin cortes", "delta_color": "azul"},
+        {"criterio": "Operación diaria", "actual": "**11 h semanales** manuales", "propuesta": "**3 h** con **SAP Cloud ALM**", "delta": "-73 % horas"},
+        {"criterio": "Seguridad", "actual": "Claves fijas dispersas", "propuesta": "**SSO federado** y bóveda rotada", "delta": "Auditoría activa", "delta_color": "azul"},
+        {"criterio": "Control del gasto", "actual": "Capacidad fija anual", "propuesta": "Créditos **BTPEA** elásticos", "delta": "-34 % mensual"}
+      ],
+      "notas": "COMPARATIVA: izquierda situación actual en Grey 1 (#F5F6F7), derecha propuesta SAP Clean Core con badges semánticos accesibles."
+    },
+    {
+      "tipo": "capas",
+      "capitulo": 2,
+      "subtema": "Seguridad",
+      "titular": "Cuatro capas blindan [[identidad, red, secretos]] y trazabilidad",
+      "etiqueta_contexto": "DEFENSA POR CAPAS",
+      "contexto_titulo": "Protección continua sin fricción.",
+      "contexto_detalle": "Servicios gestionados en **SAP BTP** aseguran cada capa crítica.",
+      "capas": [
+        {"titulo": "Identidad y Acceso", "icon_type": "core", "icon_id": "identity-authentication", "detalle": "SSO federado con **Identity Authentication** y **mínimo privilegio**."},
+        {"titulo": "Red y Conectividad", "icon_type": "core", "icon_id": "sap-private-link-service", "detalle": "Tráfico privado sin Internet público con **SAP Private Link**."},
+        {"titulo": "Secretos y Llaves", "icon_type": "core", "icon_id": "sap-credential-store", "detalle": "Llaves y credenciales rotadas en **SAP Credential Store**."},
+        {"titulo": "Observabilidad", "icon_type": "core", "icon_id": "cloud-logging", "detalle": "Logs centralizados en **SAP Cloud Logging** y alertas activas."}
+      ],
+      "respaldos": ["R1"],
+      "notas": "CONTROLES TÉCNICOS: SAP Cloud Identity Services (IAS/IPS), SAP Private Link Service, Cloud Connector, SAP Credential Store, SAP Audit Log Service, SAP Cloud Logging y SAP Cloud ALM. Detalle ampliado en R1."
+    },
+    {"tipo": "portadilla_capitulo", "capitulo": 3, "notas": "SEPARADOR 3: retorno financiero, alcance por olas y mitigación de riesgos."},
+    {
+      "tipo": "caso_financiero",
+      "capitulo": 3,
+      "subtema": "Caso financiero",
+      "titular": "Ahorro de [[USD 6,250]] mensuales recupera inversión en [[8 meses]]",
+      "moneda": "USD",
+      "titulo_grafico": "Gasto mensual (USD por mes)",
+      "actual": {"etiqueta": "Operación actual", "valor": 18400},
+      "propuesta": {"etiqueta": "SAP Cloud + BTP", "valor": 12150},
+      "inversion_inicial": 50000,
+      "palancas": [
+        "Consolidar **servidores** y **código Z**",
+        "Créditos **BTPEA** sobre consumo real",
+        "Alertas al **50, 80 y 100 %**"
+      ],
+      "respaldos": ["R2"],
+      "notas": "FINOPS: EJEMPLO A PERSONALIZAR con factura real y SAP Discovery Center Estimator (discovery-center.cloud.sap/estimator). Aritmética verificada: 18,400 - 12,150 = 6,250 USD/mes (75,000 USD/año). Inversión inicial USD 50,000. Payback = 50,000 / 6,250 = 8.0 meses exactos."
+    },
+    {
+      "tipo": "pilares",
+      "variante": "bandas_horizontales",
+      "capitulo": 3,
+      "subtema": "Alcance",
+      "titular": "El alcance por etapas protege el [[núcleo financiero]]",
+      "columnas": [
+        {"estado": "hoy", "titulo": "Etapa inicial", "horizonte": "Semanas 1 a 8", "detalle": "Aprobaciones en **SAP Build** y APIs de pedidos. El ERP productivo **no sufre cortes**."},
+        {"estado": "escalamiento", "titulo": "Olas siguientes", "horizonte": "Semanas 9 a 16", "detalle": "Integraciones críticas en **SAP Integration Suite** y analítica en **SAP Datasphere**."},
+        {"estado": "evolucion", "titulo": "Mediano plazo", "horizonte": "Desde el mes 5", "detalle": "Casos de IA con **SAP AI Core** y asistentes en **Joule Studio**."}
+      ],
+      "notas": "ALCANCE: delimita el riesgo y demuestra disciplina de entrega por olas."
+    },
+    {
+      "tipo": "riesgos",
+      "capitulo": 3,
+      "subtema": "Riesgos",
+      "titular": "Cuatro riesgos clave tienen [[mitigación activa]] desde el inicio",
+      "tarjetas": [
+        {"titulo": "Código Z legado", "detalle": "Clasificación **Clean Core** antes de migrar o reescribir."},
+        {"titulo": "Desvíos de consumo", "detalle": "Cuotas por subcuenta, **alertas tempranas** y revisión **FinOps**."},
+        {"titulo": "Adopción del equipo", "detalle": "Capacitación práctica en **SAP Build**, **SAP CAP** y monitoreo."},
+        {"titulo": "Sistemas legados", "detalle": "Integración desacoplada por eventos y **Cloud Connector**."}
+      ],
+      "notas": "RIESGOS: anticipa las preguntas del comité de TI y Finanzas."
+    },
+    {"tipo": "portadilla_capitulo", "capitulo": 4, "notas": "SEPARADOR 4: hoja de ruta en 16 semanas, piloto medible y decisiones de cierre."},
+    {
+      "tipo": "hoja_de_ruta",
+      "capitulo": 4,
+      "subtema": "Hoja de ruta",
+      "titular": "Cuatro fases en [[16 semanas]] entregan el piloto sin cortes",
+      "fases": [
+        {"fase": "Descubrimiento", "horizonte": "Sem 1–3", "entregable": "Inventario de **código Z** y cuenta global.", "color": "azul"},
+        {"fase": "Piloto Clean Core", "horizonte": "Sem 4–8", "entregable": "Flujo **SAP Build** e **IAS** validados.", "color": "teal"},
+        {"fase": "Extensión y Datos", "horizonte": "Sem 9–16", "entregable": "**Integration Suite** y reversa probada.", "color": "indigo"},
+        {"fase": "Operación Cloud", "horizonte": "Continuo", "entregable": "Gobierno **FinOps** y **SAP Cloud ALM**.", "color": "verde"}
+      ],
+      "respaldos": ["R3"],
+      "notas": "HOJA DE RUTA: EJEMPLO A PERSONALIZAR según calendario del cliente."
+    },
+    {
+      "tipo": "concepto_visual",
+      "capitulo": 4,
+      "subtema": "Piloto real",
+      "titular": "El piloto valida [[SAP Build]] en un proceso real de ventas",
+      "etiqueta_rail": "ENTREGAS DEL PILOTO",
+      "visual": {"imagen": "assets/photos/collected/sap-teched-clean-core-solution-diagram.jpg", "ajuste": "contener"},
+      "marcadores": [
+        {"x": 0.22, "y": 0.34},
+        {"x": 0.52, "y": 0.44},
+        {"x": 0.80, "y": 0.34}
+      ],
+      "pasos": [
+        {"titulo": "Semanas 4 y 5", "detalle": "Conexión segura de subcuenta y **APIs OData**."},
+        {"titulo": "Semanas 6 y 7", "detalle": "Flujo de aprobación en **SAP Build Process Automation**."},
+        {"titulo": "Semana 8", "detalle": "Pruebas con **usuarios reales** y promoción auditada."}
+      ],
+      "hallazgo": "Cada semana del piloto produce un entregable auditable por negocio y TI.",
+      "notas": "PILOTO REAL: utiliza el diagrama oficial de solución Clean Core de SAP TechEd 2025 XP262."
+    },
+    {
+      "tipo": "cierre",
+      "capitulo": 4,
+      "subtema": "Decisiones",
+      "titular": "Tres decisiones inician el piloto [[Clean Core]] sin cortes",
+      "conclusion": "El TCO baja [[34 %]] ([[USD 6,250]] al mes) y la inversión se recupera en [[8 meses]].",
+      "decisiones": [
+        {"decision": "Aprobar cuenta global, subcuentas y red privada", "responsable": "Arquitectura y Seguridad", "semana": "Semana 1"},
+        {"decision": "Confirmar presupuesto inicial y créditos BTPEA", "responsable": "Finanzas y FinOps", "semana": "Semana 2"},
+        {"decision": "Iniciar piloto de pedidos en SAP Build", "responsable": "Negocio y SAP", "semana": "Semana 3"}
+      ],
+      "notas": "CIERRE CIRCULAR: responde directamente la pregunta central de la lámina 4 con las mismas cifras. Los créditos del archivo se generan automáticamente al final de estas notas."
+    },
+    {
+      "tipo": "indice_qa",
+      "titular": "Seis respaldos responden las [[preguntas técnicas]] del comité",
+      "notas": "ÍNDICE Q&A: cada fila navega a su respaldo R1..R6 y cada respaldo regresa al índice o al cierre."
+    },
+    {
+      "tipo": "capas",
+      "anexo": true,
+      "codigo": "R1",
+      "titulo_indice": "Seguridad y gobierno",
+      "resumen_indice": "Identidad federada, enlace privado, secretos y auditoría.",
+      "titular": "Identidad federada, [[red privada]] y bóveda blindan el paisaje",
+      "etiqueta_contexto": "ZERO TRUST SAP",
+      "contexto_titulo": "Entornos separados para Desarrollo, Calidad y Producción.",
+      "contexto_detalle": "Promoción gobernada con **SAP Cloud Transport Management** y auditoría continua.",
+      "capas": [
+        {"titulo": "Identidad y Acceso", "icon_type": "core", "icon_id": "identity-authentication", "detalle": "**SAP Cloud Identity Services** federado con **IdP** y **MFA**."},
+        {"titulo": "Red y Perímetro", "icon_type": "core", "icon_id": "sap-private-link-service", "detalle": "**SAP Private Link Service** y **Cloud Connector** sin puertos abiertos."},
+        {"titulo": "Secretos y Llaves", "icon_type": "core", "icon_id": "sap-credential-store", "detalle": "**SAP Credential Store** con **rotación automática**."},
+        {"titulo": "Auditoría", "icon_type": "core", "icon_id": "sap-audit-log-service", "detalle": "**SAP Audit Log Service** y **SAP Cloud Logging** trazables."}
+      ],
+      "notas": "RESPALDO R1: cubre arquitectura Zero Trust, separación de subcuentas Dev/QA/Prod y promoción con SAP Cloud Transport Management."
+    },
+    {
+      "tipo": "desglose_financiero",
+      "anexo": true,
+      "codigo": "R2",
+      "titulo_indice": "Desglose TCO y BTPEA",
+      "resumen_indice": "Aporte al ahorro mensual y modelos comerciales SAP.",
+      "titular": "Consolidar infraestructura y código Z explica [[72 %]] del ahorro",
+      "moneda": "USD",
+      "titulo_grafico": "Aporte mensual al ahorro (USD 6,250 por mes)",
+      "desglose": [
+        {"etiqueta": "Consolidación de servidores", "valor": 2700},
+        {"etiqueta": "Menor mantenimiento código Z", "valor": 1800},
+        {"etiqueta": "Optimización integraciones", "valor": 1050},
+        {"etiqueta": "Automatización y alertas", "valor": 700}
+      ],
+      "tabla": {
+        "titulo": "Modelos comerciales en SAP BTP",
+        "encabezados": ["Modalidad", "Flexibilidad", "Uso recomendado"],
+        "filas": [
+          ["Pay-As-You-Go", "Sin compromiso fijo", "Pilotos iniciales"],
+          ["BTPEA / CPEA (elegido)", "Créditos anuales elásticos", "Producción multi-servicio"],
+          ["Suscripción fija", "Capacidad acotada", "Servicios estables"]
+        ],
+        "fila_destacada": 1
+      },
+      "regla": "Regla FinOps: comprometer **65 %** del consumo base validado en piloto y controlar picos con **cuotas**.",
+      "notas": "RESPALDO R2: 2,700 + 1,800 = 4,500 de 6,250 = 72 %. EJEMPLO A PERSONALIZAR con cotización oficial SAP y Discovery Center Estimator."
+    },
+    {
+      "tipo": "pilares",
+      "variante": "flujo_fases",
+      "anexo": true,
+      "codigo": "R3",
+      "titulo_indice": "Continuidad y reversa",
+      "resumen_indice": "Paralelo activo, transporte gobernado y reversa rápida.",
+      "titular": "Promoción gobernada y paralelo activo aseguran [[reversa rápida]]",
+      "fases_flujo": [
+        {"codigo": "01", "titulo": "Desarrollo", "detalle": "Pruebas unitarias y verificación **Clean Core**."},
+        {"codigo": "02", "titulo": "Calidad", "detalle": "Ensayo de reversa y monitoreo **Cloud ALM**."},
+        {"codigo": "03", "titulo": "Producción", "detalle": "Reversa en **menos de 20 min** mediante **cTMS**."}
+      ],
+      "columnas": [
+        {"estado": "elegido", "titulo": "Paralelo y cTMS", "detalle": "Promoción auditada con reversa en **menos de 20 min**."},
+        {"estado": "descartado", "titulo": "Corte único nocturno", "detalle": "Expone **cierre contable** ante errores de integración."},
+        {"estado": "mejora futura", "titulo": "Multi-región activa", "detalle": "Se habilita si la criticidad exige **recuperación regional**."}
+      ],
+      "notas": "RESPALDO R3: explica estrategia de pruebas en calidad, feature flags y monitoreo sintético con SAP Cloud ALM."
+    },
+    {
+      "tipo": "pilares",
+      "variante": "bandas_horizontales",
+      "anexo": true,
+      "codigo": "R4",
+      "titulo_indice": "Extensibilidad Clean Core",
+      "resumen_indice": "SAP Build, SAP CAP y entorno ABAP frente a núcleo modificado.",
+      "titular": "Extender [[fuera del núcleo]] supera las modificaciones clásicas",
+      "columnas": [
+        {
+          "estado": "elegido",
+          "titulo": "SAP Build y SAP CAP",
+          "horizonte": "Side-by-side",
+          "icon_type": "core",
+          "icon_id": "sap-build",
+          "vinetas": ["Flujos **low-code** y servicios **Node.js o Java**.", "Desacoplado del ciclo de **upgrade ERP**."]
+        },
+        {
+          "estado": "elegido",
+          "titulo": "ABAP Environment",
+          "horizonte": "Equipos ABAP",
+          "icon_type": "core",
+          "icon_id": "sap-btp-abap-environment",
+          "vinetas": ["Reutiliza **talento ABAP** bajo reglas limpias.", "Consume solo **APIs liberadas**."]
+        },
+        {
+          "estado": "descartado",
+          "titulo": "Modificación clásica",
+          "horizonte": "Núcleo ERP",
+          "icon_type": "core",
+          "icon_id": "sap-cloud-transport-management",
+          "vinetas": ["Genera **deuda técnica** en cada actualización.", "Bloquea adopción de **innovaciones SAP**."]
+        }
+      ],
+      "notas": "RESPALDO R4: basado en SAP Application Extension Methodology."
+    },
+    {
+      "tipo": "pilares",
+      "variante": "contraste_dos_columnas",
+      "acento": "green",
+      "etiqueta_izquierda": "DESCARTADO",
+      "etiqueta_derecha": "ELEGIDO",
+      "anexo": true,
+      "codigo": "R5",
+      "titulo_indice": "Datos y analítica SAP",
+      "resumen_indice": "SAP Datasphere y Analytics Cloud frente a silos.",
+      "titular": "[[SAP Datasphere]] preserva la semántica sin duplicar tablas ERP",
+      "columnas": [
+        {
+          "estado": "elegido",
+          "titulo": "SAP Datasphere",
+          "icon_type": "core",
+          "icon_id": "sap-datasphere",
+          "vinetas": ["Federación y gobierno con **contexto semántico SAP**.", "Combina datos **SAP y externos**."]
+        },
+        {
+          "estado": "elegido",
+          "titulo": "SAP Analytics Cloud",
+          "icon_type": "core",
+          "icon_id": "sap-analytics-cloud",
+          "vinetas": ["**BI y planificación financiera** en una sola capa.", "Conexión **en vivo** sin copias manuales."]
+        },
+        {
+          "estado": "descartado",
+          "titulo": "Extractores en silos",
+          "icon_type": "core",
+          "icon_id": "sap-hana-cloud",
+          "vinetas": ["Rompen **jerarquías contables** y permisos.", "Elevan el costo de **conciliación manual**."]
+        }
+      ],
+      "notas": "RESPALDO R5: evolución natural hacia SAP Business Data Cloud."
+    },
+    {
+      "tipo": "pilares",
+      "variante": "diagrama_rail",
+      "anexo": true,
+      "codigo": "R6",
+      "titulo_indice": "Operación y apertura",
+      "resumen_indice": "SAP Cloud ALM, APIs estándar y eventos multi-nube.",
+      "titular": "[[SAP Cloud ALM]] y APIs abiertas aseguran gobierno operativo",
+      "columnas": [
+        {"estado": "elegido", "titulo": "Cloud ALM y OData", "detalle": "Monitoreo **incluido** y **APIs abiertas** sin ataduras."},
+        {"estado": "descartado", "titulo": "Scripts aislados", "detalle": "Fragmentan alertas y ocultan **cuellos de botella**."},
+        {"estado": "mejora futura", "titulo": "Eventos multi-nube", "detalle": "**SAP Event Mesh** conecta procesos hacia otras nubes."}
+      ],
+      "notas": "RESPALDO R6: responde preguntas de gobierno operativo y apertura hacia sistemas no-SAP (Azure, AWS o GCP)."
+    }
+  ],
+  "terminos": [
+    {"termino": "TCO", "definicion": "Costo total de propiedad incluyendo operación y licencias."},
+    {"termino": "Clean Core", "definicion": "Mantener el núcleo ERP limpio y extender en SAP BTP."},
+    {"termino": "SAP BTP / BTP", "definicion": "Plataforma cloud de SAP para datos, IA e integración."},
+    {"termino": "SAP CAP", "definicion": "Marco estándar de SAP para servicios Node.js y Java."},
+    {"termino": "SAP Cloud ALM / ALM", "definicion": "Plataforma cloud de SAP para operar y monitorear soluciones."},
+    {"termino": "SSO", "definicion": "Inicio de sesión único corporativo entre aplicaciones."},
+    {"termino": "BTPEA", "definicion": "Acuerdo de créditos empresariales de SAP BTP."},
+    {"termino": "FinOps", "definicion": "Disciplina que alinea el gasto cloud con el valor de negocio."},
+    {"termino": "IAS", "definicion": "Identity Authentication para autenticación única SAML/OIDC."},
+    {"termino": "OData", "definicion": "Protocolo estándar REST usado por APIs liberadas de SAP."},
+    {"termino": "IdP", "definicion": "Proveedor corporativo de identidad (ej. Entra ID)."},
+    {"termino": "MFA", "definicion": "Autenticación multifactor para reforzar accesos."},
+    {"termino": "CPEA", "definicion": "Modelo de créditos prepagados por consumo en SAP BTP."},
+    {"termino": "cTMS", "definicion": "Transporte gobernado entre subcuentas de SAP BTP."},
+    {"termino": "ABAP", "definicion": "Lenguaje empresarial de SAP para lógica de negocio."}
+  ]
+}

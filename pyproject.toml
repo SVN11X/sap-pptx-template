@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sap-pptx-template"
+version = "1.0.0"
+description = "SAP Horizon Executive PowerPoint template, Brand Kit, JSON-to-PPTX compiler, UX linter, and MCP server."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = [
+    "python-pptx==1.0.2",
+    "lxml==6.0.2",
+    "pillow==11.3.0",
+    "fonttools==4.61.1",
+    "pypdf==7.1.1",
+    "jsonschema==4.26.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+src = ["src", "scripts", "tests", "mcp"]

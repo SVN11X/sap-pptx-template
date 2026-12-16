@@ -1,0 +1,130 @@
+{
+  "titulo_presentacion": "Plataforma Analítica Unificada con SAP Datasphere y SAP Analytics Cloud",
+  "organizacion_autora": "Ejemplo SAP Studio",
+  "tesis_central": "¿Podemos unificar los reportes nocturnos en tiempo real y reducir 35 % el gasto analítico conservando la semántica de SAP?",
+  "fecha_estimacion": "Diciembre 2026",
+  "creditos_incluidos": true,
+  "transiciones": {"modo": "morph_y_fade", "animaciones_progresivas": true},
+  "estructura_capitulos": [
+    {"numero": "1", "titulo": "Impacto", "subtitulo": "Qué gana el negocio con datos gobernados en tiempo real", "diapositivas": ["resumen_ejecutivo"], "icono": "kpi-corporate-performance"},
+    {"numero": "2", "titulo": "Arquitectura y Seguridad", "subtitulo": "Cómo fluye el dato SAP y cómo se protege", "diapositivas": ["arquitectura", "comparativa", "seguridad"], "icono": "database"},
+    {"numero": "3", "titulo": "FinOps y Alcance", "subtitulo": "Ahorro verificable y alcance por etapas", "diapositivas": ["finops", "alcance_y_objeciones"], "icono": "currency"},
+    {"numero": "4", "titulo": "Plan y Decisiones", "subtitulo": "Doce semanas y tres acuerdos para empezar", "diapositivas": ["hoja_de_ruta", "proximos_pasos"], "icono": "flag"}
+  ],
+  "diapositivas": {
+    "portada": {"titulo": "Analítica unificada con [[SAP Datasphere]]", "subtitulo": "Tejido de datos gobernado, SAP HANA Cloud y SAP Analytics Cloud sin silos", "etiqueta": "Propuesta 2026", "fondo": "#0F1D2E"},
+    "agenda": {"titular": "Cuatro capítulos muestran cómo unificar analítica SAP y ahorrar 35 %", "notas": "AGENDA generada desde estructura_capitulos."},
+    "resumen_ejecutivo": {
+      "titular_hallazgo": "SAP Datasphere y SAC bajan [[35 %]] el costo y actualizan tableros en [[5 minutos]]",
+      "tesis_central": "¿Podemos unificar los reportes nocturnos en tiempo real y reducir 35 % el gasto analítico conservando la semántica de SAP?",
+      "objetivo": "Sustituir extractores nocturnos manuales por un tejido de datos semántico gobernado.",
+      "impacto": "Cierre comercial y financiero intradía sin duplicar lógica contable fuera del ERP.",
+      "metricas": [
+        {"valor": "-35 %", "etiqueta": "Costo mensual analítico", "referencia_comparativa": "De USD 16,000 a USD 10,400 por mes", "veredicto": "Ahorro validado", "color_hex": "#188918"},
+        {"valor": "5 min", "etiqueta": "Frescura de tableros", "referencia_comparativa": "Antes 12 horas en lote nocturno", "veredicto": "144x más rápido", "color_hex": "#0070F2"},
+        {"valor": "1 fuente", "etiqueta": "Semántica unificada", "referencia_comparativa": "Jerarquías ERP heredadas en vivo", "veredicto": "Cero conciliación", "color_hex": "#1D2D3E"}
+      ],
+      "notas_diccionario": "EJEMPLO A PERSONALIZAR con estimación oficial de SAP Discovery Center Estimator."
+    },
+    "arquitectura": {
+      "titular_hallazgo": "Integration Suite, Datasphere y SAC unifican datos SAP y externos en vivo",
+      "servicios_2026": [
+        {"servicio": "SAP Integration Suite", "funcion_cotidiana": "Conecta fuentes externas", "icon_type": "core", "icon_id": "sap-integration-suite", "zona": "1. Ingesta"},
+        {"servicio": "Cloud Connector", "funcion_cotidiana": "Túnel seguro al ERP", "icon_type": "core", "icon_id": "cloud-connector", "zona": "1. Ingesta"},
+        {"servicio": "SAP HANA Cloud", "funcion_cotidiana": "Motor en memoria", "icon_type": "core", "icon_id": "sap-hana-cloud", "zona": "2. Tejido de Datos"},
+        {"servicio": "SAP Datasphere", "funcion_cotidiana": "Capa semántica gobernada", "icon_type": "core", "icon_id": "sap-datasphere", "zona": "2. Tejido de Datos"},
+        {"servicio": "SAP Analytics Cloud", "funcion_cotidiana": "BI y planificación", "icon_type": "core", "icon_id": "sap-analytics-cloud", "zona": "3. Consumo e IA"},
+        {"servicio": "SAP AI Core", "funcion_cotidiana": "Pronósticos e IA", "icon_type": "core", "icon_id": "sap-ai-core", "zona": "3. Consumo e IA"}
+      ],
+      "micro_justificacion": "Por qué esta arquitectura: [[SAP Datasphere]] hereda jerarquías de negocio sin duplicar extracciones manuales.",
+      "notas_diccionario": "Replicación incremental desde SAP S/4HANA y federación hacia lagos externos.",
+      "respaldos": ["R1"]
+    },
+    "comparativa": {
+      "titular_hallazgo": "El tejido de datos administrado elimina cargas nocturnas fallidas y [[reprocesos]]",
+      "filas": [
+        {"criterio": "Disponibilidad del dato", "actual": "Lote nocturno con caídas", "sap": "Replicación incremental continua", "veredicto": "144x más rápido"},
+        {"criterio": "Semántica financiera", "actual": "Reconstruida en hojas CSV", "sap": "Heredada en vivo desde SAP", "veredicto": "Una sola verdad"},
+        {"criterio": "Gobierno de acceso", "actual": "Permisos manuales por reporte", "sap": "Roles centralizados con IAS", "veredicto": "Auditoría total"},
+        {"criterio": "Costo mensual", "actual": "USD 16,000 al mes", "sap": "USD 10,400 con BTPEA", "veredicto": "-35 % mensual"}
+      ],
+      "notas_diccionario": "Incluye ahorro en operación de servidores de staging y horas de conciliación."
+    },
+    "seguridad": {
+      "titular_hallazgo": "Identidad federada, túnel privado y [[trazabilidad]] protegen cada consulta",
+      "bloques": [
+        {"pilar": "Identidad y Acceso", "icon_type": "core", "icon_id": "identity-authentication", "vinetas": ["SSO con Identity Authentication.", "Seguridad por fila y centro."]},
+        {"pilar": "Red y Perímetro", "icon_type": "core", "icon_id": "sap-private-link-service", "vinetas": ["Tráfico por SAP Private Link.", "Cloud Connector sin puertos abiertos."]},
+        {"pilar": "Secretos y Cifrado", "icon_type": "core", "icon_id": "sap-credential-store", "vinetas": ["Cifrado en tránsito y reposo.", "Credenciales en Credential Store."]},
+        {"pilar": "Auditoría", "icon_type": "core", "icon_id": "sap-audit-log-service", "vinetas": ["Registro inmutable de accesos.", "Alertas en SAP Cloud Logging."]}
+      ],
+      "notas_diccionario": "Segregación estricta de espacios Dev, QA y Prod en SAP Datasphere."
+    },
+    "finops": {
+      "titular_hallazgo": "Un ahorro de [[USD 5,600]] al mes recupera la inversión inicial en [[7 meses]]",
+      "tipo_grafico": "barras",
+      "categorias": ["Extracción", "Motor SQL", "Almacenamiento", "Operación"],
+      "costo_actual": [5200, 6100, 2600, 2100],
+      "costo_sap": [3100, 4200, 1700, 1400],
+      "inversion_inicial": 39200,
+      "palancas": ["Créditos BTPEA con reserva de base", "Almacenamiento escalonado en SAP HANA Cloud", "Alertas automáticas al 80 % del presupuesto"],
+      "fecha": "Diciembre 2026",
+      "notas_diccionario": "Aritmética: 16,000 - 10,400 = 5,600 USD/mes. Inversión USD 39,200 / 5,600 = 7.0 meses exactos.",
+      "respaldos": ["R1"]
+    },
+    "alcance_y_objeciones": {
+      "titular_hallazgo": "Priorizamos ventas y finanzas mientras los reportes regulatorios conviven en paralelo",
+      "etapas": [
+        {"estado": "hoy", "horizonte": "Semanas 1 a 5", "titulo": "Ventas y márgenes", "detalle": "Los reportes regulatorios siguen operando sin cambios durante la validación."},
+        {"estado": "escalamiento", "horizonte": "Semanas 6 a 10", "titulo": "Finanzas y cierre", "detalle": "Conciliación automática con SAP Analytics Cloud."},
+        {"estado": "evolucion", "horizonte": "Desde el mes 4", "titulo": "Planificación IA", "detalle": "Pronóstico predictivo de demanda integrado."}
+      ],
+      "objeciones": [
+        {"pregunta_probable": "¿Debemos desechar los tableros actuales el primer mes?", "respuesta_directa": "No. Conviven en paralelo durante cuatro semanas hasta validar cero diferencias contables."},
+        {"pregunta_probable": "¿Cómo evitamos sobregasto por consultas pesadas?", "respuesta_directa": "Definimos cuotas por espacio en SAP Datasphere y alertas automáticas al 80 %."}
+      ],
+      "titular_objeciones": "Dos respuestas directas despejan las dudas del comité financiero"
+    },
+    "hoja_de_ruta": {
+      "titular_hallazgo": "Cuatro fases en [[12 semanas]] modernizan la analítica sin detener reportes",
+      "fases": [
+        {"fase": "Descubrimiento", "horizonte": "Sem 1–2", "entregable": "Espacios Datasphere y matriz de fuentes."},
+        {"fase": "Piloto paralelo", "horizonte": "Sem 3–5", "entregable": "Primer modelo comercial validado frente a ERP."},
+        {"fase": "Migración por olas", "horizonte": "Sem 6–10", "entregable": "Tableros productivos conectados a SAC."},
+        {"fase": "Operación e IA", "horizonte": "Sem 11+", "entregable": "Gobierno FinOps activo y pronósticos IA."}
+      ],
+      "notas_diccionario": "Convivencia en paralelo de 2 semanas antes de apagar cada carga heredada."
+    },
+    "proximos_pasos": {
+      "titular_hallazgo": "Sí, es viable unificar la analítica SAP: tres acuerdos activan el piloto",
+      "cierre_circular": "Sí: unificamos reportes sin perder semántica SAP, ahorramos [[35 %]] (USD 5,600 al mes) y recuperamos la inversión en 7 meses.",
+      "acciones": [
+        {"accion": "Aprobar subcuenta BTP y espacio piloto", "responsable": "Arquitectura y Seguridad", "fecha_objetivo": "Semana 1"},
+        {"accion": "Validar cuota mensual y créditos BTPEA", "responsable": "Finanzas y FinOps", "fecha_objetivo": "Semana 1"},
+        {"accion": "Habilitar acceso de lectura a vistas estándar", "responsable": "Equipo SAP Basis", "fecha_objetivo": "Semana 2"}
+      ]
+    },
+    "anexo_qa": [
+      {
+        "categoria": "Gobierno y BTPEA",
+        "pregunta": "¿Cómo garantizamos gobierno de espacios y previsibilidad de gasto en SAP BTP?",
+        "titular": "Espacios aislados y créditos BTPEA mantienen el costo predecible",
+        "criterio_decision": "Aislar dominios financieros con cuotas explícitas por espacio.",
+        "resumen_indice": "Cuotas por dominio y créditos elásticos BTPEA.",
+        "alternativas": [
+          {"estado": "ELEGIDO", "titulo": "Espacios por dominio", "detalle": "Cuotas separadas para Finanzas, Comercial y Operaciones."},
+          {"estado": "DESCARTADO", "titulo": "Espacio único compartido", "detalle": "Una consulta pesada sin límites afecta el cierre financiero."},
+          {"estado": "MEJORA FUTURA", "titulo": "Business Data Cloud", "detalle": "Expansión hacia paquetes de datos administrados de SAP."}
+        ]
+      }
+    ]
+  },
+  "terminos": [
+    {"termino": "SAP BTP / BTP", "definicion": "Plataforma cloud de SAP para extensión, datos e integración."},
+    {"termino": "SAC", "definicion": "SAP Analytics Cloud para BI y planificación."},
+    {"termino": "IAS", "definicion": "Identity Authentication para inicio de sesión único."},
+    {"termino": "BTPEA", "definicion": "Acuerdo empresarial de créditos de SAP BTP."},
+    {"termino": "SSO", "definicion": "Inicio de sesión único entre aplicaciones SAP."},
+    {"termino": "FinOps", "definicion": "Disciplina que controla el gasto cloud con visibilidad de negocio."}
+  ]
+}

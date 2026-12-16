@@ -1,0 +1,976 @@
+{
+  "schema_version": "1.0.0",
+  "source": "SAP/theming-base-content (SAP Fiori Horizon Icons SVG)",
+  "source_url": "https://github.com/SAP/theming-base-content",
+  "browse_url": "https://sdk.openui5.org/test-resources/sap/m/demokit/iconExplorer/webapp/index.html",
+  "license": "Apache-2.0",
+  "license_file": "assets/icons/sap-icons/LICENSE-APACHE-2.0.txt",
+  "index_file": "assets/icons/sap-icons/sap-icons-horizon.list",
+  "total_available_symbols": 704,
+  "policy": {
+    "current_set": "SAP Fiori Horizon Icons (vigente, Apache 2.0)",
+    "usage_rule": "Usar para capítulos, actores, dispositivos, seguridad genérica, FinOps, alertas y navegación; nunca reemplaza un icono oficial de servicio SAP BTP."
+  },
+  "bundled_icons": [
+    {
+      "id": "employee",
+      "domain": "Actores y negocio",
+      "usage_es": "Usuario individual, colaborador o actor de negocio",
+      "svg": "assets/icons/sap-icons/svg/employee.svg"
+    },
+    {
+      "id": "group",
+      "domain": "Actores y negocio",
+      "usage_es": "Equipo técnico, área de negocio o múltiples usuarios",
+      "svg": "assets/icons/sap-icons/svg/group.svg"
+    },
+    {
+      "id": "manager",
+      "domain": "Actores y negocio",
+      "usage_es": "Líder ejecutivo, sponsor o tomador de decisión",
+      "svg": "assets/icons/sap-icons/svg/manager.svg"
+    },
+    {
+      "id": "customer",
+      "domain": "Actores y negocio",
+      "usage_es": "Cliente empresarial o consumidor de servicio",
+      "svg": "assets/icons/sap-icons/svg/customer.svg"
+    },
+    {
+      "id": "supplier",
+      "domain": "Actores y negocio",
+      "usage_es": "Proveedor o socio de cadena de suministro",
+      "svg": "assets/icons/sap-icons/svg/supplier.svg"
+    },
+    {
+      "id": "building",
+      "domain": "Actores y negocio",
+      "usage_es": "Organización, sede corporativa o unidad de negocio",
+      "svg": "assets/icons/sap-icons/svg/building.svg"
+    },
+    {
+      "id": "factory",
+      "domain": "Actores y negocio",
+      "usage_es": "Planta industrial, manufactura o centro operativo",
+      "svg": "assets/icons/sap-icons/svg/factory.svg"
+    },
+    {
+      "id": "retail-store",
+      "domain": "Actores y negocio",
+      "usage_es": "Tienda, punto de venta o canal comercial",
+      "svg": "assets/icons/sap-icons/svg/retail-store.svg"
+    },
+    {
+      "id": "org-chart",
+      "domain": "Actores y negocio",
+      "usage_es": "Jerarquía organizacional, cuentas globales y subcuentas",
+      "svg": "assets/icons/sap-icons/svg/org-chart.svg"
+    },
+    {
+      "id": "collaborate",
+      "domain": "Actores y negocio",
+      "usage_es": "Trabajo colaborativo entre negocio y tecnología",
+      "svg": "assets/icons/sap-icons/svg/collaborate.svg"
+    },
+    {
+      "id": "role",
+      "domain": "Actores y negocio",
+      "usage_es": "Rol funcional, perfil de acceso o responsabilidad",
+      "svg": "assets/icons/sap-icons/svg/role.svg"
+    },
+    {
+      "id": "target-group",
+      "domain": "Actores y negocio",
+      "usage_es": "Audiencia objetivo o segmento de usuarios",
+      "svg": "assets/icons/sap-icons/svg/target-group.svg"
+    },
+    {
+      "id": "laptop",
+      "domain": "Dispositivos y conectividad",
+      "usage_es": "Estación de trabajo, navegador o desarrollador",
+      "svg": "assets/icons/sap-icons/svg/laptop.svg"
+    },
+    {
+      "id": "iphone",
+      "domain": "Dispositivos y conectividad",
+      "usage_es": "Aplicación móvil SAP Mobile Start o iOS/Android",
+      "svg": "assets/icons/sap-icons/svg/iphone.svg"
+    },
+    {
+      "id": "desktop-mobile",
+      "domain": "Dispositivos y conectividad",
+      "usage_es": "Experiencia multidispositivo SAP Fiori responsiva",
+      "svg": "assets/icons/sap-icons/svg/desktop-mobile.svg"
+    },
+    {
+      "id": "internet-browser",
+      "domain": "Dispositivos y conectividad",
+      "usage_es": "Aplicación web o portal SAP Build Work Zone",
+      "svg": "assets/icons/sap-icons/svg/internet-browser.svg"
+    },
+    {
+      "id": "it-host",
+      "domain": "Dispositivos y conectividad",
+      "usage_es": "Servidor físico, host on-premise o nodo de infraestructura",
+      "svg": "assets/icons/sap-icons/svg/it-host.svg"
+    },
+    {
+      "id": "it-instance",
+      "domain": "Dispositivos y conectividad",
+      "usage_es": "Instancia de aplicación, runtime o servicio desplegado",
+      "svg": "assets/icons/sap-icons/svg/it-instance.svg"
+    },
+    {
+      "id": "it-system",
+      "domain": "Dispositivos y conectividad",
+      "usage_es": "Sistema SAP ECC, SAP S/4HANA o ecosistema legado",
+      "svg": "assets/icons/sap-icons/svg/it-system.svg"
+    },
+    {
+      "id": "chain-link",
+      "domain": "Dispositivos y conectividad",
+      "usage_es": "Integración, enlace entre sistemas o API conectada",
+      "svg": "assets/icons/sap-icons/svg/chain-link.svg"
+    },
+    {
+      "id": "synchronize",
+      "domain": "Dispositivos y conectividad",
+      "usage_es": "Sincronización continua de datos o replicación",
+      "svg": "assets/icons/sap-icons/svg/synchronize.svg"
+    },
+    {
+      "id": "connected",
+      "domain": "Dispositivos y conectividad",
+      "usage_es": "Estado conectado o conectividad activa verificada",
+      "svg": "assets/icons/sap-icons/svg/connected.svg"
+    },
+    {
+      "id": "disconnected",
+      "domain": "Dispositivos y conectividad",
+      "usage_es": "Sistema aislado, desconexión o corte de red",
+      "svg": "assets/icons/sap-icons/svg/disconnected.svg"
+    },
+    {
+      "id": "globe",
+      "domain": "Dispositivos y conectividad",
+      "usage_es": "Operación global, multi-región o hiperescaladores",
+      "svg": "assets/icons/sap-icons/svg/globe.svg"
+    },
+    {
+      "id": "world",
+      "domain": "Dispositivos y conectividad",
+      "usage_es": "Despliegue internacional y presencia geográfica",
+      "svg": "assets/icons/sap-icons/svg/world.svg"
+    },
+    {
+      "id": "map",
+      "domain": "Dispositivos y conectividad",
+      "usage_es": "Regiones de centros de datos o cobertura geográfica",
+      "svg": "assets/icons/sap-icons/svg/map.svg"
+    },
+    {
+      "id": "cloud",
+      "domain": "Nube y arquitectura",
+      "usage_es": "Plataforma cloud, SAP BTP o nube híbrida",
+      "svg": "assets/icons/sap-icons/svg/cloud.svg"
+    },
+    {
+      "id": "cloud-check",
+      "domain": "Nube y arquitectura",
+      "usage_es": "Migración validada o salud verificada en la nube",
+      "svg": "assets/icons/sap-icons/svg/cloud-check.svg"
+    },
+    {
+      "id": "upload-to-cloud",
+      "domain": "Nube y arquitectura",
+      "usage_es": "Migración hacia la nube o despliegue en SAP BTP",
+      "svg": "assets/icons/sap-icons/svg/upload-to-cloud.svg"
+    },
+    {
+      "id": "download-from-cloud",
+      "domain": "Nube y arquitectura",
+      "usage_es": "Consumo o extracción de datos desde la nube",
+      "svg": "assets/icons/sap-icons/svg/download-from-cloud.svg"
+    },
+    {
+      "id": "database",
+      "domain": "Nube y arquitectura",
+      "usage_es": "Base de datos SAP HANA, persistencia o bodega analítica",
+      "svg": "assets/icons/sap-icons/svg/database.svg"
+    },
+    {
+      "id": "s4hana",
+      "domain": "Nube y arquitectura",
+      "usage_es": "Núcleo ERP SAP S/4HANA Cloud o migración Clean Core",
+      "svg": "assets/icons/sap-icons/svg/s4hana.svg"
+    },
+    {
+      "id": "sap-box",
+      "domain": "Nube y arquitectura",
+      "usage_es": "Módulo, solución empaquetada o paquete SAP",
+      "svg": "assets/icons/sap-icons/svg/sap-box.svg"
+    },
+    {
+      "id": "sap-ui5",
+      "domain": "Nube y arquitectura",
+      "usage_es": "Interfaz de usuario SAPUI5 / SAP Fiori",
+      "svg": "assets/icons/sap-icons/svg/sap-ui5.svg"
+    },
+    {
+      "id": "process",
+      "domain": "Nube y arquitectura",
+      "usage_es": "Proceso de negocio end-to-end o automatización",
+      "svg": "assets/icons/sap-icons/svg/process.svg"
+    },
+    {
+      "id": "workflow-tasks",
+      "domain": "Nube y arquitectura",
+      "usage_es": "Flujo de trabajo, aprobaciones o tareas automatizadas",
+      "svg": "assets/icons/sap-icons/svg/workflow-tasks.svg"
+    },
+    {
+      "id": "puzzle",
+      "domain": "Nube y arquitectura",
+      "usage_es": "Extensibilidad modular Clean Core y componentes",
+      "svg": "assets/icons/sap-icons/svg/puzzle.svg"
+    },
+    {
+      "id": "widgets",
+      "domain": "Nube y arquitectura",
+      "usage_es": "Catálogo de servicios o tablero modular",
+      "svg": "assets/icons/sap-icons/svg/widgets.svg"
+    },
+    {
+      "id": "combine",
+      "domain": "Nube y arquitectura",
+      "usage_es": "Unificación de datos, consolidación o federación",
+      "svg": "assets/icons/sap-icons/svg/combine.svg"
+    },
+    {
+      "id": "split",
+      "domain": "Nube y arquitectura",
+      "usage_es": "Desacoplamiento side-by-side o división de cargas",
+      "svg": "assets/icons/sap-icons/svg/split.svg"
+    },
+    {
+      "id": "compare",
+      "domain": "Nube y arquitectura",
+      "usage_es": "Comparativa Antes vs. Después o evaluación de opciones",
+      "svg": "assets/icons/sap-icons/svg/compare.svg"
+    },
+    {
+      "id": "tree",
+      "domain": "Nube y arquitectura",
+      "usage_es": "Árbol de decisión o estructura jerárquica",
+      "svg": "assets/icons/sap-icons/svg/tree.svg"
+    },
+    {
+      "id": "ai",
+      "domain": "IA y automatización",
+      "usage_es": "SAP Business AI, Joule y capacidades generativas",
+      "svg": "assets/icons/sap-icons/svg/ai.svg"
+    },
+    {
+      "id": "lightbulb",
+      "domain": "IA y automatización",
+      "usage_es": "Hallazgo clave, innovación o recomendación",
+      "svg": "assets/icons/sap-icons/svg/lightbulb.svg"
+    },
+    {
+      "id": "energy-saving-lightbulb",
+      "domain": "IA y automatización",
+      "usage_es": "Sostenibilidad, eficiencia energética o Green Ledger",
+      "svg": "assets/icons/sap-icons/svg/energy-saving-lightbulb.svg"
+    },
+    {
+      "id": "simulate",
+      "domain": "IA y automatización",
+      "usage_es": "Simulación de escenarios, predicción o gemelo digital",
+      "svg": "assets/icons/sap-icons/svg/simulate.svg"
+    },
+    {
+      "id": "accelerated",
+      "domain": "IA y automatización",
+      "usage_es": "Aceleración de tiempo a valor o rendimiento",
+      "svg": "assets/icons/sap-icons/svg/accelerated.svg"
+    },
+    {
+      "id": "performance",
+      "domain": "IA y automatización",
+      "usage_es": "Latencia, throughput o desempeño del sistema",
+      "svg": "assets/icons/sap-icons/svg/performance.svg"
+    },
+    {
+      "id": "machine",
+      "domain": "IA y automatización",
+      "usage_es": "Automatización industrial, IoT o proceso robótico",
+      "svg": "assets/icons/sap-icons/svg/machine.svg"
+    },
+    {
+      "id": "lab",
+      "domain": "IA y automatización",
+      "usage_es": "Piloto controlado, prueba de concepto o laboratorio",
+      "svg": "assets/icons/sap-icons/svg/lab.svg"
+    },
+    {
+      "id": "shield",
+      "domain": "Seguridad y gobierno",
+      "usage_es": "Protección perimetral, defensa en profundidad y cumplimiento",
+      "svg": "assets/icons/sap-icons/svg/shield.svg"
+    },
+    {
+      "id": "locked",
+      "domain": "Seguridad y gobierno",
+      "usage_es": "Cifrado, acceso restringido o secreto protegido",
+      "svg": "assets/icons/sap-icons/svg/locked.svg"
+    },
+    {
+      "id": "unlocked",
+      "domain": "Seguridad y gobierno",
+      "usage_es": "Exposición abierta o brecha de acceso a corregir",
+      "svg": "assets/icons/sap-icons/svg/unlocked.svg"
+    },
+    {
+      "id": "key",
+      "domain": "Seguridad y gobierno",
+      "usage_es": "Llaves criptográficas, credenciales o certificados",
+      "svg": "assets/icons/sap-icons/svg/key.svg"
+    },
+    {
+      "id": "two-keys",
+      "domain": "Seguridad y gobierno",
+      "usage_es": "Doble factor (MFA), rotación de llaves o confianza mutua",
+      "svg": "assets/icons/sap-icons/svg/two-keys.svg"
+    },
+    {
+      "id": "primary-key",
+      "domain": "Seguridad y gobierno",
+      "usage_es": "Identificador único o llave maestra de datos",
+      "svg": "assets/icons/sap-icons/svg/primary-key.svg"
+    },
+    {
+      "id": "permission",
+      "domain": "Seguridad y gobierno",
+      "usage_es": "Autorización por rol mínimo (RBAC) y políticas",
+      "svg": "assets/icons/sap-icons/svg/permission.svg"
+    },
+    {
+      "id": "validate",
+      "domain": "Seguridad y gobierno",
+      "usage_es": "Validación automática, control de calidad o verificación",
+      "svg": "assets/icons/sap-icons/svg/validate.svg"
+    },
+    {
+      "id": "verified",
+      "domain": "Seguridad y gobierno",
+      "usage_es": "Cumplimiento verificado o estándar certificado",
+      "svg": "assets/icons/sap-icons/svg/verified.svg"
+    },
+    {
+      "id": "inspect",
+      "domain": "Seguridad y gobierno",
+      "usage_es": "Auditoría técnica, revisión de arquitectura o observabilidad",
+      "svg": "assets/icons/sap-icons/svg/inspect.svg"
+    },
+    {
+      "id": "quality-issue",
+      "domain": "Seguridad y gobierno",
+      "usage_es": "Hallazgo de calidad, deuda técnica o defecto",
+      "svg": "assets/icons/sap-icons/svg/quality-issue.svg"
+    },
+    {
+      "id": "incident",
+      "domain": "Seguridad y gobierno",
+      "usage_es": "Incidente operativo, alerta crítica o contingencia",
+      "svg": "assets/icons/sap-icons/svg/incident.svg"
+    },
+    {
+      "id": "kpi-corporate-performance",
+      "domain": "Analítica y FinOps",
+      "usage_es": "KPIs ejecutivos, impacto de negocio y resultados",
+      "svg": "assets/icons/sap-icons/svg/kpi-corporate-performance.svg"
+    },
+    {
+      "id": "kpi-managing-my-area",
+      "domain": "Analítica y FinOps",
+      "usage_es": "Métricas operativas por dominio o unidad",
+      "svg": "assets/icons/sap-icons/svg/kpi-managing-my-area.svg"
+    },
+    {
+      "id": "bar-chart",
+      "domain": "Analítica y FinOps",
+      "usage_es": "Comparativa de costos, TCO o volumen por periodo",
+      "svg": "assets/icons/sap-icons/svg/bar-chart.svg"
+    },
+    {
+      "id": "vertical-bar-chart",
+      "domain": "Analítica y FinOps",
+      "usage_es": "Gráfico de columnas financieras o métricas",
+      "svg": "assets/icons/sap-icons/svg/vertical-bar-chart.svg"
+    },
+    {
+      "id": "line-chart",
+      "domain": "Analítica y FinOps",
+      "usage_es": "Tendencia temporal, adopción o proyección de ahorro",
+      "svg": "assets/icons/sap-icons/svg/line-chart.svg"
+    },
+    {
+      "id": "donut-chart",
+      "domain": "Analítica y FinOps",
+      "usage_es": "Distribución porcentual o mezcla de licencias",
+      "svg": "assets/icons/sap-icons/svg/donut-chart.svg"
+    },
+    {
+      "id": "pie-chart",
+      "domain": "Analítica y FinOps",
+      "usage_es": "Participación relativa de componentes",
+      "svg": "assets/icons/sap-icons/svg/pie-chart.svg"
+    },
+    {
+      "id": "trend-up",
+      "domain": "Analítica y FinOps",
+      "usage_es": "Crecimiento, retorno de inversión o mejora positiva",
+      "svg": "assets/icons/sap-icons/svg/trend-up.svg"
+    },
+    {
+      "id": "trend-down",
+      "domain": "Analítica y FinOps",
+      "usage_es": "Reducción de costos, incidentes o tiempo operativo",
+      "svg": "assets/icons/sap-icons/svg/trend-down.svg"
+    },
+    {
+      "id": "money-bills",
+      "domain": "Analítica y FinOps",
+      "usage_es": "Presupuesto, ahorro mensual o inversión inicial",
+      "svg": "assets/icons/sap-icons/svg/money-bills.svg"
+    },
+    {
+      "id": "currency",
+      "domain": "Analítica y FinOps",
+      "usage_es": "FinOps, TCO, licenciamiento y control de gasto",
+      "svg": "assets/icons/sap-icons/svg/currency.svg"
+    },
+    {
+      "id": "wallet",
+      "domain": "Analítica y FinOps",
+      "usage_es": "Créditos CPEA/BTPEA o presupuesto asignado",
+      "svg": "assets/icons/sap-icons/svg/wallet.svg"
+    },
+    {
+      "id": "receipt",
+      "domain": "Analítica y FinOps",
+      "usage_es": "Facturación, consumo medido y transparencia financiera",
+      "svg": "assets/icons/sap-icons/svg/receipt.svg"
+    },
+    {
+      "id": "accounting-document-verification",
+      "domain": "Analítica y FinOps",
+      "usage_es": "Cierre financiero, conciliación y auditoría contable",
+      "svg": "assets/icons/sap-icons/svg/accounting-document-verification.svg"
+    },
+    {
+      "id": "table-view",
+      "domain": "Analítica y FinOps",
+      "usage_es": "Matriz comparativa, semáforo de criterios o inventario",
+      "svg": "assets/icons/sap-icons/svg/table-view.svg"
+    },
+    {
+      "id": "gantt-bars",
+      "domain": "Analítica y FinOps",
+      "usage_es": "Cronograma de fases, olas de migración y plan",
+      "svg": "assets/icons/sap-icons/svg/gantt-bars.svg"
+    },
+    {
+      "id": "pipeline-analysis",
+      "domain": "Analítica y FinOps",
+      "usage_es": "Embudo de valor, conversión o avance por etapa",
+      "svg": "assets/icons/sap-icons/svg/pipeline-analysis.svg"
+    },
+    {
+      "id": "overview-chart",
+      "domain": "Analítica y FinOps",
+      "usage_es": "Resumen ejecutivo integrado de indicadores",
+      "svg": "assets/icons/sap-icons/svg/overview-chart.svg"
+    },
+    {
+      "id": "command-line-interfaces",
+      "domain": "Desarrollo y operaciones",
+      "usage_es": "CLI de SAP BTP (btp), terminal y automatización",
+      "svg": "assets/icons/sap-icons/svg/command-line-interfaces.svg"
+    },
+    {
+      "id": "source-code",
+      "domain": "Desarrollo y operaciones",
+      "usage_es": "Código fuente ABAP Cloud, CAP, CDS o UI5",
+      "svg": "assets/icons/sap-icons/svg/source-code.svg"
+    },
+    {
+      "id": "developer-settings",
+      "domain": "Desarrollo y operaciones",
+      "usage_es": "Configuración de ingeniería, CI/CD y DevOps",
+      "svg": "assets/icons/sap-icons/svg/developer-settings.svg"
+    },
+    {
+      "id": "settings",
+      "domain": "Desarrollo y operaciones",
+      "usage_es": "Configuración de subcuenta, destinos y parámetros",
+      "svg": "assets/icons/sap-icons/svg/settings.svg"
+    },
+    {
+      "id": "wrench",
+      "domain": "Desarrollo y operaciones",
+      "usage_es": "Operación diaria, mantenimiento o remediación técnica",
+      "svg": "assets/icons/sap-icons/svg/wrench.svg"
+    },
+    {
+      "id": "log",
+      "domain": "Desarrollo y operaciones",
+      "usage_es": "Registro de logs, trazas y eventos de auditoría",
+      "svg": "assets/icons/sap-icons/svg/log.svg"
+    },
+    {
+      "id": "syntax",
+      "domain": "Desarrollo y operaciones",
+      "usage_es": "Definición técnica, esquema JSON o contrato API",
+      "svg": "assets/icons/sap-icons/svg/syntax.svg"
+    },
+    {
+      "id": "activate",
+      "domain": "Desarrollo y operaciones",
+      "usage_es": "Despliegue en vivo, activación o go-live",
+      "svg": "assets/icons/sap-icons/svg/activate.svg"
+    },
+    {
+      "id": "restart",
+      "domain": "Desarrollo y operaciones",
+      "usage_es": "Recuperación, reinicio o rollback controlado",
+      "svg": "assets/icons/sap-icons/svg/restart.svg"
+    },
+    {
+      "id": "refresh",
+      "domain": "Desarrollo y operaciones",
+      "usage_es": "Actualización continua sin cortes (Clean Core)",
+      "svg": "assets/icons/sap-icons/svg/refresh.svg"
+    },
+    {
+      "id": "provision",
+      "domain": "Desarrollo y operaciones",
+      "usage_es": "Aprovisionamiento de subcuentas y servicios BTP",
+      "svg": "assets/icons/sap-icons/svg/provision.svg"
+    },
+    {
+      "id": "measure",
+      "domain": "Desarrollo y operaciones",
+      "usage_es": "Telemetría, SLA y medición de rendimiento",
+      "svg": "assets/icons/sap-icons/svg/measure.svg"
+    },
+    {
+      "id": "flag",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Hito clave, meta o decisión ejecutiva de cierre",
+      "svg": "assets/icons/sap-icons/svg/flag.svg"
+    },
+    {
+      "id": "goal",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Objetivo estratégico o resultado esperado",
+      "svg": "assets/icons/sap-icons/svg/goal.svg"
+    },
+    {
+      "id": "initiative",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Programa de transformación o iniciativa RISE",
+      "svg": "assets/icons/sap-icons/svg/initiative.svg"
+    },
+    {
+      "id": "decision",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Punto de decisión, aprobación o bifurcación",
+      "svg": "assets/icons/sap-icons/svg/decision.svg"
+    },
+    {
+      "id": "checklist",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Lista de verificación, alcance o entregables",
+      "svg": "assets/icons/sap-icons/svg/checklist.svg"
+    },
+    {
+      "id": "checklist-2",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Plan de validación previo a salida en vivo",
+      "svg": "assets/icons/sap-icons/svg/checklist-2.svg"
+    },
+    {
+      "id": "approvals",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Aprobación de comité, firma o gobierno",
+      "svg": "assets/icons/sap-icons/svg/approvals.svg"
+    },
+    {
+      "id": "complete",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Fase completada o criterio cumplido",
+      "svg": "assets/icons/sap-icons/svg/complete.svg"
+    },
+    {
+      "id": "status-positive",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Estado saludable, verde o validado",
+      "svg": "assets/icons/sap-icons/svg/status-positive.svg"
+    },
+    {
+      "id": "status-critical",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Estado en atención, ámbar o riesgo medio",
+      "svg": "assets/icons/sap-icons/svg/status-critical.svg"
+    },
+    {
+      "id": "status-negative",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Estado crítico, bloqueado o descartado",
+      "svg": "assets/icons/sap-icons/svg/status-negative.svg"
+    },
+    {
+      "id": "status-in-process",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "En ejecución, piloto activo o en progreso",
+      "svg": "assets/icons/sap-icons/svg/status-in-process.svg"
+    },
+    {
+      "id": "alert",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Riesgo relevante o alerta de gobierno",
+      "svg": "assets/icons/sap-icons/svg/alert.svg"
+    },
+    {
+      "id": "warning",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Advertencia de dependencia o restricción",
+      "svg": "assets/icons/sap-icons/svg/warning.svg"
+    },
+    {
+      "id": "hint",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Pista técnica, recomendación o buena práctica",
+      "svg": "assets/icons/sap-icons/svg/hint.svg"
+    },
+    {
+      "id": "information",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Contexto adicional, nota técnica o referencia",
+      "svg": "assets/icons/sap-icons/svg/information.svg"
+    },
+    {
+      "id": "question-mark",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Pregunta central, repaso o sección Q&A",
+      "svg": "assets/icons/sap-icons/svg/question-mark.svg"
+    },
+    {
+      "id": "calendar",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Semanas, trimestres o fecha objetivo",
+      "svg": "assets/icons/sap-icons/svg/calendar.svg"
+    },
+    {
+      "id": "history",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Situación actual, histórico o legado",
+      "svg": "assets/icons/sap-icons/svg/history.svg"
+    },
+    {
+      "id": "future",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Estado objetivo, evolución futura o visión",
+      "svg": "assets/icons/sap-icons/svg/future.svg"
+    },
+    {
+      "id": "step",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Paso secuencial dentro de un proceso",
+      "svg": "assets/icons/sap-icons/svg/step.svg"
+    },
+    {
+      "id": "journey-depart",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Punto de partida del viaje a la nube",
+      "svg": "assets/icons/sap-icons/svg/journey-depart.svg"
+    },
+    {
+      "id": "journey-change",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Transición o transformación intermedia",
+      "svg": "assets/icons/sap-icons/svg/journey-change.svg"
+    },
+    {
+      "id": "journey-arrive",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Llegada a estado objetivo o salida en vivo",
+      "svg": "assets/icons/sap-icons/svg/journey-arrive.svg"
+    },
+    {
+      "id": "rhombus-milestone",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Hito de comité o entrega formal",
+      "svg": "assets/icons/sap-icons/svg/rhombus-milestone.svg"
+    },
+    {
+      "id": "task",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Entregable o acción asignada a un responsable",
+      "svg": "assets/icons/sap-icons/svg/task.svg"
+    },
+    {
+      "id": "opportunities",
+      "domain": "Hoja de ruta y decisiones",
+      "usage_es": "Oportunidad de mejora o caso de negocio",
+      "svg": "assets/icons/sap-icons/svg/opportunities.svg"
+    },
+    {
+      "id": "education",
+      "domain": "Aprendizaje y documentación",
+      "usage_es": "Certificación SAP, formación y habilitación",
+      "svg": "assets/icons/sap-icons/svg/education.svg"
+    },
+    {
+      "id": "e-learning",
+      "domain": "Aprendizaje y documentación",
+      "usage_es": "Módulo de estudio, curso interactivo o SAP Learning",
+      "svg": "assets/icons/sap-icons/svg/e-learning.svg"
+    },
+    {
+      "id": "course-book",
+      "domain": "Aprendizaje y documentación",
+      "usage_es": "Manual, guía de estudio o documentación técnica",
+      "svg": "assets/icons/sap-icons/svg/course-book.svg"
+    },
+    {
+      "id": "learning-assistant",
+      "domain": "Aprendizaje y documentación",
+      "usage_es": "Repaso guiado, práctica o acompañamiento",
+      "svg": "assets/icons/sap-icons/svg/learning-assistant.svg"
+    },
+    {
+      "id": "document",
+      "domain": "Aprendizaje y documentación",
+      "usage_es": "Documento de arquitectura, especificación o contrato",
+      "svg": "assets/icons/sap-icons/svg/document.svg"
+    },
+    {
+      "id": "document-text",
+      "domain": "Aprendizaje y documentación",
+      "usage_es": "Política, estándar o lineamiento escrito",
+      "svg": "assets/icons/sap-icons/svg/document-text.svg"
+    },
+    {
+      "id": "documents",
+      "domain": "Aprendizaje y documentación",
+      "usage_es": "Repositorio de documentación o entregables",
+      "svg": "assets/icons/sap-icons/svg/documents.svg"
+    },
+    {
+      "id": "folder",
+      "domain": "Aprendizaje y documentación",
+      "usage_es": "Carpeta, paquete o dominio de organización",
+      "svg": "assets/icons/sap-icons/svg/folder.svg"
+    },
+    {
+      "id": "search",
+      "domain": "Aprendizaje y documentación",
+      "usage_es": "Descubrimiento, análisis inicial o búsqueda",
+      "svg": "assets/icons/sap-icons/svg/search.svg"
+    },
+    {
+      "id": "filter",
+      "domain": "Aprendizaje y documentación",
+      "usage_es": "Priorización, clasificación o filtrado de alcance",
+      "svg": "assets/icons/sap-icons/svg/filter.svg"
+    },
+    {
+      "id": "sales-order",
+      "domain": "Procesos de negocio SAP",
+      "usage_es": "Proceso Order-to-Cash (O2C) y pedidos de venta",
+      "svg": "assets/icons/sap-icons/svg/sales-order.svg"
+    },
+    {
+      "id": "cart",
+      "domain": "Procesos de negocio SAP",
+      "usage_es": "Comercio digital, compras o SAP Ariba",
+      "svg": "assets/icons/sap-icons/svg/cart.svg"
+    },
+    {
+      "id": "shipping-status",
+      "domain": "Procesos de negocio SAP",
+      "usage_es": "Logística, cadena de suministro y entregas",
+      "svg": "assets/icons/sap-icons/svg/shipping-status.svg"
+    },
+    {
+      "id": "inventory",
+      "domain": "Procesos de negocio SAP",
+      "usage_es": "Gestión de inventarios y almacenes (EWM)",
+      "svg": "assets/icons/sap-icons/svg/inventory.svg"
+    },
+    {
+      "id": "product",
+      "domain": "Procesos de negocio SAP",
+      "usage_es": "Catálogo de producto o maestro de materiales",
+      "svg": "assets/icons/sap-icons/svg/product.svg"
+    },
+    {
+      "id": "crm-sales",
+      "domain": "Procesos de negocio SAP",
+      "usage_es": "Experiencia de cliente (CX) y gestión comercial",
+      "svg": "assets/icons/sap-icons/svg/crm-sales.svg"
+    },
+    {
+      "id": "expense-report",
+      "domain": "Procesos de negocio SAP",
+      "usage_es": "Gestión de gastos y viajes (SAP Concur)",
+      "svg": "assets/icons/sap-icons/svg/expense-report.svg"
+    },
+    {
+      "id": "payment-approval",
+      "domain": "Procesos de negocio SAP",
+      "usage_es": "Tesorería, pagos y finanzas (Finance)",
+      "svg": "assets/icons/sap-icons/svg/payment-approval.svg"
+    },
+    {
+      "id": "monitor-payments",
+      "domain": "Procesos de negocio SAP",
+      "usage_es": "Monitoreo financiero y flujo de caja",
+      "svg": "assets/icons/sap-icons/svg/monitor-payments.svg"
+    },
+    {
+      "id": "credit-card",
+      "domain": "Procesos de negocio SAP",
+      "usage_es": "Pagos corporativos o suscripción cloud",
+      "svg": "assets/icons/sap-icons/svg/credit-card.svg"
+    },
+    {
+      "id": "badge",
+      "domain": "Procesos de negocio SAP",
+      "usage_es": "Reconocimiento, insignia o nivel de madurez",
+      "svg": "assets/icons/sap-icons/svg/badge.svg"
+    },
+    {
+      "id": "bookmark",
+      "domain": "Procesos de negocio SAP",
+      "usage_es": "Referencia destacada o punto de retorno",
+      "svg": "assets/icons/sap-icons/svg/bookmark.svg"
+    },
+    {
+      "id": "bell",
+      "domain": "Procesos de negocio SAP",
+      "usage_es": "Notificación operativa o alerta en tiempo real",
+      "svg": "assets/icons/sap-icons/svg/bell.svg"
+    },
+    {
+      "id": "email",
+      "domain": "Procesos de negocio SAP",
+      "usage_es": "Comunicación automatizada o aviso a usuarios",
+      "svg": "assets/icons/sap-icons/svg/email.svg"
+    },
+    {
+      "id": "comment",
+      "domain": "Procesos de negocio SAP",
+      "usage_es": "Feedback de negocio, comentarios o notas",
+      "svg": "assets/icons/sap-icons/svg/comment.svg"
+    },
+    {
+      "id": "discussion",
+      "domain": "Procesos de negocio SAP",
+      "usage_es": "Sesión de trabajo, taller o comité",
+      "svg": "assets/icons/sap-icons/svg/discussion.svg"
+    },
+    {
+      "id": "present",
+      "domain": "Procesos de negocio SAP",
+      "usage_es": "Presentación ejecutiva o demostración en vivo",
+      "svg": "assets/icons/sap-icons/svg/present.svg"
+    },
+    {
+      "id": "projector",
+      "domain": "Procesos de negocio SAP",
+      "usage_es": "Proyección en sala o comité directivo",
+      "svg": "assets/icons/sap-icons/svg/projector.svg"
+    },
+    {
+      "id": "accept",
+      "domain": "Procesos de negocio SAP",
+      "usage_es": "Confirmación, visto bueno o prueba exitosa",
+      "svg": "assets/icons/sap-icons/svg/accept.svg"
+    },
+    {
+      "id": "decline",
+      "domain": "Procesos de negocio SAP",
+      "usage_es": "Rechazo, opción descartada o bloqueo",
+      "svg": "assets/icons/sap-icons/svg/decline.svg"
+    },
+    {
+      "id": "arrow-right",
+      "domain": "Navegación",
+      "usage_es": "Flujo izquierda a derecha o avance",
+      "svg": "assets/icons/sap-icons/svg/arrow-right.svg"
+    },
+    {
+      "id": "arrow-left",
+      "domain": "Navegación",
+      "usage_es": "Retorno al índice o paso anterior",
+      "svg": "assets/icons/sap-icons/svg/arrow-left.svg"
+    },
+    {
+      "id": "navigation-right-arrow",
+      "domain": "Navegación",
+      "usage_es": "Siguiente paso o detalle",
+      "svg": "assets/icons/sap-icons/svg/navigation-right-arrow.svg"
+    },
+    {
+      "id": "navigation-left-arrow",
+      "domain": "Navegación",
+      "usage_es": "Regresar al cierre o resumen",
+      "svg": "assets/icons/sap-icons/svg/navigation-left-arrow.svg"
+    },
+    {
+      "id": "home",
+      "domain": "Navegación",
+      "usage_es": "Inicio, portada o menú principal",
+      "svg": "assets/icons/sap-icons/svg/home.svg"
+    },
+    {
+      "id": "grid",
+      "domain": "Navegación",
+      "usage_es": "Vista general de capacidades o cuadrícula",
+      "svg": "assets/icons/sap-icons/svg/grid.svg"
+    },
+    {
+      "id": "list",
+      "domain": "Navegación",
+      "usage_es": "Agenda, resumen ordenado o listado",
+      "svg": "assets/icons/sap-icons/svg/list.svg"
+    },
+    {
+      "id": "tag",
+      "domain": "Navegación",
+      "usage_es": "Etiqueta, categoría o metadato",
+      "svg": "assets/icons/sap-icons/svg/tag.svg"
+    },
+    {
+      "id": "tags",
+      "domain": "Navegación",
+      "usage_es": "Clasificación múltiple o atributos de gobierno",
+      "svg": "assets/icons/sap-icons/svg/tags.svg"
+    },
+    {
+      "id": "paper-plane",
+      "domain": "Navegación",
+      "usage_es": "Envío, publicación o entrega a producción",
+      "svg": "assets/icons/sap-icons/svg/paper-plane.svg"
+    },
+    {
+      "id": "sap-logo-shape",
+      "domain": "Navegación",
+      "usage_es": "Identidad visual del ecosistema SAP",
+      "svg": "assets/icons/sap-icons/svg/sap-logo-shape.svg"
+    }
+  ]
+}

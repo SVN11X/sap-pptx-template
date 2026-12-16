@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual de Marca: SAP Horizon Executive 2026</title>
+  <style>
+    @page { size: A4; margin: 16mm 16mm 16mm 16mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "72", "Segoe UI", Arial, sans-serif;
+      color: #1D2D3E;
+      background: #FFFFFF;
+      margin: 0;
+      padding: 0;
+      line-height: 1.48;
+      font-size: 10.5pt;
+    }
+    .cover {
+      background: linear-gradient(135deg, #002A86 0%, #0040B0 65%, #0070F2 100%);
+      color: #FFFFFF;
+      padding: 34px 36px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+    }
+    .cover .eyebrow {
+      display: inline-block;
+      background: rgba(137, 209, 255, 0.22);
+      border: 1px solid #89D1FF;
+      color: #89D1FF;
+      font-weight: 600;
+      font-size: 9pt;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.4px;
+    }
+    .cover h1 {
+      font-family: "72 Brand", "72", "Segoe UI", sans-serif;
+      font-size: 24pt;
+      margin: 0 0 8px 0;
+      font-weight: 600;
+    }
+    .cover p {
+      margin: 0;
+      color: #D5E8FF;
+      font-size: 11pt;
+    }
+    .disclaimer {
+      background: #F5F6F7;
+      border-left: 4px solid #0070F2;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 9.2pt;
+      color: #556B82;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-family: "72 Brand", "72", "Segoe UI", sans-serif;
+      color: #0057D2;
+      font-size: 14pt;
+      margin: 22px 0 10px 0;
+      border-bottom: 1.5px solid #D5DADD;
+      padding-bottom: 4px;
+      page-break-after: avoid;
+    }
+    h3 {
+      color: #1D2D3E;
+      font-size: 11pt;
+      margin: 14px 0 6px 0;
+      page-break-after: avoid;
+    }
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 12px 0 18px 0;
+    }
+    .swatch {
+      border: 1px solid #D5DADD;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #FFFFFF;
+      page-break-inside: avoid;
+    }
+    .swatch-bar { height: 40px; }
+    .swatch-meta { padding: 7px 9px; font-size: 8.5pt; }
+    .swatch-meta strong { display: block; color: #1D2D3E; font-size: 9pt; }
+    .swatch-meta code { font-family: "72 Mono", Consolas, monospace; color: #0057D2; }
+    .swatch-meta span { display: block; color: #556B82; margin-top: 2px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 9.2pt;
+    }
+    th {
+      background: #EBF8FF;
+      color: #1D2D3E;
+      text-align: left;
+      padding: 7px 9px;
+      border-bottom: 2px solid #0070F2;
+    }
+    td {
+      padding: 6px 9px;
+      border-bottom: 1px solid #EAECEE;
+      vertical-align: top;
+    }
+    code {
+      font-family: "72 Mono", Consolas, monospace;
+      background: #F5F6F7;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-size: 8.8pt;
+      color: #0057D2;
+    }
+    .cards-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 10px 0 16px 0;
+    }
+    .card {
+      border: 1px solid #D5DADD;
+      border-radius: 8px;
+      padding: 11px 13px;
+      background: #FFFFFF;
+      page-break-inside: avoid;
+    }
+    .card h4 { margin: 0 0 6px 0; color: #0057D2; font-size: 10pt; }
+    .card ul { margin: 0; padding-left: 16px; }
+    .card li { margin-bottom: 4px; font-size: 9.2pt; }
+    .zones {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0 16px 0;
+    }
+    .zone {
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 8.6pt;
+      page-break-inside: avoid;
+    }
+    .zone strong { display: block; margin-bottom: 2px; }
+    .footer-doc {
+      margin-top: 24px;
+      padding-top: 10px;
+      border-top: 1px solid #D5DADD;
+      font-size: 8.5pt;
+      color: #556B82;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="cover">
+    <div class="eyebrow">BRAND KIT · EDICIÓN 2026</div>
+    <h1>SAP Horizon Executive</h1>
+    <p>Manual de marca, tokens visuales, tipografía oficial SAP 72 e iconografía SAP BTP para presentaciones ejecutivas y técnicas en PowerPoint y Copilot.</p>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Aviso de marca:</strong> Proyecto comunitario independiente, <strong>no oficial ni respaldado por SAP SE</strong>. SAP, SAP S/4HANA, SAP BTP, SAP HANA, SAP Fiori, SAP Build, SAP Datasphere, SAP Analytics Cloud y Joule son marcas registradas de SAP SE. Coloca siempre tu logotipo primero al usar co-branding.
+  </div>
+
+  <h2>1. Paleta oficial SAP Horizon Executive (12 colores XML)</h2>
+  <p>Basada en los tokens de <code>sap_horizon</code>, <code>SAP Colors 2023</code> y <code>SAP/btp-solution-diagrams</code>, verificada bajo contraste <strong>WCAG 2.1 AA</strong>.</p>
+
+  <div class="swatch-grid">
+    <div class="swatch"><div class="swatch-bar" style="background:#0070F2"></div><div class="swatch-meta"><strong>SAP Horizon Blue</strong><code>#0070F2</code><span>accent1 · Primario y BTP</span></div></div>
+    <div class="swatch"><div class="swatch-bar" style="background:#1D2D3E"></div><div class="swatch-meta"><strong>Deep Horizon Ink</strong><code>#1D2D3E</code><span>dk1 · Texto principal</span></div></div>
+    <div class="swatch"><div class="swatch-bar" style="background:#002A86"></div><div class="swatch-meta"><strong>SAP Deep Cobalt</strong><code>#002A86</code><span>hlink · Paneles SAP 2026</span></div></div>
+    <div class="swatch"><div class="swatch-bar" style="background:#475E75"></div><div class="swatch-meta"><strong>Slate Secondary</strong><code>#475E75</code><span>dk2 · Evidencia y pie</span></div></div>
+    <div class="swatch"><div class="swatch-bar" style="background:#188918"></div><div class="swatch-meta"><strong>Horizon Positive</strong><code>#188918</code><span>accent2 · Ahorro y Auth</span></div></div>
+    <div class="swatch"><div class="swatch-bar" style="background:#E76500"></div><div class="swatch-meta"><strong>SAP Mango Critical</strong><code>#E76500</code><span>accent3 · Foco y fases</span></div></div>
+    <div class="swatch"><div class="swatch-bar" style="background:#D20A0A"></div><div class="swatch-meta"><strong>Negative Red</strong><code>#D20A0A</code><span>accent4 · Riesgos</span></div></div>
+    <div class="swatch"><div class="swatch-bar" style="background:#5D36FF"></div><div class="swatch-meta"><strong>Joule Indigo</strong><code>#5D36FF</code><span>accent5 · SAP Business AI</span></div></div>
+    <div class="swatch"><div class="swatch-bar" style="background:#07838F"></div><div class="swatch-meta"><strong>Horizon Teal</strong><code>#07838F</code><span>accent6 · Datasphere / BI</span></div></div>
+    <div class="swatch"><div class="swatch-bar" style="background:#0057D2"></div><div class="swatch-meta"><strong>Accent Blue AA</strong><code>#0057D2</code><span>hlink · Enlaces 6.65:1</span></div></div>
+    <div class="swatch"><div class="swatch-bar" style="background:#F5F6F7;border-bottom:1px solid #D5DADD"></div><div class="swatch-meta"><strong>Horizon Canvas</strong><code>#F5F6F7</code><span>lt2 · Paneles y no-SAP</span></div></div>
+    <div class="swatch"><div class="swatch-bar" style="background:#FFFFFF;border-bottom:1px solid #D5DADD"></div><div class="swatch-meta"><strong>Blanco puro</strong><code>#FFFFFF</code><span>lt1 · Lienzo principal</span></div></div>
+  </div>
+
+  <h2>2. Zonas y conectores oficiales de SAP BTP Solution Diagrams</h2>
+  <div class="zones">
+    <div class="zone" style="background:#EBF8FF;border:1.5px solid #0070F2"><strong>SAP / SAP BTP (L0)</strong>Fondo <code>#EBF8FF</code> · Borde <code>#0070F2</code></div>
+    <div class="zone" style="background:#FFFFFF;border:1.5px solid #1B90FF"><strong>Subcuenta / Runtime (L1)</strong>Fondo <code>#FFFFFF</code> · Borde <code>#1B90FF</code></div>
+    <div class="zone" style="background:#F5F6F7;border:1.5px solid #475E75"><strong>No-SAP / On-Premises</strong>Fondo <code>#F5F6F7</code> · Borde <code>#475E75</code></div>
+    <div class="zone" style="background:#F1ECFF;border:1.5px solid #5D36FF"><strong>SAP Business AI / Joule</strong>Fondo <code>#F1ECFF</code> · Borde <code>#5D36FF</code></div>
+    <div class="zone" style="background:#DAFDF5;border:1.5px solid #07838F"><strong>Datasphere / Analytics</strong>Fondo <code>#DAFDF5</code> · Borde <code>#07838F</code></div>
+    <div class="zone" style="background:#FFF0FA;border:1.5px solid #CC00DC"><strong>Identidad y Confianza</strong>Fondo <code>#FFF0FA</code> · Borde <code>#CC00DC</code></div>
+  </div>
+
+  <h2>3. Tipografía oficial SAP 72 (Apache License 2.0)</h2>
+  <table>
+    <thead>
+      <tr><th>Nivel</th><th>Familia y peso</th><th>Tamaño</th><th>Uso</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Portada</td><td><code>72 Brand Medium</code></td><td>52 – 60 pt</td><td>Máximo 2 líneas orientadas al resultado de negocio</td></tr>
+      <tr><td>Portadilla</td><td><code>72 Brand Medium</code></td><td>48 – 56 pt</td><td>Título de capítulo (2 a 4 palabras) + resumen de 1 línea</td></tr>
+      <tr><td>Titular de acción</td><td><code>72 Brand Medium</code></td><td>26 – 30 pt</td><td>Conclusión Assertion-Evidence (máx. 14 palabras)</td></tr>
+      <tr><td>Cifra héroe</td><td><code>72 Brand Medium</code></td><td>64 – 84 pt</td><td>Máximo 3 números ancla comparados por lámina</td></tr>
+      <tr><td>Título de tarjeta</td><td><code>72 Semibold</code></td><td>15 – 18 pt</td><td>Encabezados de zona, pilar o tarjeta</td></tr>
+      <tr><td>Cuerpo</td><td><code>72 Regular</code></td><td>13 – 14 pt</td><td>Texto legible en sala (nunca menor a 12 pt)</td></tr>
+      <tr><td>Código / CLI</td><td><code>72 Mono Regular</code></td><td>12 – 14 pt</td><td>Comandos <code>btp</code>, CDS, ABAP, APIs y cifras</td></tr>
+      <tr><td>Pie de página</td><td><code>72 Regular</code></td><td>9 – 10 pt</td><td>Marca y número de lámina en <code>#556B82</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Metodología ejecutiva, iconografía y los 12 masters</h2>
+  <div class="cards-2">
+    <div class="card">
+      <h4>Reglas de narrativa y voz</h4>
+      <ul>
+        <li><strong>Assertion-Evidence:</strong> titulares como hallazgo accionable, nunca etiquetas genéricas.</li>
+        <li><strong>Escenario vs. Diccionario:</strong> CPEA, BTPEA, FUE y fórmulas van a Notas del orador.</li>
+        <li><strong>Siglas al pie:</strong> cada sigla o término en inglés se explica una sola vez donde aparece primero.</li>
+        <li><strong>Cero meta-texto y puntuación limpia:</strong> sin <code>;</code>, <code>—</code>, <code>•</code>, <code>·</code>, <code>~</code> ni comillas simples.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Sistema de iconos y 12 masters</h4>
+      <ul>
+        <li><strong>SAP BTP Oficial:</strong> 31 iconos Core + 97 Categoría de <code>SAP/btp-solution-diagrams</code>.</li>
+        <li><strong>SAP Fiori Horizon UI:</strong> 160 iconos vectoriales recoloreables para capítulos y UI.</li>
+        <li><strong>12 Slide Masters reales:</strong> <code>M01_Cover_Dark</code> a <code>M12_Decision_Closure</code>.</li>
+        <li><strong>Movimiento coherente:</strong> Morph entre capítulos y revelado progresivo al clic en estudio.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-doc">
+    <span>SAP Horizon Executive 2026 · Plantilla comunitaria independiente</span>
+    <span>Licencia código MIT · Fuentes e iconos SAP bajo Apache 2.0</span>
+  </div>
+</body>
+</html>

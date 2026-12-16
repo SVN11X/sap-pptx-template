@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "sap-pptx-brand-kit": {
+      "command": "python",
+      "args": ["mcp/server.py"],
+      "description": "Servidor MCP stdio para consultar iconos oficiales SAP BTP, SAP Fiori Horizon UI icons, tokens SAP Horizon Executive, imágenes catalogadas y ejemplos JSON."
+    }
+  }
+}

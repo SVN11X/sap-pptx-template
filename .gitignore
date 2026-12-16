@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated distributions and previews
+dist/
+*.tmp
+
+# Raw source archives provided locally (preserved outside Git history)
+raw-sources/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.env
+
+# standard
+.standards/
+.env.*
+!.env.example
+*.log
+.idea/
+.cloakbrowser/
+.fast/
+fast/target/
+*.replay.json
+*.safetensors
+*.pth
+*.blend
+*.mp4
+*.mov
+build/
+*.egg-info/
+node_modules/
+target/
+.coverage
+coverage/
+.pytest_cache/
+.ruff_cache/

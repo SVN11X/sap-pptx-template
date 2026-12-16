@@ -1,0 +1,1486 @@
+{
+  "schema_version": "1.0.0",
+  "source": "SAP BTP Solution Diagrams (SAP/btp-solution-diagrams, Apache 2.0) + complementos comunitarios",
+  "source_url": "https://github.com/SAP/btp-solution-diagrams",
+  "policy": {
+    "default_system": "SAP BTP Solution Diagrams oficial (31 iconos Core + 97 servicios adicionales en Category)",
+    "community_folder": "assets/icons/community/",
+    "label_rule": "Acompañar siempre cada icono con el nombre oficial del producto o servicio SAP debajo o al lado.",
+    "style_group_rule": "Mantén coherencia visual en cada zona: usa los iconos circulares oficiales de SAP BTP (core/ y category/) para servicios SAP, y reserva community/ (Azure for SAP o badges) para zonas de hiperescalador o referencia."
+  },
+  "core_icons": [
+    {
+      "id": "cloud-connector",
+      "name": "Cloud Connector",
+      "aliases": [
+        "SAP Cloud Connector",
+        "SCC"
+      ],
+      "png": "assets/icons/core/cloud-connector/cloud-connector.png",
+      "svg": "assets/icons/core/cloud-connector/cloud-connector.svg",
+      "source_file": "32148-cloud-connector_sd.svg",
+      "description_es": "Túnel seguro inverso que conecta aplicaciones en SAP BTP con sistemas on-premise sin abrir puertos entrantes en el firewall corporativo.",
+      "when_to_use": "Úsalo siempre que una extensión o integración en SAP BTP consuma servicios de un sistema SAP ECC o SAP S/4HANA local."
+    },
+    {
+      "id": "cloud-logging",
+      "name": "SAP Cloud Logging",
+      "aliases": [
+        "Cloud Logging"
+      ],
+      "png": "assets/icons/core/cloud-logging/cloud-logging.png",
+      "svg": "assets/icons/core/cloud-logging/cloud-logging.svg",
+      "source_file": "31112-cloud-logging_sd.svg",
+      "description_es": "Servicio administrado de observabilidad para ingestar, indexar y analizar logs, métricas y trazas de aplicaciones en SAP BTP.",
+      "when_to_use": "Úsalo en la capa de observabilidad, diagnóstico de incidentes y paneles operativos de rendimiento."
+    },
+    {
+      "id": "identity-authentication",
+      "name": "Identity Authentication",
+      "aliases": [
+        "IAS",
+        "SAP IAS"
+      ],
+      "png": "assets/icons/core/identity-authentication/identity-authentication.png",
+      "svg": "assets/icons/core/identity-authentication/identity-authentication.svg",
+      "source_file": "32071-identity-authentication_sd.svg",
+      "description_es": "Servicio de autenticación corporativa (SAML 2.0 / OIDC) y MFA para acceso seguro a aplicaciones SAP en la nube.",
+      "when_to_use": "Úsalo en diagramas de seguridad para representar el punto de autenticación única (SSO) y federación de identidad."
+    },
+    {
+      "id": "joule-studio",
+      "name": "Joule Studio",
+      "aliases": [
+        "SAP Joule",
+        "Joule"
+      ],
+      "png": "assets/icons/core/joule-studio/joule-studio.png",
+      "svg": "assets/icons/core/joule-studio/joule-studio.svg",
+      "source_file": "35158-joule studio_sd.svg",
+      "description_es": "Entorno en SAP Build para diseñar, probar y publicar habilidades y agentes personalizados del copiloto empresarial Joule.",
+      "when_to_use": "Úsalo al presentar agentes de IA generativa, asistentes conversacionales o automatizaciones guiadas por lenguaje natural en SAP."
+    },
+    {
+      "id": "sap-ai-core",
+      "name": "SAP AI Core",
+      "aliases": [
+        "AI Core",
+        "Generative AI Hub"
+      ],
+      "png": "assets/icons/core/sap-ai-core/sap-ai-core.png",
+      "svg": "assets/icons/core/sap-ai-core/sap-ai-core.svg",
+      "source_file": "20058-sap-ai-core_sd.svg",
+      "description_es": "Servicio gestionado en SAP BTP para entrenar, desplegar y operar modelos de inteligencia artificial y Generative AI Hub a escala.",
+      "when_to_use": "Úsalo para inferencia productiva, orquestación de modelos fundacionales, RAG empresarial y flujos de IA conectados a procesos SAP."
+    },
+    {
+      "id": "sap-ai-launchpad",
+      "name": "SAP AI Launchpad",
+      "aliases": [
+        "AI Launchpad"
+      ],
+      "png": "assets/icons/core/sap-ai-launchpad/sap-ai-launchpad.png",
+      "svg": "assets/icons/core/sap-ai-launchpad/sap-ai-launchpad.svg",
+      "source_file": "20059-sap-ai-launchpad_sd.svg",
+      "description_es": "Aplicación centralizada para administrar el ciclo de vida, escenarios, prompts y despliegues de IA en múltiples entornos.",
+      "when_to_use": "Úsalo para gobierno operativo de modelos de IA, monitoreo de despliegues y gestión del Generative AI Hub."
+    },
+    {
+      "id": "sap-analytics-cloud",
+      "name": "SAP Analytics Cloud",
+      "aliases": [
+        "SAC"
+      ],
+      "png": "assets/icons/core/sap-analytics-cloud/sap-analytics-cloud.png",
+      "svg": "assets/icons/core/sap-analytics-cloud/sap-analytics-cloud.svg",
+      "source_file": "20061-sap-analytics-cloud_sd.svg",
+      "description_es": "Plataforma SaaS unificada de inteligencia de negocios (BI), planificación empresarial (xP&A) y analítica predictiva.",
+      "when_to_use": "Úsalo para tableros ejecutivos, planificación financiera integrada y consumo analítico sobre SAP Datasphere o SAP HANA Cloud."
+    },
+    {
+      "id": "sap-audit-log-service",
+      "name": "SAP Audit Log Service",
+      "aliases": [
+        "Audit Log"
+      ],
+      "png": "assets/icons/core/sap-audit-log-service/sap-audit-log-service.png",
+      "svg": "assets/icons/core/sap-audit-log-service/sap-audit-log-service.svg",
+      "source_file": "10014-sap-audit-log-service_sd.svg",
+      "description_es": "Servicio centralizado para registrar, conservar y consultar eventos de auditoría de seguridad, accesos y cambios de configuración.",
+      "when_to_use": "Úsalo en bloques de seguridad, cumplimiento normativo y trazabilidad operativa en SAP BTP."
+    },
+    {
+      "id": "sap-btp-abap-environment",
+      "name": "SAP BTP, ABAP environment",
+      "aliases": [
+        "Steampunk",
+        "ABAP Cloud"
+      ],
+      "png": "assets/icons/core/sap-btp-abap-environment/sap-btp-abap-environment.png",
+      "svg": "assets/icons/core/sap-btp-abap-environment/sap-btp-abap-environment.svg",
+      "source_file": "20016-sap-btp_abap-environment_sd.svg",
+      "description_es": "Entorno administrado en la nube para ejecutar extensiones ABAP Cloud limpias y desacopladas del núcleo ERP.",
+      "when_to_use": "Úsalo cuando el equipo ya domina ABAP y necesita migrar código Z a extensiones Clean Core side-by-side."
+    },
+    {
+      "id": "sap-btp-cloud-foundry-runtime",
+      "name": "SAP BTP, Cloud Foundry runtime",
+      "aliases": [
+        "Cloud Foundry",
+        "CF Runtime"
+      ],
+      "png": "assets/icons/core/sap-btp-cloud-foundry-runtime/sap-btp-cloud-foundry-runtime.png",
+      "svg": "assets/icons/core/sap-btp-cloud-foundry-runtime/sap-btp-cloud-foundry-runtime.svg",
+      "source_file": "10017-sap-btp_cloud-foundry-runtime_sd.svg",
+      "description_es": "Entorno PaaS gestionado para desplegar microservicios y aplicaciones políglotas con escalado rápido y binding de servicios.",
+      "when_to_use": "Úsalo como runtime predeterminado para aplicaciones web, servicios CAP y APIs empresariales sin operar Kubernetes."
+    },
+    {
+      "id": "sap-btp-kyma-runtime",
+      "name": "SAP BTP, Kyma runtime",
+      "aliases": [
+        "Kyma",
+        "Kubernetes SAP BTP"
+      ],
+      "png": "assets/icons/core/sap-btp-kyma-runtime/sap-btp-kyma-runtime.png",
+      "svg": "assets/icons/core/sap-btp-kyma-runtime/sap-btp-kyma-runtime.svg",
+      "source_file": "20065-sap-btp_kyma-runtime_sd.svg",
+      "description_es": "Entorno gestionado basado en Kubernetes con malla de servicios y funciones sin servidor para cargas nativas de la nube.",
+      "when_to_use": "Úsalo en arquitecturas de contenedores complejos, microservicios de alta escala o extensiones orientadas a eventos sobre Kubernetes."
+    },
+    {
+      "id": "sap-build",
+      "name": "SAP Build",
+      "aliases": [
+        "Build"
+      ],
+      "png": "assets/icons/core/sap-build/sap-build.png",
+      "svg": "assets/icons/core/sap-build/sap-build.svg",
+      "source_file": "34157-sap-build_sd.svg",
+      "description_es": "Suite unificada de desarrollo de aplicaciones, automatización de procesos y sitios de trabajo digitales sobre SAP BTP.",
+      "when_to_use": "Úsalo como paraguas para iniciativas de Clean Core, extensibilidad side-by-side y empoderamiento de equipos pro-code y low-code."
+    },
+    {
+      "id": "sap-build-apps",
+      "name": "SAP Build Apps",
+      "aliases": [
+        "Build Apps"
+      ],
+      "png": "assets/icons/core/sap-build-apps/sap-build-apps.png",
+      "svg": "assets/icons/core/sap-build-apps/sap-build-apps.svg",
+      "source_file": "31066-sap-build-apps_sd.svg",
+      "description_es": "Entorno visual low-code/no-code para construir aplicaciones web y móviles empresariales conectadas a sistemas SAP.",
+      "when_to_use": "Úsalo para prototipado rápido, apps de negocio departamentales y extensiones de experiencia de usuario sin código complejo."
+    },
+    {
+      "id": "sap-build-code",
+      "name": "SAP Build Code",
+      "aliases": [
+        "Build Code"
+      ],
+      "png": "assets/icons/core/sap-build-code/sap-build-code.png",
+      "svg": "assets/icons/core/sap-build-code/sap-build-code.svg",
+      "source_file": "31109-sap-build-code_sd.svg",
+      "description_es": "Entorno de desarrollo profesional con asistencia de IA Joule optimizado para Java, JavaScript, SAP CAP y SAP Fiori.",
+      "when_to_use": "Úsalo para equipos pro-code que construyen microservicios y extensiones full-stack bajo arquitectura Clean Core."
+    },
+    {
+      "id": "sap-build-process-automation",
+      "name": "SAP Build Process Automation",
+      "aliases": [
+        "SBPA",
+        "Build Process Automation"
+      ],
+      "png": "assets/icons/core/sap-build-process-automation/sap-build-process-automation.png",
+      "svg": "assets/icons/core/sap-build-process-automation/sap-build-process-automation.svg",
+      "source_file": "31067-sap-build-process-automation_sd.svg",
+      "description_es": "Servicio unificado de flujos de aprobación, reglas de negocio y automatización robótica de procesos (RPA) en SAP BTP.",
+      "when_to_use": "Úsalo para automatizar aprobaciones de pedidos, conciliaciones repetitivas y flujos entre SAP S/4HANA y correo o formularios."
+    },
+    {
+      "id": "sap-build-work-zone",
+      "name": "SAP Build Work Zone",
+      "aliases": [
+        "Work Zone",
+        "SAP Launchpad"
+      ],
+      "png": "assets/icons/core/sap-build-work-zone/sap-build-work-zone.png",
+      "svg": "assets/icons/core/sap-build-work-zone/sap-build-work-zone.svg",
+      "source_file": "31068-sap-build-work-zone_sd.svg",
+      "description_es": "Punto central de acceso empresarial que unifica aplicaciones SAP Fiori, apps personalizadas y contenido corporativo por rol.",
+      "when_to_use": "Úsalo como portal único del usuario final para acceder a SAP S/4HANA, extensiones en SAP BTP y tareas pendientes."
+    },
+    {
+      "id": "sap-business-application-studio",
+      "name": "SAP Business Application Studio",
+      "aliases": [
+        "BAS"
+      ],
+      "png": "assets/icons/core/sap-business-application-studio/sap-business-application-studio.png",
+      "svg": "assets/icons/core/sap-business-application-studio/sap-business-application-studio.svg",
+      "source_file": "20069-sap-business-application-studio_sd.svg",
+      "description_es": "Entorno de desarrollo integrado (IDE) en la nube preconfigurado para SAP Fiori, CAP, SAP HANA y flujos móviles.",
+      "when_to_use": "Úsalo para mostrar el espacio de trabajo del desarrollador conectado a repositorios Git y despliegues en SAP BTP."
+    },
+    {
+      "id": "sap-business-data-cloud",
+      "name": "SAP Business Data Cloud",
+      "aliases": [
+        "BDC"
+      ],
+      "png": "assets/icons/core/sap-business-data-cloud/sap-business-data-cloud.png",
+      "svg": "assets/icons/core/sap-business-data-cloud/sap-business-data-cloud.svg",
+      "source_file": "34152-sap-business-data-cloud_sd.svg",
+      "description_es": "Plataforma gestionada que unifica SAP Datasphere, SAP Analytics Cloud y datos de negocio SAP listos para analítica e IA.",
+      "when_to_use": "Úsalo en arquitecturas modernas de datos empresariales que combinan gobierno semántico SAP con inteligencia artificial y analítica."
+    },
+    {
+      "id": "sap-cloud-alm",
+      "name": "SAP Cloud ALM",
+      "aliases": [
+        "Cloud ALM",
+        "CALM"
+      ],
+      "png": "assets/icons/core/sap-cloud-alm/sap-cloud-alm.png",
+      "svg": "assets/icons/core/sap-cloud-alm/sap-cloud-alm.svg",
+      "source_file": "34156-sap-cloud-alm_sd.svg",
+      "description_es": "Plataforma SaaS de gestión del ciclo de vida de aplicaciones para implementar, monitorear y operar soluciones SAP en la nube e híbridas.",
+      "when_to_use": "Úsalo para gobierno de proyectos RISE with SAP, monitoreo end-to-end, gestión de despliegues y alertas operativas."
+    },
+    {
+      "id": "sap-cloud-application-programming-model",
+      "name": "SAP CAP",
+      "aliases": [
+        "Cloud Application Programming Model"
+      ],
+      "png": "assets/icons/core/sap-cloud-application-programming-model/sap-cloud-application-programming-model.png",
+      "svg": "assets/icons/core/sap-cloud-application-programming-model/sap-cloud-application-programming-model.svg",
+      "source_file": "33146-sap-cloud-application-programming-model_sd.svg",
+      "description_es": "Marco de trabajo estándar de SAP (Node.js y Java) para desarrollar servicios y extensiones de negocio escalables en SAP BTP.",
+      "when_to_use": "Úsalo como arquitectura recomendada para extensiones side-by-side Clean Core con modelos CDS y servicios OData."
+    },
+    {
+      "id": "sap-cloud-identity-services",
+      "name": "SAP Cloud Identity Services",
+      "aliases": [
+        "CIS",
+        "Cloud Identity"
+      ],
+      "png": "assets/icons/core/sap-cloud-identity-services/sap-cloud-identity-services.png",
+      "svg": "assets/icons/core/sap-cloud-identity-services/sap-cloud-identity-services.svg",
+      "source_file": "32129-sap-cloud-identity-services_sd.svg",
+      "description_es": "Suite de servicios de identidad (autenticación, aprovisionamiento y directorio) para inicio de sesión único y confianza en el ecosistema SAP.",
+      "when_to_use": "Úsalo como capa central de identidad federada con Microsoft Entra ID u otro IdP corporativo hacia SAP BTP y SAP S/4HANA."
+    },
+    {
+      "id": "sap-cloud-transport-management",
+      "name": "SAP Cloud Transport Management",
+      "aliases": [
+        "cTMS",
+        "Transport Management"
+      ],
+      "png": "assets/icons/core/sap-cloud-transport-management/sap-cloud-transport-management.png",
+      "svg": "assets/icons/core/sap-cloud-transport-management/sap-cloud-transport-management.svg",
+      "source_file": "20076-sap-cloud-transport-management_sd.svg",
+      "description_es": "Servicio de gobierno que controla la promoción auditada de artefactos entre subcuentas de desarrollo, calidad y producción.",
+      "when_to_use": "Úsalo para mostrar control de cambios, segregación de funciones y pipelines CI/CD gobernados en SAP BTP."
+    },
+    {
+      "id": "sap-credential-store",
+      "name": "SAP Credential Store",
+      "aliases": [
+        "Credential Store"
+      ],
+      "png": "assets/icons/core/sap-credential-store/sap-credential-store.png",
+      "svg": "assets/icons/core/sap-credential-store/sap-credential-store.svg",
+      "source_file": "31073-sap-credential-store_sd.svg",
+      "description_es": "Bóveda administrada para almacenar y rotar contraseñas, llaves criptográficas y certificados consumidos por aplicaciones en SAP BTP.",
+      "when_to_use": "Úsalo para eliminar secretos embebidos en código y demostrar buenas prácticas de seguridad por diseño."
+    },
+    {
+      "id": "sap-datasphere",
+      "name": "SAP Datasphere",
+      "aliases": [
+        "Datasphere",
+        "Data Warehouse Cloud"
+      ],
+      "png": "assets/icons/core/sap-datasphere/sap-datasphere.png",
+      "svg": "assets/icons/core/sap-datasphere/sap-datasphere.svg",
+      "source_file": "10025-sap-datasphere_sd.svg",
+      "description_es": "Servicio de tejido de datos empresarial (Business Data Fabric) que armoniza y gobierna datos SAP y no SAP con contexto semántico.",
+      "when_to_use": "Úsalo en arquitecturas de gobierno de datos, federación entre SAP S/4HANA y fuentes externas o capa semántica analítica."
+    },
+    {
+      "id": "sap-hana-cloud",
+      "name": "SAP HANA Cloud",
+      "aliases": [
+        "HANA Cloud",
+        "SAP HANA"
+      ],
+      "png": "assets/icons/core/sap-hana-cloud/sap-hana-cloud.png",
+      "svg": "assets/icons/core/sap-hana-cloud/sap-hana-cloud.svg",
+      "source_file": "20083-sap-hana-cloud_sd.svg",
+      "description_es": "Base de datos multimodelo en memoria totalmente administrada en la nube con capacidades vectoriales, espaciales y relacionales.",
+      "when_to_use": "Úsalo como núcleo de datos transaccionales, analíticos o vectoriales para aplicaciones de negocio y extensiones en SAP BTP."
+    },
+    {
+      "id": "sap-integration-suite",
+      "name": "SAP Integration Suite",
+      "aliases": [
+        "Integration Suite"
+      ],
+      "png": "assets/icons/core/sap-integration-suite/sap-integration-suite.png",
+      "svg": "assets/icons/core/sap-integration-suite/sap-integration-suite.svg",
+      "source_file": "32086-sap-integration-suite_sd.svg",
+      "description_es": "Plataforma iPaaS empresarial de SAP BTP para integrar procesos, APIs, eventos y socios comerciales entre nube y on-premise.",
+      "when_to_use": "Úsalo como columna vertebral de integración entre SAP S/4HANA, aplicaciones SaaS de SAP y sistemas externos."
+    },
+    {
+      "id": "sap-integration-suite-advanced-event-mesh",
+      "name": "SAP Integration Suite, advanced event mesh",
+      "aliases": [
+        "Advanced Event Mesh",
+        "AEM"
+      ],
+      "png": "assets/icons/core/sap-integration-suite-advanced-event-mesh/sap-integration-suite-advanced-event-mesh.png",
+      "svg": "assets/icons/core/sap-integration-suite-advanced-event-mesh/sap-integration-suite-advanced-event-mesh.svg",
+      "source_file": "32032-sap-integration-suite_advanced-event-mesh_sd.svg",
+      "description_es": "Malla de eventos empresarial de alto rendimiento para streaming multi-región, filtrado avanzado y gobierno de eventos a gran escala.",
+      "when_to_use": "Úsalo en escenarios distribuidos o híbridos con alto volumen de eventos de negocio y requisitos estrictos de entrega."
+    },
+    {
+      "id": "sap-integration-suite-api-management",
+      "name": "API Management",
+      "aliases": [
+        "SAP API Management",
+        "APIM"
+      ],
+      "png": "assets/icons/core/sap-integration-suite-api-management/sap-integration-suite-api-management.png",
+      "svg": "assets/icons/core/sap-integration-suite-api-management/sap-integration-suite-api-management.svg",
+      "source_file": "32133-sap-integration-suite_api-management_sd.svg",
+      "description_es": "Puerta de enlace y portal de desarrolladores en SAP Integration Suite para publicar, asegurar, limitar y monitorear APIs empresariales.",
+      "when_to_use": "Úsalo para exponer APIs OData o REST de SAP S/4HANA con seguridad centralizada, cuotas y analítica de consumo."
+    },
+    {
+      "id": "sap-integration-suite-cloud-integration",
+      "name": "Cloud Integration",
+      "aliases": [
+        "SAP Cloud Integration",
+        "CPI"
+      ],
+      "png": "assets/icons/core/sap-integration-suite-cloud-integration/sap-integration-suite-cloud-integration.png",
+      "svg": "assets/icons/core/sap-integration-suite-cloud-integration/sap-integration-suite-cloud-integration.svg",
+      "source_file": "32134-sap-integration-suite_cloud-integration_sd.svg",
+      "description_es": "Capacidad de SAP Integration Suite para diseñar y ejecutar flujos de integración proceso a proceso y transformaciones de mensajes.",
+      "when_to_use": "Úsalo en integraciones A2A y B2B, orquestación de flujos de datos y sustitución de SAP Process Orchestration (PI/PO)."
+    },
+    {
+      "id": "sap-integration-suite-event-mesh",
+      "name": "SAP Event Mesh",
+      "aliases": [
+        "Event Mesh"
+      ],
+      "png": "assets/icons/core/sap-integration-suite-event-mesh/sap-integration-suite-event-mesh.png",
+      "svg": "assets/icons/core/sap-integration-suite-event-mesh/sap-integration-suite-event-mesh.svg",
+      "source_file": "31037-sap-integration-suite_event-mesh_sd.svg",
+      "description_es": "Servicio administrado de mensajería asíncrona para desacoplar aplicaciones y extensiones mediante eventos de negocio.",
+      "when_to_use": "Úsalo en arquitecturas orientadas a eventos (EDA) que reaccionan en tiempo real a cambios en SAP S/4HANA sin acoplamiento rígido."
+    },
+    {
+      "id": "sap-private-link-service",
+      "name": "SAP Private Link Service",
+      "aliases": [
+        "Private Link"
+      ],
+      "png": "assets/icons/core/sap-private-link-service/sap-private-link-service.png",
+      "svg": "assets/icons/core/sap-private-link-service/sap-private-link-service.svg",
+      "source_file": "10042-sap-private-link-service_sd.svg",
+      "description_es": "Conectividad de red privada directa entre cargas en SAP BTP y servicios en hiperescaladores sin transitar por Internet público.",
+      "when_to_use": "Úsalo en arquitecturas con requisitos estrictos de aislamiento de red, baja latencia y tráfico privado hacia Azure, AWS o GCP."
+    }
+  ],
+  "category_icons": [
+    {
+      "id": "api-business-hub-enterprise",
+      "name": "API Business Hub Enterprise",
+      "aliases": [],
+      "png": "assets/icons/category/api-business-hub-enterprise/api-business-hub-enterprise.png",
+      "svg": "assets/icons/category/api-business-hub-enterprise/api-business-hub-enterprise.svg",
+      "source_file": "32154-api-business-hub-enterprise_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: API Business Hub Enterprise.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente API Business Hub Enterprise."
+    },
+    {
+      "id": "application-autoscaler",
+      "name": "Application Autoscaler",
+      "aliases": [],
+      "png": "assets/icons/category/application-autoscaler/application-autoscaler.png",
+      "svg": "assets/icons/category/application-autoscaler/application-autoscaler.svg",
+      "source_file": "20051-application-autoscaler_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Application Autoscaler.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Application Autoscaler."
+    },
+    {
+      "id": "application-frontend-service",
+      "name": "Application Frontend Service",
+      "aliases": [],
+      "png": "assets/icons/category/application-frontend-service/application-frontend-service.png",
+      "svg": "assets/icons/category/application-frontend-service/application-frontend-service.svg",
+      "source_file": "34158-application-frontend-service_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Application Frontend Service.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Application Frontend Service."
+    },
+    {
+      "id": "application-vulnerability-report",
+      "name": "Application Vulnerability Report",
+      "aliases": [],
+      "png": "assets/icons/category/application-vulnerability-report/application-vulnerability-report.png",
+      "svg": "assets/icons/category/application-vulnerability-report/application-vulnerability-report.svg",
+      "source_file": "34154-application-vulnerability-report_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Application Vulnerability Report.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Application Vulnerability Report."
+    },
+    {
+      "id": "authorization-management",
+      "name": "Authorization Management",
+      "aliases": [],
+      "png": "assets/icons/category/authorization-management/authorization-management.png",
+      "svg": "assets/icons/category/authorization-management/authorization-management.svg",
+      "source_file": "32127-authorization-management.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Authorization Management.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Authorization Management."
+    },
+    {
+      "id": "business-entity-recognition",
+      "name": "Business Entity Recognition",
+      "aliases": [],
+      "png": "assets/icons/category/business-entity-recognition/business-entity-recognition.png",
+      "svg": "assets/icons/category/business-entity-recognition/business-entity-recognition.svg",
+      "source_file": "31052-business-entity-recognition_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Business Entity Recognition.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Business Entity Recognition."
+    },
+    {
+      "id": "business-process-model-connector-for-sap-signavio-solutions",
+      "name": "Business Process Model Connector For SAP Signavio Solutions",
+      "aliases": [],
+      "png": "assets/icons/category/business-process-model-connector-for-sap-signavio-solutions/business-process-model-connector-for-sap-signavio-solutions.png",
+      "svg": "assets/icons/category/business-process-model-connector-for-sap-signavio-solutions/business-process-model-connector-for-sap-signavio-solutions.svg",
+      "source_file": "33123-business-process-model-connector-for-sap-signavio-solutions_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Business Process Model Connector For SAP Signavio Solutions.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Business Process Model Connector For SAP Signavio Solutions."
+    },
+    {
+      "id": "cloud-integration-automation",
+      "name": "Cloud Integration Automation",
+      "aliases": [],
+      "png": "assets/icons/category/cloud-integration-automation/cloud-integration-automation.png",
+      "svg": "assets/icons/category/cloud-integration-automation/cloud-integration-automation.svg",
+      "source_file": "10002-cloud-integration-automation_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Cloud Integration Automation.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Cloud Integration Automation."
+    },
+    {
+      "id": "customer-data-cloud",
+      "name": "Customer Data Cloud",
+      "aliases": [],
+      "png": "assets/icons/category/customer-data-cloud/customer-data-cloud.png",
+      "svg": "assets/icons/category/customer-data-cloud/customer-data-cloud.svg",
+      "source_file": "34159-customer-data-cloud_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Customer Data Cloud.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Customer Data Cloud."
+    },
+    {
+      "id": "data-attribute-recommendation",
+      "name": "Data Attribute Recommendation",
+      "aliases": [],
+      "png": "assets/icons/category/data-attribute-recommendation/data-attribute-recommendation.png",
+      "svg": "assets/icons/category/data-attribute-recommendation/data-attribute-recommendation.svg",
+      "source_file": "20054-data-attribute-recommendation_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Data Attribute Recommendation.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Data Attribute Recommendation."
+    },
+    {
+      "id": "data-quality-services",
+      "name": "Data Quality Services",
+      "aliases": [],
+      "png": "assets/icons/category/data-quality-services/data-quality-services.png",
+      "svg": "assets/icons/category/data-quality-services/data-quality-services.svg",
+      "source_file": "31055-data-quality-services_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Data Quality Services.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Data Quality Services."
+    },
+    {
+      "id": "decentralized-identity-verification",
+      "name": "Decentralized Identity Verification",
+      "aliases": [],
+      "png": "assets/icons/category/decentralized-identity-verification/decentralized-identity-verification.png",
+      "svg": "assets/icons/category/decentralized-identity-verification/decentralized-identity-verification.svg",
+      "source_file": "33150-decentralized-identity-verification_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Decentralized Identity Verification.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Decentralized Identity Verification."
+    },
+    {
+      "id": "document-classification",
+      "name": "Document Classification",
+      "aliases": [],
+      "png": "assets/icons/category/document-classification/document-classification.png",
+      "svg": "assets/icons/category/document-classification/document-classification.svg",
+      "source_file": "20056-document-classification_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Document Classification.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Document Classification."
+    },
+    {
+      "id": "document-grounding",
+      "name": "Document Grounding",
+      "aliases": [],
+      "png": "assets/icons/category/document-grounding/document-grounding.png",
+      "svg": "assets/icons/category/document-grounding/document-grounding.svg",
+      "source_file": "32124-document-grounding_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Document Grounding.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Document Grounding."
+    },
+    {
+      "id": "document-information-extraction",
+      "name": "Document Information Extraction",
+      "aliases": [],
+      "png": "assets/icons/category/document-information-extraction/document-information-extraction.png",
+      "svg": "assets/icons/category/document-information-extraction/document-information-extraction.svg",
+      "source_file": "10004-document-information-extraction_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Document Information Extraction.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Document Information Extraction."
+    },
+    {
+      "id": "edge-integration-cell",
+      "name": "Edge Integration Cell",
+      "aliases": [],
+      "png": "assets/icons/category/edge-integration-cell/edge-integration-cell.png",
+      "svg": "assets/icons/category/edge-integration-cell/edge-integration-cell.svg",
+      "source_file": "32136-edge-integration-cell_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Edge Integration Cell.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Edge Integration Cell."
+    },
+    {
+      "id": "extensibility-service-for-sap-btp",
+      "name": "Extensibility Service For SAP BTP",
+      "aliases": [],
+      "png": "assets/icons/category/extensibility-service-for-sap-btp/extensibility-service-for-sap-btp.png",
+      "svg": "assets/icons/category/extensibility-service-for-sap-btp/extensibility-service-for-sap-btp.svg",
+      "source_file": "33122-extensibility-service-for-SAP-BTP_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Extensibility Service For SAP BTP.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Extensibility Service For SAP BTP."
+    },
+    {
+      "id": "graph",
+      "name": "Graph",
+      "aliases": [],
+      "png": "assets/icons/category/graph/graph.png",
+      "svg": "assets/icons/category/graph/graph.svg",
+      "source_file": "32087-graph_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Graph.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Graph."
+    },
+    {
+      "id": "identity-directory",
+      "name": "Identity Directory",
+      "aliases": [],
+      "png": "assets/icons/category/identity-directory/identity-directory.png",
+      "svg": "assets/icons/category/identity-directory/identity-directory.svg",
+      "source_file": "32128-identity-directory.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Identity Directory.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Identity Directory."
+    },
+    {
+      "id": "identity-provisioning",
+      "name": "Identity Provisioning",
+      "aliases": [],
+      "png": "assets/icons/category/identity-provisioning/identity-provisioning.png",
+      "svg": "assets/icons/category/identity-provisioning/identity-provisioning.svg",
+      "source_file": "32072-identity-provisioning_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Identity Provisioning.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Identity Provisioning."
+    },
+    {
+      "id": "intelligent-situation-automation",
+      "name": "Intelligent Situation Automation",
+      "aliases": [],
+      "png": "assets/icons/category/intelligent-situation-automation/intelligent-situation-automation.png",
+      "svg": "assets/icons/category/intelligent-situation-automation/intelligent-situation-automation.svg",
+      "source_file": "10007-intelligent-situation-automation_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Intelligent Situation Automation.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Intelligent Situation Automation."
+    },
+    {
+      "id": "invoice-object-recommendation",
+      "name": "Invoice Object Recommendation",
+      "aliases": [],
+      "png": "assets/icons/category/invoice-object-recommendation/invoice-object-recommendation.png",
+      "svg": "assets/icons/category/invoice-object-recommendation/invoice-object-recommendation.svg",
+      "source_file": "31103-invoice-object-recommendation_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Invoice Object Recommendation.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Invoice Object Recommendation."
+    },
+    {
+      "id": "landscape-portal-for-sap-s4hana-cloud-abap-environment",
+      "name": "Landscape Portal For SAP S/4HANA Cloud ABAP Environment",
+      "aliases": [],
+      "png": "assets/icons/category/landscape-portal-for-sap-s4hana-cloud-abap-environment/landscape-portal-for-sap-s4hana-cloud-abap-environment.png",
+      "svg": "assets/icons/category/landscape-portal-for-sap-s4hana-cloud-abap-environment/landscape-portal-for-sap-s4hana-cloud-abap-environment.svg",
+      "source_file": "31104-landscape-portal-for-sap-s4hana-cloud_abap-environment_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Landscape Portal For SAP S/4HANA Cloud ABAP Environment.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Landscape Portal For SAP S/4HANA Cloud ABAP Environment."
+    },
+    {
+      "id": "oauth-20-on-sap-btp",
+      "name": "OAuth 2.0 On SAP BTP",
+      "aliases": [],
+      "png": "assets/icons/category/oauth-20-on-sap-btp/oauth-20-on-sap-btp.png",
+      "svg": "assets/icons/category/oauth-20-on-sap-btp/oauth-20-on-sap-btp.svg",
+      "source_file": "20070-oauth-20-on-sap-btp_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: OAuth 2.0 On SAP BTP.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente OAuth 2.0 On SAP BTP."
+    },
+    {
+      "id": "object-store-on-sap-btp",
+      "name": "Object Store On SAP BTP",
+      "aliases": [],
+      "png": "assets/icons/category/object-store-on-sap-btp/object-store-on-sap-btp.png",
+      "svg": "assets/icons/category/object-store-on-sap-btp/object-store-on-sap-btp.svg",
+      "source_file": "10009-object-store-on-sap-btp_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Object Store On SAP BTP.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Object Store On SAP BTP."
+    },
+    {
+      "id": "personalized-recommendation",
+      "name": "Personalized Recommendation",
+      "aliases": [],
+      "png": "assets/icons/category/personalized-recommendation/personalized-recommendation.png",
+      "svg": "assets/icons/category/personalized-recommendation/personalized-recommendation.svg",
+      "source_file": "10010-personalized-recommendation_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Personalized Recommendation.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Personalized Recommendation."
+    },
+    {
+      "id": "placeholder-icon-for-sap-btp-services",
+      "name": "Placeholder Icon For SAP BTP Services",
+      "aliases": [],
+      "png": "assets/icons/category/placeholder-icon-for-sap-btp-services/placeholder-icon-for-sap-btp-services.png",
+      "svg": "assets/icons/category/placeholder-icon-for-sap-btp-services/placeholder-icon-for-sap-btp-services.svg",
+      "source_file": "10001-placeholder-icon-for-sap-btp-services_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Placeholder Icon For SAP BTP Services.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Placeholder Icon For SAP BTP Services."
+    },
+    {
+      "id": "sap-alert-notification-service-for-sap-btp",
+      "name": "SAP Alert Notification Service For SAP BTP",
+      "aliases": [],
+      "png": "assets/icons/category/sap-alert-notification-service-for-sap-btp/sap-alert-notification-service-for-sap-btp.png",
+      "svg": "assets/icons/category/sap-alert-notification-service-for-sap-btp/sap-alert-notification-service-for-sap-btp.svg",
+      "source_file": "31060-sap-alert-notification-service-for-sap-btp_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Alert Notification Service For SAP BTP.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Alert Notification Service For SAP BTP."
+    },
+    {
+      "id": "sap-analytics-cloud-embedded-edition",
+      "name": "SAP Analytics Cloud Embedded Edition",
+      "aliases": [],
+      "png": "assets/icons/category/sap-analytics-cloud-embedded-edition/sap-analytics-cloud-embedded-edition.png",
+      "svg": "assets/icons/category/sap-analytics-cloud-embedded-edition/sap-analytics-cloud-embedded-edition.svg",
+      "source_file": "10013-sap-analytics-cloud-embedded-edition_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Analytics Cloud Embedded Edition.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Analytics Cloud Embedded Edition."
+    },
+    {
+      "id": "sap-application-logging-service-for-sap-btp",
+      "name": "SAP Application Logging Service For SAP BTP",
+      "aliases": [],
+      "png": "assets/icons/category/sap-application-logging-service-for-sap-btp/sap-application-logging-service-for-sap-btp.png",
+      "svg": "assets/icons/category/sap-application-logging-service-for-sap-btp/sap-application-logging-service-for-sap-btp.svg",
+      "source_file": "20062-sap-application-logging-service-for-sap-btp_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Application Logging Service For SAP BTP.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Application Logging Service For SAP BTP."
+    },
+    {
+      "id": "sap-asset-performance-management",
+      "name": "SAP Asset Performance Management",
+      "aliases": [],
+      "png": "assets/icons/category/sap-asset-performance-management/sap-asset-performance-management.png",
+      "svg": "assets/icons/category/sap-asset-performance-management/sap-asset-performance-management.svg",
+      "source_file": "33126-sap-asset-performance-management_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Asset Performance Management.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Asset Performance Management."
+    },
+    {
+      "id": "sap-authorization-and-trust-management-service",
+      "name": "SAP Authorization And Trust Management Service",
+      "aliases": [],
+      "png": "assets/icons/category/sap-authorization-and-trust-management-service/sap-authorization-and-trust-management-service.png",
+      "svg": "assets/icons/category/sap-authorization-and-trust-management-service/sap-authorization-and-trust-management-service.svg",
+      "source_file": "31015-sap-authorization-and-trust-management-service_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Authorization And Trust Management Service.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Authorization And Trust Management Service."
+    },
+    {
+      "id": "sap-automation-pilot",
+      "name": "SAP Automation Pilot",
+      "aliases": [],
+      "png": "assets/icons/category/sap-automation-pilot/sap-automation-pilot.png",
+      "svg": "assets/icons/category/sap-automation-pilot/sap-automation-pilot.svg",
+      "source_file": "31063-sap-automation-pilot_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Automation Pilot.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Automation Pilot."
+    },
+    {
+      "id": "sap-btp-bandwidth",
+      "name": "SAP BTP Bandwidth",
+      "aliases": [],
+      "png": "assets/icons/category/sap-btp-bandwidth/sap-btp-bandwidth.png",
+      "svg": "assets/icons/category/sap-btp-bandwidth/sap-btp-bandwidth.svg",
+      "source_file": "20064-sap-btp-bandwidth_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP BTP Bandwidth.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP BTP Bandwidth."
+    },
+    {
+      "id": "sap-build-work-zone-advanced-edition",
+      "name": "SAP Build Work Zone Advanced Edition",
+      "aliases": [],
+      "png": "assets/icons/category/sap-build-work-zone-advanced-edition/sap-build-work-zone-advanced-edition.png",
+      "svg": "assets/icons/category/sap-build-work-zone-advanced-edition/sap-build-work-zone-advanced-edition.svg",
+      "source_file": "31018-sap-build-work-zone_advanced-edition_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Build Work Zone Advanced Edition.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Build Work Zone Advanced Edition."
+    },
+    {
+      "id": "sap-business-accelerator-hub",
+      "name": "SAP Business Accelerator Hub",
+      "aliases": [],
+      "png": "assets/icons/category/sap-business-accelerator-hub/sap-business-accelerator-hub.png",
+      "svg": "assets/icons/category/sap-business-accelerator-hub/sap-business-accelerator-hub.svg",
+      "source_file": "32153-sap-business-accelerator-hub_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Business Accelerator Hub.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Business Accelerator Hub."
+    },
+    {
+      "id": "sap-cloud-integration-for-data-services",
+      "name": "SAP Cloud Integration For Data Services",
+      "aliases": [],
+      "png": "assets/icons/category/sap-cloud-integration-for-data-services/sap-cloud-integration-for-data-services.png",
+      "svg": "assets/icons/category/sap-cloud-integration-for-data-services/sap-cloud-integration-for-data-services.svg",
+      "source_file": "31075-sap-cloud-integration-for-data-services_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Cloud Integration For Data Services.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Cloud Integration For Data Services."
+    },
+    {
+      "id": "sap-cloud-management-service-for-sap-btp",
+      "name": "SAP Cloud Management Service For SAP BTP",
+      "aliases": [],
+      "png": "assets/icons/category/sap-cloud-management-service-for-sap-btp/sap-cloud-management-service-for-sap-btp.png",
+      "svg": "assets/icons/category/sap-cloud-management-service-for-sap-btp/sap-cloud-management-service-for-sap-btp.svg",
+      "source_file": "20053-sap-cloud-management-service-for-sap-btp_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Cloud Management Service For SAP BTP.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Cloud Management Service For SAP BTP."
+    },
+    {
+      "id": "sap-collaborative-demand-and-capacity-management",
+      "name": "SAP Collaborative Demand And Capacity Management",
+      "aliases": [],
+      "png": "assets/icons/category/sap-collaborative-demand-and-capacity-management/sap-collaborative-demand-and-capacity-management.png",
+      "svg": "assets/icons/category/sap-collaborative-demand-and-capacity-management/sap-collaborative-demand-and-capacity-management.svg",
+      "source_file": "32149-sap-collaborative-demand-and-capacity-management_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Collaborative Demand And Capacity Management.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Collaborative Demand And Capacity Management."
+    },
+    {
+      "id": "sap-connectivity-service",
+      "name": "SAP Connectivity Service",
+      "aliases": [],
+      "png": "assets/icons/category/sap-connectivity-service/sap-connectivity-service.png",
+      "svg": "assets/icons/category/sap-connectivity-service/sap-connectivity-service.svg",
+      "source_file": "20077-sap-connectivity-service_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Connectivity Service.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Connectivity Service."
+    },
+    {
+      "id": "sap-content-agent-service",
+      "name": "SAP Content Agent Service",
+      "aliases": [],
+      "png": "assets/icons/category/sap-content-agent-service/sap-content-agent-service.png",
+      "svg": "assets/icons/category/sap-content-agent-service/sap-content-agent-service.svg",
+      "source_file": "32021-sap-content-agent-service_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Content Agent Service.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Content Agent Service."
+    },
+    {
+      "id": "sap-continuous-integration-and-delivery",
+      "name": "SAP Continuous Integration And Delivery",
+      "aliases": [],
+      "png": "assets/icons/category/sap-continuous-integration-and-delivery/sap-continuous-integration-and-delivery.png",
+      "svg": "assets/icons/category/sap-continuous-integration-and-delivery/sap-continuous-integration-and-delivery.svg",
+      "source_file": "10022-sap-continuous-integration-and-delivery_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Continuous Integration And Delivery.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Continuous Integration And Delivery."
+    },
+    {
+      "id": "sap-custom-domain-service",
+      "name": "SAP Custom Domain Service",
+      "aliases": [],
+      "png": "assets/icons/category/sap-custom-domain-service/sap-custom-domain-service.png",
+      "svg": "assets/icons/category/sap-custom-domain-service/sap-custom-domain-service.svg",
+      "source_file": "20074-sap-custom-domain-service_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Custom Domain Service.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Custom Domain Service."
+    },
+    {
+      "id": "sap-data-enrichment-service",
+      "name": "SAP Data Enrichment Service",
+      "aliases": [],
+      "png": "assets/icons/category/sap-data-enrichment-service/sap-data-enrichment-service.png",
+      "svg": "assets/icons/category/sap-data-enrichment-service/sap-data-enrichment-service.svg",
+      "source_file": "31114-sap-data-enrichment-service_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Data Enrichment Service.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Data Enrichment Service."
+    },
+    {
+      "id": "sap-data-privacy-integration",
+      "name": "SAP Data Privacy Integration",
+      "aliases": [],
+      "png": "assets/icons/category/sap-data-privacy-integration/sap-data-privacy-integration.png",
+      "svg": "assets/icons/category/sap-data-privacy-integration/sap-data-privacy-integration.svg",
+      "source_file": "10023-sap-data-privacy-integration_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Data Privacy Integration.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Data Privacy Integration."
+    },
+    {
+      "id": "sap-data-retention-manager",
+      "name": "SAP Data Retention Manager",
+      "aliases": [],
+      "png": "assets/icons/category/sap-data-retention-manager/sap-data-retention-manager.png",
+      "svg": "assets/icons/category/sap-data-retention-manager/sap-data-retention-manager.svg",
+      "source_file": "31024-sap-data-retention-manager_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Data Retention Manager.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Data Retention Manager."
+    },
+    {
+      "id": "sap-destination-service",
+      "name": "SAP Destination Service",
+      "aliases": [],
+      "png": "assets/icons/category/sap-destination-service/sap-destination-service.png",
+      "svg": "assets/icons/category/sap-destination-service/sap-destination-service.svg",
+      "source_file": "20080-sap-destination-service_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Destination Service.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Destination Service."
+    },
+    {
+      "id": "sap-digital-assistant",
+      "name": "SAP Digital Assistant",
+      "aliases": [],
+      "png": "assets/icons/category/sap-digital-assistant/sap-digital-assistant.png",
+      "svg": "assets/icons/category/sap-digital-assistant/sap-digital-assistant.svg",
+      "source_file": "31115-sap-digital-assistant_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Digital Assistant.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Digital Assistant."
+    },
+    {
+      "id": "sap-digital-manufacturing",
+      "name": "SAP Digital Manufacturing",
+      "aliases": [],
+      "png": "assets/icons/category/sap-digital-manufacturing/sap-digital-manufacturing.png",
+      "svg": "assets/icons/category/sap-digital-manufacturing/sap-digital-manufacturing.svg",
+      "source_file": "32131-sap-digital-manufacturing_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Digital Manufacturing.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Digital Manufacturing."
+    },
+    {
+      "id": "sap-document-and-reporting-compliance",
+      "name": "SAP Document And Reporting Compliance",
+      "aliases": [],
+      "png": "assets/icons/category/sap-document-and-reporting-compliance/sap-document-and-reporting-compliance.png",
+      "svg": "assets/icons/category/sap-document-and-reporting-compliance/sap-document-and-reporting-compliance.svg",
+      "source_file": "31026-sap-document-and-reporting-compliance_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Document And Reporting Compliance.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Document And Reporting Compliance."
+    },
+    {
+      "id": "sap-document-management-service",
+      "name": "SAP Document Management Service",
+      "aliases": [],
+      "png": "assets/icons/category/sap-document-management-service/sap-document-management-service.png",
+      "svg": "assets/icons/category/sap-document-management-service/sap-document-management-service.svg",
+      "source_file": "31027-sap-document-management-service_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Document Management Service.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Document Management Service."
+    },
+    {
+      "id": "sap-dynamic-forms",
+      "name": "SAP Dynamic Forms",
+      "aliases": [],
+      "png": "assets/icons/category/sap-dynamic-forms/sap-dynamic-forms.png",
+      "svg": "assets/icons/category/sap-dynamic-forms/sap-dynamic-forms.svg",
+      "source_file": "32150-sap-dynamic-forms_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Dynamic Forms.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Dynamic Forms."
+    },
+    {
+      "id": "sap-event-broker-for-sap-cloud-applications",
+      "name": "SAP Event Broker For SAP Cloud Applications",
+      "aliases": [],
+      "png": "assets/icons/category/sap-event-broker-for-sap-cloud-applications/sap-event-broker-for-sap-cloud-applications.png",
+      "svg": "assets/icons/category/sap-event-broker-for-sap-cloud-applications/sap-event-broker-for-sap-cloud-applications.svg",
+      "source_file": "32082-sap-event-broker-for-sap-cloud-applications_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Event Broker For SAP Cloud Applications.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Event Broker For SAP Cloud Applications."
+    },
+    {
+      "id": "sap-feature-flags-service",
+      "name": "SAP Feature Flags Service",
+      "aliases": [],
+      "png": "assets/icons/category/sap-feature-flags-service/sap-feature-flags-service.png",
+      "svg": "assets/icons/category/sap-feature-flags-service/sap-feature-flags-service.svg",
+      "source_file": "10028-sap-feature-flags-service_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Feature Flags Service.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Feature Flags Service."
+    },
+    {
+      "id": "sap-green-token",
+      "name": "SAP Green Token",
+      "aliases": [],
+      "png": "assets/icons/category/sap-green-token/sap-green-token.png",
+      "svg": "assets/icons/category/sap-green-token/sap-green-token.svg",
+      "source_file": "31117-sap-green-token_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Green Token.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Green Token."
+    },
+    {
+      "id": "sap-hana-spatial-services",
+      "name": "SAP HANA Spatial Services",
+      "aliases": [],
+      "png": "assets/icons/category/sap-hana-spatial-services/sap-hana-spatial-services.png",
+      "svg": "assets/icons/category/sap-hana-spatial-services/sap-hana-spatial-services.svg",
+      "source_file": "31085-sap-hana-spatial-services_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP HANA Spatial Services.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP HANA Spatial Services."
+    },
+    {
+      "id": "sap-health-data-services-for-fhir",
+      "name": "SAP Health Data Services For FHIR",
+      "aliases": [],
+      "png": "assets/icons/category/sap-health-data-services-for-fhir/sap-health-data-services-for-fhir.png",
+      "svg": "assets/icons/category/sap-health-data-services-for-fhir/sap-health-data-services-for-fhir.svg",
+      "source_file": "31118-sap-health-data-services-for-fhir_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Health Data Services For FHIR.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Health Data Services For FHIR."
+    },
+    {
+      "id": "sap-html5-application-repository-service-for-sap-btp",
+      "name": "SAP HTML5 Application Repository Service For SAP BTP",
+      "aliases": [],
+      "png": "assets/icons/category/sap-html5-application-repository-service-for-sap-btp/sap-html5-application-repository-service-for-sap-btp.png",
+      "svg": "assets/icons/category/sap-html5-application-repository-service-for-sap-btp/sap-html5-application-repository-service-for-sap-btp.svg",
+      "source_file": "10030-sap-html5-application-repository-service-for-sap-btp_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP HTML5 Application Repository Service For SAP BTP.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP HTML5 Application Repository Service For SAP BTP."
+    },
+    {
+      "id": "sap-integration-suite-data-space-integration",
+      "name": "SAP Integration Suite Data Space Integration",
+      "aliases": [],
+      "png": "assets/icons/category/sap-integration-suite-data-space-integration/sap-integration-suite-data-space-integration.png",
+      "svg": "assets/icons/category/sap-integration-suite-data-space-integration/sap-integration-suite-data-space-integration.svg",
+      "source_file": "32135-sap-integration-suite_data-space-integration_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Integration Suite Data Space Integration.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Integration Suite Data Space Integration."
+    },
+    {
+      "id": "sap-integration-suite-graph",
+      "name": "SAP Integration Suite Graph",
+      "aliases": [],
+      "png": "assets/icons/category/sap-integration-suite-graph/sap-integration-suite-graph.png",
+      "svg": "assets/icons/category/sap-integration-suite-graph/sap-integration-suite-graph.svg",
+      "source_file": "32087-sap-integration-suite_graph_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Integration Suite Graph.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Integration Suite Graph."
+    },
+    {
+      "id": "sap-integration-suite-integration-advisor",
+      "name": "SAP Integration Suite Integration Advisor",
+      "aliases": [],
+      "png": "assets/icons/category/sap-integration-suite-integration-advisor/sap-integration-suite-integration-advisor.png",
+      "svg": "assets/icons/category/sap-integration-suite-integration-advisor/sap-integration-suite-integration-advisor.svg",
+      "source_file": "32138-sap-integration-suite_integration-advisor_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Integration Suite Integration Advisor.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Integration Suite Integration Advisor."
+    },
+    {
+      "id": "sap-integration-suite-integration-assessment",
+      "name": "SAP Integration Suite Integration Assessment",
+      "aliases": [],
+      "png": "assets/icons/category/sap-integration-suite-integration-assessment/sap-integration-suite-integration-assessment.png",
+      "svg": "assets/icons/category/sap-integration-suite-integration-assessment/sap-integration-suite-integration-assessment.svg",
+      "source_file": "32139-sap-integration-suite_integration-assessment_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Integration Suite Integration Assessment.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Integration Suite Integration Assessment."
+    },
+    {
+      "id": "sap-integration-suite-migration-assessment",
+      "name": "SAP Integration Suite Migration Assessment",
+      "aliases": [],
+      "png": "assets/icons/category/sap-integration-suite-migration-assessment/sap-integration-suite-migration-assessment.png",
+      "svg": "assets/icons/category/sap-integration-suite-migration-assessment/sap-integration-suite-migration-assessment.svg",
+      "source_file": "32140-sap-integration-suite_migration-assessment_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Integration Suite Migration Assessment.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Integration Suite Migration Assessment."
+    },
+    {
+      "id": "sap-integration-suite-open-connectors",
+      "name": "SAP Integration Suite Open Connectors",
+      "aliases": [],
+      "png": "assets/icons/category/sap-integration-suite-open-connectors/sap-integration-suite-open-connectors.png",
+      "svg": "assets/icons/category/sap-integration-suite-open-connectors/sap-integration-suite-open-connectors.svg",
+      "source_file": "32141-sap-integration-suite_open-connectors_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Integration Suite Open Connectors.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Integration Suite Open Connectors."
+    },
+    {
+      "id": "sap-integration-suite-trading-partner-management",
+      "name": "SAP Integration Suite Trading Partner Management",
+      "aliases": [],
+      "png": "assets/icons/category/sap-integration-suite-trading-partner-management/sap-integration-suite-trading-partner-management.png",
+      "svg": "assets/icons/category/sap-integration-suite-trading-partner-management/sap-integration-suite-trading-partner-management.svg",
+      "source_file": "32142-sap-integration-suite_trading-partner-management_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Integration Suite Trading Partner Management.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Integration Suite Trading Partner Management."
+    },
+    {
+      "id": "sap-job-scheduling-service",
+      "name": "SAP Job Scheduling Service",
+      "aliases": [],
+      "png": "assets/icons/category/sap-job-scheduling-service/sap-job-scheduling-service.png",
+      "svg": "assets/icons/category/sap-job-scheduling-service/sap-job-scheduling-service.svg",
+      "source_file": "20090-sap-job-scheduling-service_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Job Scheduling Service.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Job Scheduling Service."
+    },
+    {
+      "id": "sap-keystore-service",
+      "name": "SAP Keystore Service",
+      "aliases": [],
+      "png": "assets/icons/category/sap-keystore-service/sap-keystore-service.png",
+      "svg": "assets/icons/category/sap-keystore-service/sap-keystore-service.svg",
+      "source_file": "10035-sap-keystore-service_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Keystore Service.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Keystore Service."
+    },
+    {
+      "id": "sap-landscape-management-cloud",
+      "name": "SAP Landscape Management Cloud",
+      "aliases": [],
+      "png": "assets/icons/category/sap-landscape-management-cloud/sap-landscape-management-cloud.png",
+      "svg": "assets/icons/category/sap-landscape-management-cloud/sap-landscape-management-cloud.svg",
+      "source_file": "20036-sap-landscape-management-cloud_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Landscape Management Cloud.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Landscape Management Cloud."
+    },
+    {
+      "id": "sap-logistics-management",
+      "name": "SAP Logistics Management",
+      "aliases": [],
+      "png": "assets/icons/category/sap-logistics-management/sap-logistics-management.png",
+      "svg": "assets/icons/category/sap-logistics-management/sap-logistics-management.svg",
+      "source_file": "34155-sap-logistics-management_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Logistics Management.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Logistics Management."
+    },
+    {
+      "id": "sap-malware-scanning-service",
+      "name": "SAP Malware Scanning Service",
+      "aliases": [],
+      "png": "assets/icons/category/sap-malware-scanning-service/sap-malware-scanning-service.png",
+      "svg": "assets/icons/category/sap-malware-scanning-service/sap-malware-scanning-service.svg",
+      "source_file": "10037-sap-malware-scanning-service_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Malware Scanning Service.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Malware Scanning Service."
+    },
+    {
+      "id": "sap-master-data-governance",
+      "name": "SAP Master Data Governance",
+      "aliases": [],
+      "png": "assets/icons/category/sap-master-data-governance/sap-master-data-governance.png",
+      "svg": "assets/icons/category/sap-master-data-governance/sap-master-data-governance.svg",
+      "source_file": "31119-sap-master-data-governance_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Master Data Governance.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Master Data Governance."
+    },
+    {
+      "id": "sap-master-data-integration",
+      "name": "SAP Master Data Integration",
+      "aliases": [],
+      "png": "assets/icons/category/sap-master-data-integration/sap-master-data-integration.png",
+      "svg": "assets/icons/category/sap-master-data-integration/sap-master-data-integration.svg",
+      "source_file": "10039-sap-master-data-integration_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Master Data Integration.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Master Data Integration."
+    },
+    {
+      "id": "sap-mobile-services",
+      "name": "SAP Mobile Services",
+      "aliases": [],
+      "png": "assets/icons/category/sap-mobile-services/sap-mobile-services.png",
+      "svg": "assets/icons/category/sap-mobile-services/sap-mobile-services.svg",
+      "source_file": "20091-sap-mobile-services_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Mobile Services.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Mobile Services."
+    },
+    {
+      "id": "sap-monitoring-service-for-sap-btp",
+      "name": "SAP Monitoring Service For SAP BTP",
+      "aliases": [],
+      "png": "assets/icons/category/sap-monitoring-service-for-sap-btp/sap-monitoring-service-for-sap-btp.png",
+      "svg": "assets/icons/category/sap-monitoring-service-for-sap-btp/sap-monitoring-service-for-sap-btp.svg",
+      "source_file": "20092-sap-monitoring-service-for-sap-btp_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Monitoring Service For SAP BTP.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Monitoring Service For SAP BTP."
+    },
+    {
+      "id": "sap-omnichannel-promotion-pricing",
+      "name": "SAP Omnichannel Promotion Pricing",
+      "aliases": [],
+      "png": "assets/icons/category/sap-omnichannel-promotion-pricing/sap-omnichannel-promotion-pricing.png",
+      "svg": "assets/icons/category/sap-omnichannel-promotion-pricing/sap-omnichannel-promotion-pricing.svg",
+      "source_file": "20093-sap-omnichannel-promotion-pricing_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Omnichannel Promotion Pricing.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Omnichannel Promotion Pricing."
+    },
+    {
+      "id": "sap-persistence-service-ase",
+      "name": "SAP Persistence Service ASE",
+      "aliases": [],
+      "png": "assets/icons/category/sap-persistence-service-ase/sap-persistence-service-ase.png",
+      "svg": "assets/icons/category/sap-persistence-service-ase/sap-persistence-service-ase.svg",
+      "source_file": "20094-sap-persistence-service-ase_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Persistence Service ASE.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Persistence Service ASE."
+    },
+    {
+      "id": "sap-personal-data-manager",
+      "name": "SAP Personal Data Manager",
+      "aliases": [],
+      "png": "assets/icons/category/sap-personal-data-manager/sap-personal-data-manager.png",
+      "svg": "assets/icons/category/sap-personal-data-manager/sap-personal-data-manager.svg",
+      "source_file": "31040-sap-personal-data-manager_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Personal Data Manager.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Personal Data Manager."
+    },
+    {
+      "id": "sap-pki-certificate-service",
+      "name": "SAP PKI Certificate Service",
+      "aliases": [],
+      "png": "assets/icons/category/sap-pki-certificate-service/sap-pki-certificate-service.png",
+      "svg": "assets/icons/category/sap-pki-certificate-service/sap-pki-certificate-service.svg",
+      "source_file": "32156-sap-pki-certificate-service_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP PKI Certificate Service.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP PKI Certificate Service."
+    },
+    {
+      "id": "sap-print-service",
+      "name": "SAP Print Service",
+      "aliases": [],
+      "png": "assets/icons/category/sap-print-service/sap-print-service.png",
+      "svg": "assets/icons/category/sap-print-service/sap-print-service.svg",
+      "source_file": "10041-sap-print-service_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Print Service.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Print Service."
+    },
+    {
+      "id": "sap-process-visibility-service",
+      "name": "SAP Process Visibility Service",
+      "aliases": [],
+      "png": "assets/icons/category/sap-process-visibility-service/sap-process-visibility-service.png",
+      "svg": "assets/icons/category/sap-process-visibility-service/sap-process-visibility-service.svg",
+      "source_file": "33145-sap-process-visibility-service_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Process Visibility Service.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Process Visibility Service."
+    },
+    {
+      "id": "sap-project-and-resource-management",
+      "name": "SAP Project And Resource Management",
+      "aliases": [],
+      "png": "assets/icons/category/sap-project-and-resource-management/sap-project-and-resource-management.png",
+      "svg": "assets/icons/category/sap-project-and-resource-management/sap-project-and-resource-management.svg",
+      "source_file": "33147-sap-project-and-resource-management_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Project And Resource Management.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Project And Resource Management."
+    },
+    {
+      "id": "sap-responsibility-management-service",
+      "name": "SAP Responsibility Management Service",
+      "aliases": [],
+      "png": "assets/icons/category/sap-responsibility-management-service/sap-responsibility-management-service.png",
+      "svg": "assets/icons/category/sap-responsibility-management-service/sap-responsibility-management-service.svg",
+      "source_file": "31043-sap-responsibility-management-service_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Responsibility Management Service.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Responsibility Management Service."
+    },
+    {
+      "id": "sap-s4hana-cloud-for-intelligent-intercompany-reconciliation",
+      "name": "SAP S/4HANA Cloud For Intelligent Intercompany Reconciliation",
+      "aliases": [],
+      "png": "assets/icons/category/sap-s4hana-cloud-for-intelligent-intercompany-reconciliation/sap-s4hana-cloud-for-intelligent-intercompany-reconciliation.png",
+      "svg": "assets/icons/category/sap-s4hana-cloud-for-intelligent-intercompany-reconciliation/sap-s4hana-cloud-for-intelligent-intercompany-reconciliation.svg",
+      "source_file": "10044-sap-s4hana-cloud-for-intelligent-intercompany-reconciliation_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP S/4HANA Cloud For Intelligent Intercompany Reconciliation.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP S/4HANA Cloud For Intelligent Intercompany Reconciliation."
+    },
+    {
+      "id": "sap-s4hana-for-microsoft-teams",
+      "name": "SAP S/4HANA For Microsoft Teams",
+      "aliases": [],
+      "png": "assets/icons/category/sap-s4hana-for-microsoft-teams/sap-s4hana-for-microsoft-teams.png",
+      "svg": "assets/icons/category/sap-s4hana-for-microsoft-teams/sap-s4hana-for-microsoft-teams.svg",
+      "source_file": "33149-sap-s4hana-for-microsoft-teams_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP S/4HANA For Microsoft Teams.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP S/4HANA For Microsoft Teams."
+    },
+    {
+      "id": "sap-secure-login-service-for-sap-gui",
+      "name": "SAP Secure Login Service For SAP GUI",
+      "aliases": [],
+      "png": "assets/icons/category/sap-secure-login-service-for-sap-gui/sap-secure-login-service-for-sap-gui.png",
+      "svg": "assets/icons/category/sap-secure-login-service-for-sap-gui/sap-secure-login-service-for-sap-gui.svg",
+      "source_file": "32130-sap-secure-login-service-for-sap-gui_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Secure Login Service For SAP GUI.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Secure Login Service For SAP GUI."
+    },
+    {
+      "id": "sap-software-as-a-service-provisioning-service",
+      "name": "SAP Software As A Service Provisioning Service",
+      "aliases": [],
+      "png": "assets/icons/category/sap-software-as-a-service-provisioning-service/sap-software-as-a-service-provisioning-service.png",
+      "svg": "assets/icons/category/sap-software-as-a-service-provisioning-service/sap-software-as-a-service-provisioning-service.svg",
+      "source_file": "31120-sap-software-as-a-service-provisioning-service_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Software As A Service Provisioning Service.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Software As A Service Provisioning Service."
+    },
+    {
+      "id": "sap-solution-lifecycle-management-service-for-sap-btp",
+      "name": "SAP Solution Lifecycle Management Service For SAP BTP",
+      "aliases": [],
+      "png": "assets/icons/category/sap-solution-lifecycle-management-service-for-sap-btp/sap-solution-lifecycle-management-service-for-sap-btp.png",
+      "svg": "assets/icons/category/sap-solution-lifecycle-management-service-for-sap-btp/sap-solution-lifecycle-management-service-for-sap-btp.svg",
+      "source_file": "31045-sap-solution-lifecycle-management-service-for-sap-btp_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Solution Lifecycle Management Service For SAP BTP.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Solution Lifecycle Management Service For SAP BTP."
+    },
+    {
+      "id": "sap-sustainability-data-exchange",
+      "name": "SAP Sustainability Data Exchange",
+      "aliases": [],
+      "png": "assets/icons/category/sap-sustainability-data-exchange/sap-sustainability-data-exchange.png",
+      "svg": "assets/icons/category/sap-sustainability-data-exchange/sap-sustainability-data-exchange.svg",
+      "source_file": "32146-sap-sustainability-data-exchange_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Sustainability Data Exchange.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Sustainability Data Exchange."
+    },
+    {
+      "id": "sap-task-center",
+      "name": "SAP Task Center",
+      "aliases": [],
+      "png": "assets/icons/category/sap-task-center/sap-task-center.png",
+      "svg": "assets/icons/category/sap-task-center/sap-task-center.svg",
+      "source_file": "31046-sap-task-center_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Task Center.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Task Center."
+    },
+    {
+      "id": "sap-translation-hub",
+      "name": "SAP Translation Hub",
+      "aliases": [],
+      "png": "assets/icons/category/sap-translation-hub/sap-translation-hub.png",
+      "svg": "assets/icons/category/sap-translation-hub/sap-translation-hub.svg",
+      "source_file": "20095-sap-translation-hub_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Translation Hub.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Translation Hub."
+    },
+    {
+      "id": "sap-usage-data-management-service-for-sap-btp",
+      "name": "SAP Usage Data Management Service For SAP BTP",
+      "aliases": [],
+      "png": "assets/icons/category/sap-usage-data-management-service-for-sap-btp/sap-usage-data-management-service-for-sap-btp.png",
+      "svg": "assets/icons/category/sap-usage-data-management-service-for-sap-btp/sap-usage-data-management-service-for-sap-btp.svg",
+      "source_file": "31047-sap-usage-data-management-service-for-sap-btp_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Usage Data Management Service For SAP BTP.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Usage Data Management Service For SAP BTP."
+    },
+    {
+      "id": "sap-variant-configuration-and-pricing",
+      "name": "SAP Variant Configuration And Pricing",
+      "aliases": [],
+      "png": "assets/icons/category/sap-variant-configuration-and-pricing/sap-variant-configuration-and-pricing.png",
+      "svg": "assets/icons/category/sap-variant-configuration-and-pricing/sap-variant-configuration-and-pricing.svg",
+      "source_file": "20096-sap-variant-configuration-and-pricing_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Variant Configuration And Pricing.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Variant Configuration And Pricing."
+    },
+    {
+      "id": "sap-watch-list-screening",
+      "name": "SAP Watch List Screening",
+      "aliases": [],
+      "png": "assets/icons/category/sap-watch-list-screening/sap-watch-list-screening.png",
+      "svg": "assets/icons/category/sap-watch-list-screening/sap-watch-list-screening.svg",
+      "source_file": "32152-sap-watch-list-screening_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: SAP Watch List Screening.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente SAP Watch List Screening."
+    },
+    {
+      "id": "service-manager",
+      "name": "Service Manager",
+      "aliases": [],
+      "png": "assets/icons/category/service-manager/service-manager.png",
+      "svg": "assets/icons/category/service-manager/service-manager.svg",
+      "source_file": "20098-service-manager_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Service Manager.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Service Manager."
+    },
+    {
+      "id": "service-ticket-intelligence",
+      "name": "Service Ticket Intelligence",
+      "aliases": [],
+      "png": "assets/icons/category/service-ticket-intelligence/service-ticket-intelligence.png",
+      "svg": "assets/icons/category/service-ticket-intelligence/service-ticket-intelligence.svg",
+      "source_file": "20099-service-ticket-intelligence_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: Service Ticket Intelligence.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente Service Ticket Intelligence."
+    },
+    {
+      "id": "ui-theme-designer",
+      "name": "UI Theme Designer",
+      "aliases": [],
+      "png": "assets/icons/category/ui-theme-designer/ui-theme-designer.png",
+      "svg": "assets/icons/category/ui-theme-designer/ui-theme-designer.svg",
+      "source_file": "32147-ui-theme-designer_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: UI Theme Designer.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente UI Theme Designer."
+    },
+    {
+      "id": "ui5-flexibility-for-key-users",
+      "name": "UI5 Flexibility For Key Users",
+      "aliases": [],
+      "png": "assets/icons/category/ui5-flexibility-for-key-users/ui5-flexibility-for-key-users.png",
+      "svg": "assets/icons/category/ui5-flexibility-for-key-users/ui5-flexibility-for-key-users.svg",
+      "source_file": "20049-ui5-flexibility-for-key-users_sd.svg",
+      "description_es": "Servicio oficial de SAP Business Technology Platform: UI5 Flexibility For Key Users.",
+      "when_to_use": "Úsalo en diagramas de solución SAP BTP cuando la arquitectura incluya explícitamente UI5 Flexibility For Key Users."
+    }
+  ],
+  "community_icons": [
+    {
+      "id": "sap-wordmark",
+      "name": "SAP Wordmark",
+      "aliases": [],
+      "png": "assets/icons/community/sap-wordmark/sap-wordmark.png",
+      "svg": "assets/icons/community/sap-wordmark/sap-wordmark.svg",
+      "source": "Azure Architecture Icons / SVG Repo (provisto por el usuario)",
+      "description_es": "Logotipo vectorial básico de SAP (uso referencial; respetar reglas de marca y co-branding).",
+      "when_to_use": "Úsalo como complemento en escenarios SAP on Azure o referencias visuales; para servicios SAP BTP prefiere core/ y category/."
+    },
+    {
+      "id": "sap-badge-blue",
+      "name": "SAP Badge Blue",
+      "aliases": [],
+      "png": "assets/icons/community/sap-badge-blue/sap-badge-blue.png",
+      "svg": "assets/icons/community/sap-badge-blue/sap-badge-blue.svg",
+      "source": "Azure Architecture Icons / SVG Repo (provisto por el usuario)",
+      "description_es": "Símbolo SAP azul vectorial de comunidad SVG Repo para referencia en diagramas.",
+      "when_to_use": "Úsalo como complemento en escenarios SAP on Azure o referencias visuales; para servicios SAP BTP prefiere core/ y category/."
+    },
+    {
+      "id": "sap-badge-outline",
+      "name": "SAP Badge Outline",
+      "aliases": [],
+      "png": "assets/icons/community/sap-badge-outline/sap-badge-outline.png",
+      "svg": "assets/icons/community/sap-badge-outline/sap-badge-outline.svg",
+      "source": "Azure Architecture Icons / SVG Repo (provisto por el usuario)",
+      "description_es": "Variante monocroma de contorno del logotipo SAP (comunidad SVG Repo).",
+      "when_to_use": "Úsalo como complemento en escenarios SAP on Azure o referencias visuales; para servicios SAP BTP prefiere core/ y category/."
+    },
+    {
+      "id": "sap-badge-solid",
+      "name": "SAP Badge Solid",
+      "aliases": [],
+      "png": "assets/icons/community/sap-badge-solid/sap-badge-solid.png",
+      "svg": "assets/icons/community/sap-badge-solid/sap-badge-solid.svg",
+      "source": "Azure Architecture Icons / SVG Repo (provisto por el usuario)",
+      "description_es": "Variante sólida compacta del logotipo SAP (comunidad SVG Repo).",
+      "when_to_use": "Úsalo como complemento en escenarios SAP on Azure o referencias visuales; para servicios SAP BTP prefiere core/ y category/."
+    },
+    {
+      "id": "sap-hana-legacy",
+      "name": "SAP HANA (SVG Repo)",
+      "aliases": [],
+      "png": "assets/icons/community/sap-hana-legacy/sap-hana-legacy.png",
+      "svg": "assets/icons/community/sap-hana-legacy/sap-hana-legacy.svg",
+      "source": "Azure Architecture Icons / SVG Repo (provisto por el usuario)",
+      "description_es": "Icono comunitario de SAP HANA para diagramas históricos; preferir sap-hana-cloud en SAP BTP.",
+      "when_to_use": "Úsalo como complemento en escenarios SAP on Azure o referencias visuales; para servicios SAP BTP prefiere core/ y category/."
+    },
+    {
+      "id": "sap-cloud-community",
+      "name": "SAP Cloud (SVG Repo)",
+      "aliases": [],
+      "png": "assets/icons/community/sap-cloud-community/sap-cloud-community.png",
+      "svg": "assets/icons/community/sap-cloud-community/sap-cloud-community.svg",
+      "source": "Azure Architecture Icons / SVG Repo (provisto por el usuario)",
+      "description_es": "Icono comunitario genérico de nube SAP para diagramas conceptuales.",
+      "when_to_use": "Úsalo como complemento en escenarios SAP on Azure o referencias visuales; para servicios SAP BTP prefiere core/ y category/."
+    },
+    {
+      "id": "azure-center-for-sap",
+      "name": "Azure Center for SAP solutions",
+      "aliases": [],
+      "png": "assets/icons/community/azure-center-for-sap/azure-center-for-sap.png",
+      "svg": "assets/icons/community/azure-center-for-sap/azure-center-for-sap.svg",
+      "source": "Azure Architecture Icons / SVG Repo (provisto por el usuario)",
+      "description_es": "Servicio de Microsoft Azure para desplegar y gestionar paisajes SAP S/4HANA sobre Azure.",
+      "when_to_use": "Úsalo como complemento en escenarios SAP on Azure o referencias visuales; para servicios SAP BTP prefiere core/ y category/."
+    },
+    {
+      "id": "azure-monitor-for-sap",
+      "name": "Azure Monitor for SAP solutions",
+      "aliases": [],
+      "png": "assets/icons/community/azure-monitor-for-sap/azure-monitor-for-sap.png",
+      "svg": "assets/icons/community/azure-monitor-for-sap/azure-monitor-for-sap.svg",
+      "source": "Azure Architecture Icons / SVG Repo (provisto por el usuario)",
+      "description_es": "Monitoreo nativo de Microsoft Azure para infraestructura y bases de datos SAP HANA.",
+      "when_to_use": "Úsalo como complemento en escenarios SAP on Azure o referencias visuales; para servicios SAP BTP prefiere core/ y category/."
+    },
+    {
+      "id": "azure-sap-central-services",
+      "name": "Azure SAP Central Services (ASCS/SCS)",
+      "aliases": [],
+      "png": "assets/icons/community/azure-sap-central-services/azure-sap-central-services.png",
+      "svg": "assets/icons/community/azure-sap-central-services/azure-sap-central-services.svg",
+      "source": "Azure Architecture Icons / SVG Repo (provisto por el usuario)",
+      "description_es": "Instancia de servicios centrales SAP (ASCS/ERS) desplegada sobre Microsoft Azure.",
+      "when_to_use": "Úsalo como complemento en escenarios SAP on Azure o referencias visuales; para servicios SAP BTP prefiere core/ y category/."
+    },
+    {
+      "id": "azure-sap-database-instance",
+      "name": "Azure SAP Database Instance",
+      "aliases": [],
+      "png": "assets/icons/community/azure-sap-database-instance/azure-sap-database-instance.png",
+      "svg": "assets/icons/community/azure-sap-database-instance/azure-sap-database-instance.svg",
+      "source": "Azure Architecture Icons / SVG Repo (provisto por el usuario)",
+      "description_es": "Instancia de base de datos SAP HANA / AnyDB corriendo sobre infraestructura Azure.",
+      "when_to_use": "Úsalo como complemento en escenarios SAP on Azure o referencias visuales; para servicios SAP BTP prefiere core/ y category/."
+    },
+    {
+      "id": "azure-sap-virtual-instance",
+      "name": "Azure Virtual Instance for SAP (VIS)",
+      "aliases": [],
+      "png": "assets/icons/community/azure-sap-virtual-instance/azure-sap-virtual-instance.png",
+      "svg": "assets/icons/community/azure-sap-virtual-instance/azure-sap-virtual-instance.svg",
+      "source": "Azure Architecture Icons / SVG Repo (provisto por el usuario)",
+      "description_es": "Representación lógica de un sistema SAP (SID) administrado en Azure Center for SAP solutions.",
+      "when_to_use": "Úsalo como complemento en escenarios SAP on Azure o referencias visuales; para servicios SAP BTP prefiere core/ y category/."
+    }
+  ]
+}

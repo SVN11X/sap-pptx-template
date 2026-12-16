@@ -1,0 +1,1863 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PresentacionGoogleCloudExecutive",
+  "description": "Esquema v3 para presentaciones SAP Horizon Executive: modo modular 'laminas' (recomendado, sin límite) y modo clásico 'diapositivas' (compatible). Los 12 masters, la agenda, los separadores, los enlaces del anexo, el glosario y los créditos se generan desde este JSON. Valida además con scripts/ux_lint.py.",
+  "type": "object",
+  "required": ["titulo_presentacion", "creditos_incluidos"],
+  "anyOf": [
+    {
+      "required": ["diapositivas"]
+    },
+    {
+      "required": ["laminas"]
+    }
+  ],
+  "properties": {
+    "titulo_presentacion": {"type": "string", "description": "Título principal de la presentación."},
+    "modo_uso": {
+      "type": "string",
+      "enum": ["propuesta_ejecutiva", "aprendizaje_sap", "arquitectura", "capacitacion", "tema_abierto"],
+      "description": "aprendizaje_sap activa el modo visual de aprendizaje: revelado al clic, siglas al pie de cada lámina, iconos de capítulo y recuadros de concepto clave."
+    },
+    "modo_visual": {
+      "type": "string",
+      "enum": ["ejecutivo", "aprendizaje"],
+      "description": "Fuerza el modo visual sin cambiar modo_uso."
+    },
+    "organizacion_autora": {"type": "string", "default": "", "description": "Opcional. Déjalo vacío ('') para versión limpia y neutra; complétalo solo si el usuario confirmó organización."},
+    "pie_marca": {"type": "string", "description": "Texto discreto del pie a la izquierda (marca o proyecto). El número de lámina va a la derecha."},
+    "tesis_central": {"type": "string", "description": "Pregunta guía o tesis central respondida al cierre."},
+    "fecha_estimacion": {"type": "string", "description": "Fecha real o mes/año de referencia."},
+    "creditos_incluidos": {"type": "boolean", "const": true},
+    "tipografia": {
+      "type": "string",
+      "enum": ["sap72_brand", "sap72"],
+      "default": "sap72_brand",
+      "description": "roboto usa el respaldo cuando no se puede instalar Plus Jakarta Sans."
+    },
+    "siglas_comunes": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Siglas que este público entiende sin glosario (se suman a la lista base del linter)."
+    },
+    "capitulos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["titulo"],
+        "properties": {
+          "titulo": {"type": "string", "description": "2 a 4 palabras. Es el texto del separador, de la agenda y de la píldora de contexto."},
+          "resumen": {"type": "string"},
+          "icono": {"type": "string", "description": "Id de SAP Fiori Horizon icon incluido en assets/icons/material-symbols/catalog.json (se dibuja como vector nativo)."},
+          "icon_type": {
+            "type": "string",
+            "enum": ["core", "category", "community", "community"],
+            "default": "category",
+            "description": "Icono GCP del capítulo (se muestra en un círculo blanco en la agenda, el separador y la píldora de contexto, y viaja entre ellos con Morph). community = solo los 3 iconos de assets/icons/catalog.json -> community_icons."
+          },
+          "icon_id": {"type": "string", "description": "Id del icono GCP en assets/icons/catalog.json (por ejemplo business-intelligence, security-identity, management-tools, migration)."},
+          "color": {"type": "string", "description": "Color del capítulo: azul, verde, amarillo o rojo. Por defecto rota en ese orden. Pinta el separador, la píldora y las palabras clave del titular."}
+        }
+      },
+      "description": "Fuente única de capítulos: la agenda, los separadores de color y la píldora de contexto se generan desde aquí, cada uno con su color e icono GCP."
+    },
+    "transiciones": {
+      "type": "object",
+      "properties": {
+        "modo": {
+          "type": "string",
+          "enum": ["morph_y_fade", "solo_fade"]
+        },
+        "animaciones_progresivas": {"type": "boolean"},
+        "revelado": {
+          "type": "string",
+          "enum": ["cascada", "clic"],
+          "description": "cascada: entra sola tras la transición. clic: una idea por clic (recomendado para aprendizaje)."
+        }
+      }
+    },
+    "laminas": {
+      "type": "array",
+      "minItems": 3,
+      "description": "Modo modular sin límite de láminas (recomendado). Usa los 12 masters SAP Horizon Executive.",
+      "items": {
+        "type": "object",
+        "required": ["tipo", "notas"],
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "portada",
+              "agenda",
+              "portadilla_capitulo",
+              "kpi_heroe",
+              "arquitectura",
+              "antes_despues",
+              "tabla",
+              "capas",
+              "concepto_visual",
+              "caso_financiero",
+              "desglose_financiero",
+              "pilares",
+              "riesgos",
+              "tarjetas",
+              "repaso",
+              "hoja_de_ruta",
+              "cierre",
+              "indice_qa",
+              "glosario",
+              "matriz_responsabilidad",
+              "resumen_impacto",
+              "mapa_mental",
+              "concepto_tarjetas",
+              "comparativa",
+              "matriz_capas",
+              "ruta_pasos",
+              "repaso_progresivo",
+              "quiz",
+              "prediccion",
+              "pausa",
+              "mapa_progreso",
+              "codigo_paso",
+              "flujo_eventos",
+              "arbol_decision",
+              "origen",
+              "maqueta",
+              "caza_error",
+              "terminal_paso",
+              "linea_instancias",
+              "anatomia_pregunta",
+              "completa_comando",
+              "matriz_permisos",
+              "ordena_pasos",
+              "mito_realidad",
+              "capas_imagen",
+              "pipeline_cicd",
+              "duelo_plataformas",
+              "ciclo_contenedor",
+              "cascada_iam",
+              "divisor_trafico",
+              "laboratorio_prompt",
+              "selector_modelo",
+              "anatomia_agente",
+              "bucle_reconciliacion",
+              "selector_etiquetas",
+              "rollout_en_vivo",
+              "detective_sintomas",
+              "reto_pistas"
+            ],
+            "description": "Tipo de lámina. Cada tipo usa uno de los 12 masters M01..M12 (ver docs/guia-usuario.md). Los alias antiguos siguen funcionando. El tipo 'glosario' ya no genera lámina: sus términos pasan a 'terminos'."
+          },
+          "capitulo": {"type": "integer", "minimum": 1, "description": "Número de capítulo (1..N) según 'capitulos'. Obligatorio salvo portada, agenda, índice, glosario y anexo."},
+          "subtema": {"type": "string", "description": "Texto derecho de la píldora de contexto (Sección | Subtema)."},
+          "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "Identificador único de la lámina. Un quiz lo usa en 'referencias' para enlazar la lámina donde se explica el concepto."},
+          "anexo": {"type": "boolean", "description": "true para láminas de respaldo R1..Rn (van después del índice Q&A)."},
+          "codigo": {"type": "string", "pattern": "^R[0-9]+$", "description": "Código del respaldo (R1, R2...). Obligatorio si anexo=true."},
+          "titulo_indice": {"type": "string", "description": "Título corto de la tarjeta del índice Q&A."},
+          "resumen_indice": {"type": "string", "description": "Resumen de una línea para la tarjeta del índice Q&A."},
+          "respaldos": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^R[0-9]+$"},
+            "description": "Atajos simétricos a respaldos: ['R1'] crea 'Ver R1 ▸' y ['R4','R5','R6'] crea 'Ver R4–R6 ▸'."
+          },
+          "titulo": {"type": "string", "description": "Título de portada (máximo 2 líneas, admite [[énfasis]])."},
+          "subtitulo": {"type": "string", "description": "Subtítulo de portada en 1 línea."},
+          "etiqueta": {"type": "string", "description": "Píldora con contorno de la portada (por ejemplo 'Edición 2026')."},
+          "titular": {"type": "string", "maxLength": 140, "description": "Titular de acción de máximo 14 palabras. Resalta 2 o 3 palabras o cifras con [[...]] (color del capítulo) o {{...}} (verde)."},
+          "pregunta": {"type": "string", "description": "Pregunta central en una línea (kpi_heroe) o pregunta del respaldo (pilares)."},
+          "criterio": {"type": "string", "description": "Criterio de decisión del respaldo."},
+          "kpis": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "required": ["valor", "etiqueta"],
+              "properties": {
+                "valor": {"type": "string"},
+                "etiqueta": {"type": "string"},
+                "evidencia": {"type": "string"},
+                "color": {"type": "string", "description": "azul, verde, amarillo, rojo, oscuro o HEX de la paleta (#4285F4, #34A853, #FBBC04, #EA4335)."},
+                "icono": {"type": "string", "description": "Id de SAP Fiori Horizon icon opcional, encima del valor y en el color del KPI."}
+              }
+            }
+          },
+          "nota_piloto": {"type": "string"},
+          "zonas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["titulo", "servicios"],
+              "properties": {
+                "titulo": {"type": "string"},
+                "servicios": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["servicio", "icon_type", "icon_id"],
+                    "properties": {
+                      "servicio": {"type": "string"},
+                      "funcion": {"type": "string"},
+                      "icon_type": {
+                        "type": "string",
+                        "enum": ["core", "category", "community", "community"],
+                        "description": "core y category = sistema 2026. legacy solo ids de catalog.json -> legacy_semantic y para el grupo completo. community solo ids de community_icons."
+                      },
+                      "icon_id": {"type": "string"}
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Columnas del flujo de arquitectura (M05). Cada zona es un grupo de iconos homogéneo."
+          },
+          "servicios_2026": {
+            "type": "array",
+            "description": "Formato anterior: lista plana con campo 'zona'. Se agrupa automáticamente.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "servicio": {"type": "string"},
+                "funcion_cotidiana": {"type": "string"},
+                "zona": {"type": "string"},
+                "icon_type": {
+                  "type": "string",
+                  "enum": ["core", "category", "community", "community"],
+                  "description": "core y category = sistema 2026. legacy solo ids de catalog.json -> legacy_semantic y para el grupo completo. community solo ids de community_icons."
+                },
+                "icon_id": {"type": "string"}
+              }
+            }
+          },
+          "resumen": {"type": "string", "description": "Resumen inferior en una línea."},
+          "criterios": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["criterio", "actual", "propuesta", "delta"],
+              "properties": {
+                "criterio": {"type": "string"},
+                "actual": {"type": "string"},
+                "propuesta": {"type": "string"},
+                "delta": {"type": "string"},
+                "delta_color": {"type": "string", "description": "azul, verde, amarillo, rojo, oscuro o HEX de la paleta (#4285F4, #34A853, #FBBC04, #EA4335)."},
+                "icono": {"type": "string", "description": "Id de SAP Fiori Horizon icon opcional, en el color de delta_color, antes del criterio y antes del delta."}
+              }
+            },
+            "description": "Antes y después (M06): arriba situación actual, abajo propuesta con delta."
+          },
+          "encabezados": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {"type": "string"}
+          },
+          "filas": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {"type": "string"},
+                  {
+                    "type": "object",
+                    "required": ["semaforo", "texto"],
+                    "properties": {
+                      "semaforo": {"type": "string", "enum": ["verde", "amarillo", "rojo"], "description": "Luz encendida del semáforo que se dibuja junto al texto."},
+                      "texto": {"type": "string"}
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "description": "tabla: cada celda es un texto o un objeto {semaforo, texto} que dibuja un semáforo de tres luces con solo una encendida y el texto a su lado."
+          },
+          "col_destacada": {"type": "integer"},
+          "capas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["titulo"],
+              "properties": {
+                "titulo": {"type": "string"},
+                "detalle": {"type": "string"},
+                "icono": {"type": "string", "description": "Id de SAP Fiori Horizon icon incluido en assets/icons/material-symbols/catalog.json (se dibuja como vector nativo)."},
+                "icon_type": {
+                  "type": "string",
+                  "enum": ["core", "category", "community", "community"],
+                  "description": "core y category = sistema 2026. legacy solo ids de catalog.json -> legacy_semantic y para el grupo completo. community solo ids de community_icons."
+                },
+                "icon_id": {"type": "string"}
+              }
+            },
+            "description": "Stack de capas (M07). Usa los mismos nombres de capa en la lámina principal y en su respaldo."
+          },
+          "visual": {
+            "type": "object",
+            "description": "concepto_visual: una sola pieza visual a la izquierda.",
+            "properties": {
+              "imagen": {"type": "string", "description": "Ruta registrada en assets/photos/manifest.json (el crédito se agrega solo)."},
+              "ajuste": {"type": "string", "enum": ["cubrir", "contener"], "default": "cubrir", "description": "cubrir recorta la imagen para llenar la caja. contener muestra la imagen entera, sin recortar, centrada sobre una tarjeta clara con borde fino: úsalo con capturas de pantalla."},
+              "terminal": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "Comandos gcloud, una línea cada uno. Líneas con # son comentarios."
+              },
+              "codigo": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "Líneas de un archivo de código, sin el prompt $ de la terminal. El título de la tarjeta es 'archivo'."
+              },
+              "archivo": {"type": "string", "default": "main.py", "description": "Nombre del archivo que muestra 'codigo'."},
+              "flujo": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 4,
+                "items": {"type": "object", "required": ["texto", "icono"], "properties": {"texto": {"type": "string"}, "icono": {"type": "string"}, "nota": {"type": "string", "description": "Una línea bajo el texto, por ejemplo quién puede llamar."}, "color": {"type": "string"}}},
+                "description": "Flujo corto de arriba abajo con flechas finas entre tarjetas. Cada texto y cada nota caben en una línea."
+              },
+              "tokens": {
+                "type": "object",
+                "required": ["oracion", "chips"],
+                "properties": {
+                  "oracion": {"type": "string"},
+                  "chips": {"type": "array", "minItems": 2, "maxItems": 10, "items": {"type": "string"}},
+                  "capacidad": {"type": "string"}
+                },
+                "description": "concepto_visual: diagrama vectorial de frase dividida en tokens dentro de la ventana de contexto."
+              },
+              "mapa_vectorial": {
+                "type": "object",
+                "required": ["cercanos", "lejano"],
+                "properties": {
+                  "cercanos": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string"}},
+                  "lejano": {"type": "string"},
+                  "etiqueta_cerca": {"type": "string"},
+                  "etiqueta_lejos": {"type": "string"}
+                },
+                "description": "concepto_visual: mapa vectorial 2D con dos frases cercanas y una lejana."
+              },
+              "titulo": {"type": "string"},
+              "icono": {"type": "string", "description": "Id de SAP Fiori Horizon icon incluido en assets/icons/material-symbols/catalog.json (se dibuja como vector nativo)."},
+              "color": {"type": "string", "description": "azul, verde, amarillo, rojo, oscuro o HEX de la paleta (#4285F4, #34A853, #FBBC04, #EA4335)."}
+            }
+          },
+          "pasos": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 6,
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "required": ["titulo"],
+                  "properties": {
+                    "titulo": {"type": "string"},
+                    "detalle": {"type": "string"},
+                    "icono": {"type": "string", "description": "Id de SAP Fiori Horizon icon incluido en assets/icons/material-symbols/catalog.json (se dibuja como vector nativo)."},
+                    "color": {"type": "string", "description": "azul, verde, amarillo, rojo, oscuro o HEX de la paleta (#4285F4, #34A853, #FBBC04, #EA4335)."}
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": ["texto", "pods"],
+                  "properties": {
+                    "texto": {"type": "string"},
+                    "pods": {"type": "array", "items": {"enum": ["actual", "nueva", "creando", "terminando", "falla"]}}
+                  }
+                }
+              ]
+            },
+            "description": "rollout_en_vivo: de 2 a 6 filas {texto, pods} con el estado de cada Pod en ese momento, una por clic. Pasos que aparecen uno por clic en concepto_visual. En terminal_paso cada paso lleva 'comando' (texto o lista de hasta 6 líneas), 'salida' opcional (hasta 6 líneas), 'titulo' y 'detalle'."
+          },
+          "hallazgo": {"type": "string", "description": "Recuadro 'Concepto clave' con icono de ampolleta."},
+          "nota": {"type": "string", "description": "pilares: franja amarilla bajo las columnas con una indicación de una línea, por ejemplo cómo leer una etiqueta del mazo."},
+          "moneda": {"type": "string", "default": "USD"},
+          "titulo_grafico": {"type": "string"},
+          "actual": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": ["etiqueta", "valor"],
+                "properties": {
+                  "etiqueta": {"type": "string"},
+                  "valor": {"type": "number"}
+                }
+              },
+              {"type": "integer", "minimum": 1}
+            ],
+            "description": "caso_financiero: objeto {etiqueta, valor}. mapa_progreso: número entero (desde 1) del bloque en curso."
+          },
+          "propuesta": {
+            "type": "object",
+            "required": ["etiqueta", "valor"],
+            "properties": {
+              "etiqueta": {"type": "string"},
+              "valor": {"type": "number"}
+            }
+          },
+          "inversion_inicial": {"type": "number", "description": "Obligatoria en caso_financiero: el payback se calcula y se muestra en pantalla."},
+          "palancas": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {"type": "string"}
+          },
+          "fuente": {"type": "string"},
+          "desglose": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["etiqueta", "valor"],
+              "properties": {
+                "etiqueta": {"type": "string"},
+                "valor": {"type": "number"}
+              }
+            }
+          },
+          "tabla": {
+            "type": "object",
+            "properties": {
+              "titulo": {"type": "string"},
+              "encabezados": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "filas": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {"type": "string"}
+                }
+              },
+              "fila_destacada": {"type": "integer"}
+            },
+            "description": "Columnas numéricas (Descuento, %, USD) solo con cifras o rangos reales."
+          },
+          "regla": {"type": "string"},
+          "columnas": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "properties": {
+                "estado": {"type": "string", "description": "hoy, escalamiento, evolucion, elegido, descartado o mejora futura (define badge y color)."},
+                "badge": {"type": "string"},
+                "color": {"type": "string", "description": "azul, verde, amarillo, rojo, oscuro o HEX de la paleta (#4285F4, #34A853, #FBBC04, #EA4335)."},
+                "titulo": {"type": "string"},
+                "horizonte": {"type": "string"},
+                "detalle": {"type": "string"},
+                "vinetas": {
+                  "type": "array",
+                  "items": {"type": "string"}
+                },
+                "icono": {"type": "string", "description": "Id de SAP Fiori Horizon icon incluido en assets/icons/material-symbols/catalog.json (se dibuja como vector nativo)."},
+                "icon_type": {
+                  "type": "string",
+                  "enum": ["core", "category", "community", "community"],
+                  "description": "core y category = sistema 2026. legacy solo ids de catalog.json -> legacy_semantic y para el grupo completo. community solo ids de community_icons."
+                },
+                "icon_id": {"type": "string"},
+                "subtitulo": {"type": "string"},
+                "capas_usuario": {
+                  "type": "array",
+                  "items": {"type": "string"}
+                },
+                "capas_proveedor": {
+                  "type": "array",
+                  "items": {"type": "string"}
+                }
+              }
+            }
+          },
+          "tarjetas": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "required": ["titulo"],
+              "properties": {
+                "titulo": {"type": "string"},
+                "detalle": {"type": "string"},
+                "etiqueta": {"type": "string"},
+                "icono": {"type": "string", "description": "Id de SAP Fiori Horizon icon incluido en assets/icons/material-symbols/catalog.json (se dibuja como vector nativo)."},
+                "color_hex": {"type": "string"}
+              }
+            }
+          },
+          "idea_clave": {
+            "type": "object",
+            "properties": {
+              "etiqueta": {"type": "string"},
+              "texto": {"type": "string"}
+            }
+          },
+          "preguntas": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": ["pregunta", "respuesta"],
+              "properties": {
+                "pregunta": {"type": "string"},
+                "respuesta": {"type": "string"},
+                "etiqueta": {"type": "string"},
+                "icono": {"type": "string", "description": "Id de SAP Fiori Horizon icon incluido en assets/icons/material-symbols/catalog.json (se dibuja como vector nativo). Sin él, todas las tarjetas llevan el signo de pregunta."},
+                "color": {"type": "string", "description": "azul, verde, amarillo, rojo o HEX de la paleta. Sin él, los colores van en orden."}
+              }
+            },
+            "description": "repaso: la respuesta aparece con un clic (práctica de recuperación)."
+          },
+          "pregunta": {
+            "anyOf": [
+              {"type": "string"},
+              {"type": "array", "items": {"anyOf": [{"type": "string"}, {"type": "object", "required": ["imagen"], "properties": {"imagen": {"type": "string"}}}]}}
+            ],
+            "description": "quiz: enunciado tal como aparece en la fuente o en el examen (puede quedar en inglés). Los saltos de línea separan párrafos. Como lista mezcla texto y {\"imagen\": ruta} para dejar cada imagen en su lugar."
+          },
+          "alternativas": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "required": ["letra", "texto"],
+              "properties": {
+                "letra": {"type": "string", "description": "Letra de la alternativa (A, B, C...)."},
+                "texto": {"type": "string", "description": "Texto de la alternativa tal como en la fuente. Puede quedar vacío si la alternativa es una imagen."},
+                "imagen": {"type": "string", "description": "Imagen de la alternativa (por ejemplo un fragmento de código)."},
+                "correcta": {"type": "boolean", "description": "true en cada alternativa correcta. Con dos o más correctas la etiqueta muestra Elige 2."},
+                "motivo": {"type": "string", "description": "Opcional, en español: por qué esta alternativa es incorrecta (unas 25 palabras como máximo). Si una alternativa lo lleva, toda incorrecta lo lleva y la correcta no. Va bajo la alternativa en la lámina de respuesta o en una lámina extra Descartes, nunca en la pregunta."}
+              }
+            },
+            "description": "quiz: alternativas. Entran solas tras la transición y el primer clic marca la correcta en verde y atenúa las demás."
+          },
+          "explicacion": {"type": "string", "description": "quiz y prediccion: por qué la respuesta es correcta y por qué se descartan las otras, en español. Aparece con el segundo clic y acepta énfasis [[azul]]."},
+          "respuesta_fuente": {"type": "array", "items": {"type": "string"}, "description": "quiz: letras que marcaba la fuente cuando difieren de la respuesta verificada. La lámina lo avisa en ámbar."},
+          "claves": {"type": "array", "maxItems": 3, "items": {"type": "string"}, "description": "quiz: hasta 3 frases copiadas tal cual de 'pregunta' que deciden la respuesta. Se ven en azul y subrayadas desde el inicio."},
+          "resumen": {"type": "string", "description": "quiz: una línea en español, de hasta 25 palabras, que resume el escenario del enunciado. capas_imagen: conclusión inferior opcional."},
+          "referencias": {"type": "array", "maxItems": 2, "items": {"type": "string"}, "description": "quiz: ids de las láminas donde se explica el concepto. Cada una crea un botón Repasa lámina N con su titular."},
+          "retrato": {"type": "string", "description": "origen: foto abierta registrada en assets/photos/manifest.json, recortada en círculo en lugar de las iniciales (su crédito va a las notas)."},
+          "retrato_foco": {"type": "object", "properties": {"x": {"type": "number", "minimum": 0, "maximum": 1}, "y": {"type": "number", "minimum": 0, "maximum": 1}}, "additionalProperties": false, "description": "origen: centro del recorte del retrato como fracciones de la foto. Por defecto x 0.5 e y 0.4."},
+          "imagen_pie": {"type": "string", "description": "origen: pie de hasta 2 líneas bajo la imagen de la derecha, por ejemplo para aclarar quién aparece en la foto."},
+          "retrato_pie": {"type": "string", "description": "origen: pie corto bajo el círculo del retrato, por ejemplo 'Foto: TNW 2015'."},
+          "imagen": {"anyOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}], "description": "origen: foto abierta registrada en assets/photos/manifest.json (opcional, su crédito va a las notas). quiz: imágenes que van después del texto del enunciado (código o diagrama). Ruta absoluta, o relativa a la raíz de la plantilla o a la carpeta de trabajo."},
+          "etiqueta_pregunta": {"type": "string", "description": "quiz: texto antes de Elige N en la tarjeta del enunciado. Por defecto Pregunta."},
+          "notas_respuesta": {"type": "string", "description": "quiz: notas del orador para la lámina de respuesta cuando la pregunta no cabe en una sola lámina."},
+          "opciones": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": ["texto"],
+              "properties": {
+                "texto": {"type": "string"},
+                "correcta": {"type": "boolean", "description": "true en la opción correcta. Al menos una."},
+                "motivo": {"type": "string", "description": "Opcional: una frase (hasta unas 16 palabras) con la razón por la que esta opción es incorrecta. Se ve bajo la tarjeta solo en la lámina de respuesta. Si una opción lo lleva, toda opción incorrecta lo lleva y la correcta no."}
+              }
+            },
+            "description": "prediccion: de 2 a 4 opciones que entran solas. Un clic marca la correcta y atenúa las demás."
+          },
+          "consigna": {"type": "string", "description": "prediccion: texto de la banda superior. Por defecto Responde en voz alta antes del clic."},
+          "minutos": {"type": "integer", "minimum": 1, "maximum": 15, "description": "pausa: minutos de descanso, de 1 a 15."},
+          "acciones": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "required": ["texto", "icono"],
+              "properties": {
+                "texto": {"type": "string"},
+                "icono": {"type": "string", "description": "Id de SAP Fiori Horizon icon incluido en assets/icons/material-symbols/catalog.json."}
+              }
+            },
+            "description": "pausa: de 2 a 3 acciones de descanso con su icono. Entran solas."
+          },
+          "al_volver": {"type": "string", "description": "pausa: qué se hace al volver, por ejemplo la primera pregunta del siguiente bloque."},
+          "bloques": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "required": ["titulo"],
+              "properties": {
+                "titulo": {"type": "string", "description": "Hasta dos líneas. Si los títulos no caben, alternan arriba y abajo del eje."},
+                "icono": {"type": "string", "description": "Id de SAP Fiori Horizon icon incluido en assets/icons/material-symbols/catalog.json."}
+              }
+            },
+            "description": "mapa_progreso: de 2 a 8 bloques del capítulo. Los hechos salen en verde, el actual resaltado y los pendientes numerados."
+          },
+          "meta": {"type": "string", "description": "mapa_progreso: objetivo del bloque actual."},
+          "archivo": {"type": "string", "description": "codigo_paso: nombre del archivo que se muestra en la cabecera de la tarjeta de código."},
+          "lineas": {"type": "array", "minItems": 1, "maxItems": 18, "items": {"type": "string"}, "description": "codigo_paso: de 3 a 18 líneas de código con su sangría. Las que empiezan con # se atenúan. completa_comando: de 1 a 8 líneas de un comando real con un solo hueco ____, sin el prompt $ (se agrega solo a las líneas sin sangría)."},
+          "focos": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "required": ["desde", "hasta", "titulo", "detalle"],
+              "properties": {
+                "desde": {"type": "integer", "minimum": 1},
+                "hasta": {"type": "integer", "minimum": 1},
+                "titulo": {"type": "string"},
+                "detalle": {"type": "string"}
+              }
+            },
+            "description": "codigo_paso: de 2 a 5 bloques de líneas (desde y hasta, base 1). Cada clic resalta uno y explica qué hace."
+          },
+          "pista": {"type": "string", "description": "caza_error: pista opcional que se ve antes del primer clic."},
+          "error": {
+            "type": "object",
+            "required": ["desde", "hasta", "titulo", "detalle"],
+            "properties": {
+              "desde": {"type": "integer", "minimum": 1},
+              "hasta": {"type": "integer", "minimum": 1},
+              "titulo": {"type": "string"},
+              "detalle": {"type": "string"}
+            },
+            "description": "caza_error: líneas con el error (base 1). El primer clic las marca en rojo y explica la falla."
+          },
+          "arreglo": {
+            "type": "object",
+            "required": ["lineas", "titulo", "detalle"],
+            "properties": {
+              "lineas": {"type": "array", "minItems": 1, "maxItems": 5, "items": {"type": "string"}},
+              "titulo": {"type": "string"},
+              "detalle": {"type": "string"}
+            },
+            "description": "caza_error: de 1 a 5 líneas corregidas. El segundo clic las muestra con su explicación."
+          },
+          "nota_salida": {"type": "string", "description": "terminal_paso: texto bajo la terminal, por ejemplo Salida resumida de la documentación oficial."},
+          "carriles": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {"type": "object", "required": ["id", "titulo"], "properties": {"id": {"type": "string"}, "titulo": {"type": "string"}}},
+            "description": "linea_instancias: de 1 a 4 filas, una por instancia."
+          },
+          "tramos": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "required": ["carril", "desde", "hasta", "estado", "etiqueta", "detalle"],
+              "properties": {
+                "carril": {"type": "string"},
+                "desde": {"type": "number", "minimum": 0},
+                "hasta": {"type": "number", "minimum": 0},
+                "estado": {"type": "string", "enum": ["frio", "atiende", "ociosa", "apagada"]},
+                "etiqueta": {"type": "string"},
+                "detalle": {"type": "string", "description": "Hasta 2 líneas."}
+              }
+            },
+            "description": "linea_instancias: de 2 a 6 tramos en unidades de tiempo relativas, sin cifras inventadas. Cada clic suma un tramo y su narración, que queda en una grilla numerada bajo el eje."
+          },
+          "eje": {"type": "string", "default": "Tiempo", "description": "linea_instancias: rótulo del eje horizontal."},
+          "enunciado": {"type": "string", "description": "anatomia_pregunta: enunciado tipo examen de hasta 80 palabras, en su idioma original."},
+          "pistas": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "anyOf": [
+                {"type": "object", "required": ["frase", "nota"], "properties": {"frase": {"type": "string", "description": "Copia exacta de un trozo del enunciado."}, "nota": {"type": "string"}}},
+                {"type": "object", "required": ["comando", "salida", "lectura"], "properties": {"comando": {"type": "string"}, "salida": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"type": "string"}}, "lectura": {"type": "string"}}},
+                {"type": "string"}
+              ]
+            },
+            "description": "anatomia_pregunta: de 2 a 4 frases que deciden la respuesta. Cada clic resalta una y explica qué pide. detective_sintomas: 2 o 3 pistas {comando, salida, lectura}, una por clic. reto_pistas: 2 o 3 frases de texto, de lo general a lo específico, una por clic."
+          },
+          "respuesta": {"type": "string", "description": "anatomia_pregunta: letra de la opción correcta."},
+          "por_que": {"type": "string", "description": "anatomia_pregunta y completa_comando: por qué esa opción, en una o dos frases."},
+          "identidades": {"type": "array", "minItems": 2, "maxItems": 3, "items": {"type": "string"}, "description": "matriz_permisos: filas, quién intenta llamar (por ejemplo allUsers o una cuenta de servicio)."},
+          "destinos": {"type": "array", "minItems": 2, "maxItems": 3, "items": {"type": "string"}, "description": "matriz_permisos: columnas, a qué se llama. Con las identidades suman 6 celdas como máximo."},
+          "celdas": {
+            "type": "array",
+            "items": {"type": "object", "required": ["identidad", "destino", "valor", "motivo"], "properties": {"identidad": {"type": "string"}, "destino": {"type": "string"}, "valor": {"type": "string", "enum": ["si", "no"]}, "motivo": {"type": "string", "description": "Hasta 2 líneas."}}},
+            "description": "matriz_permisos: una celda por cada identidad y destino, en el orden en que se destapan, una por clic."
+          },
+          "desorden": {"type": "array", "items": {"type": "integer", "minimum": 1}, "description": "ordena_pasos: el número de paso que va en cada posición, de izquierda a derecha. Una permutación de 1 a N distinta del orden correcto."},
+          "frases": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 4,
+            "items": {"type": "object", "required": ["frase", "veredicto", "motivo"], "properties": {"frase": {"type": "string"}, "veredicto": {"type": "string", "enum": ["mito", "realidad"]}, "motivo": {"type": "string"}, "icono": {"type": "string", "description": "Id de SAP Fiori Horizon icon opcional que reemplaza el número: rojo si es mito, verde si es realidad."}}},
+            "description": "mito_realidad: de 3 a 4 frases que un principiante podría creer, mezclando mitos y realidades. Cada clic da vuelta una."
+          },
+          "capas_imagen": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "required": ["instruccion", "detalle", "tamano", "estado"],
+              "properties": {
+                "instruccion": {"type": "string"},
+                "detalle": {"type": "string"},
+                "tamano": {"type": "string"},
+                "estado": {"type": "string", "enum": ["cache", "nueva", "descartada"]}
+              }
+            },
+            "description": "capas_imagen: de 3 a 6 capas de un Dockerfile reveladas una por clic con tamaño y estado de caché."
+          },
+          "etapas": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "required": ["titulo", "salida"],
+              "properties": {
+                "titulo": {"type": "string"},
+                "servicio": {"type": "string"},
+                "entrada": {"type": "string"},
+                "salida": {"type": "string"},
+                "icono": {"type": "string"},
+                "estado": {"type": "string", "enum": ["ok", "bloqueo"], "default": "ok"}
+              }
+            },
+            "description": "pipeline_cicd: de 3 a 5 etapas horizontales de CI/CD reveladas una por clic."
+          },
+          "nota_pipeline": {"type": "string", "description": "pipeline_cicd: nota o conclusión inferior opcional."},
+          "escenario": {"type": "string", "description": "duelo_plataformas, divisor_trafico y selector_modelo: requisito concreto mostrado arriba desde el inicio."},
+          "candidatos": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "required": ["nombre", "gana", "motivo"],
+              "properties": {
+                "nombre": {"type": "string"},
+                "gana": {"type": "boolean"},
+                "motivo": {"type": "string"},
+                "icono": {"type": "string"}
+              }
+            },
+            "description": "duelo_plataformas: 2 o 3 opciones comparadas, con exactamente una ganadora."
+          },
+          "regla": {"type": "string", "description": "duelo_plataformas, divisor_trafico, laboratorio_prompt y selector_modelo: regla de examen mostrada abajo al final."},
+          "estados": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "required": ["nombre", "detalle", "cobro"],
+              "properties": {
+                "nombre": {"type": "string"},
+                "detalle": {"type": "string"},
+                "cobro": {"type": "string", "enum": ["cobra", "sin_cobro", "opcional"]},
+                "senal": {"type": "string"}
+              }
+            },
+            "description": "ciclo_contenedor: de 3 a 5 estados del ciclo de vida de un contenedor revelados uno por clic."
+          },
+          "nota_ciclo": {"type": "string", "description": "ciclo_contenedor: nota o conclusión inferior opcional."},
+          "niveles": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": ["nivel", "recurso", "politica", "efecto"],
+              "properties": {
+                "nivel": {"type": "string"},
+                "recurso": {"type": "string"},
+                "politica": {"type": "string"},
+                "efecto": {"type": "string", "enum": ["permite", "hereda", "bloquea"]},
+                "icono": {"type": "string"}
+              }
+            },
+            "description": "cascada_iam: de 3 a 4 niveles de la jerarquía de recursos revelados de arriba hacia abajo por clic."
+          },
+          "nota_iam": {"type": "string", "description": "cascada_iam: nota o conclusión inferior opcional."},
+          "pasos_trafico": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": ["etiqueta", "nota", "revisiones"],
+              "properties": {
+                "etiqueta": {"type": "string"},
+                "nota": {"type": "string"},
+                "revisiones": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "object",
+                    "required": ["nombre", "porcentaje", "estado"],
+                    "properties": {
+                      "nombre": {"type": "string"},
+                      "porcentaje": {"type": "integer", "minimum": 0, "maximum": 100},
+                      "tag": {"type": "string"},
+                      "estado": {"type": "string", "enum": ["activa", "nueva", "respaldo"]}
+                    }
+                  }
+                }
+              }
+            },
+            "description": "divisor_trafico: de 2 a 4 etapas de división porcentual de tráfico entre revisiones inmutables."
+          },
+          "prompt_entrada": {
+            "type": "object",
+            "required": ["texto"],
+            "properties": {
+              "texto": {"type": "string"},
+              "adjuntos": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {"type": "string"}
+              }
+            },
+            "description": "laboratorio_prompt: entrada multimodal mostrada a la izquierda desde el inicio."
+          },
+          "parametros": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": ["clave", "valor"],
+              "properties": {
+                "clave": {"type": "string"},
+                "valor": {"type": "string"}
+              }
+            },
+            "description": "laboratorio_prompt: parámetros base mostrados en el panel izquierdo."
+          },
+          "escenarios": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "required": ["etiqueta", "config", "salida", "efecto"],
+              "properties": {
+                "etiqueta": {"type": "string"},
+                "config": {"type": "string"},
+                "salida": {"type": "string"},
+                "efecto": {"type": "string", "enum": ["preciso", "creativo", "bloqueado", "estructurado"]}
+              }
+            },
+            "description": "laboratorio_prompt: de 2 a 3 respuestas según configuración reveladas una por clic."
+          },
+          "modelos": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": ["nombre", "familia", "contexto", "fortaleza", "costo", "recomendado", "razon"],
+              "properties": {
+                "nombre": {"type": "string"},
+                "familia": {"type": "string"},
+                "contexto": {"type": "string"},
+                "fortaleza": {"type": "string"},
+                "costo": {"type": "string", "enum": ["bajo", "medio", "alto"]},
+                "recomendado": {"type": "boolean"},
+                "icono": {"type": "string"},
+                "razon": {"type": "string"}
+              }
+            },
+            "description": "selector_modelo: de 3 a 4 modelos comparados contra un escenario, con su veredicto al clic."
+          },
+          "piezas": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "required": ["rol", "componente", "detalle", "capa"],
+              "properties": {
+                "rol": {"type": "string"},
+                "componente": {"type": "string"},
+                "detalle": {"type": "string"},
+                "capa": {"type": "string", "enum": ["entrada", "razonamiento", "herramienta", "gobernanza", "operacion"]},
+                "icono": {"type": "string"}
+              }
+            },
+            "description": "anatomia_agente: de 4 a 5 piezas del ciclo de un agente reveladas una por clic."
+          },
+          "objeto": {"type": "string", "maxLength": 12, "description": "bucle_reconciliacion: nombre del objeto que se cuenta, por ejemplo Pod."},
+          "deseado": {
+            "type": "object",
+            "required": ["texto", "cantidad"],
+            "properties": {"texto": {"type": "string"}, "cantidad": {"type": "integer", "minimum": 1, "maximum": 6}},
+            "description": "bucle_reconciliacion: estado deseado, con su texto de configuración y la cantidad de objetos."
+          },
+          "pods": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "required": ["nombre", "etiquetas"],
+              "properties": {"nombre": {"type": "string"}, "etiquetas": {"type": "object", "minProperties": 1, "maxProperties": 3, "additionalProperties": {"type": "string", "maxLength": 18}}}
+            },
+            "description": "selector_etiquetas: de 3 a 6 pods con 1 a 3 etiquetas clave: valor (hasta 18 caracteres cada una)."
+          },
+          "selectores": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "required": ["servicio", "selector", "explicacion"],
+              "properties": {
+                "servicio": {"type": "string"},
+                "selector": {"type": "object", "minProperties": 1, "maxProperties": 2, "additionalProperties": {"type": "string", "maxLength": 18}},
+                "explicacion": {"type": "string"},
+                "sin_coincidencias": {"type": "boolean"}
+              }
+            },
+            "description": "selector_etiquetas: de 1 a 3 selectores de Service, uno por clic. Cada uno coincide con al menos un pod salvo sin_coincidencias."
+          },
+          "version_actual": {"type": "string", "maxLength": 10, "description": "rollout_en_vivo: versión que corre hoy, por ejemplo v1."},
+          "version_nueva": {"type": "string", "maxLength": 10, "description": "rollout_en_vivo: versión a la que se actualiza, por ejemplo v2."},
+          "replicas": {"type": "integer", "minimum": 2, "maximum": 6, "description": "rollout_en_vivo: número de réplicas del despliegue."},
+          "max_surge": {"type": "integer", "minimum": 0, "maximum": 6, "description": "rollout_en_vivo: Pods extra permitidos durante la actualización."},
+          "max_unavailable": {"type": "integer", "minimum": 0, "maximum": 6, "description": "rollout_en_vivo: Pods que pueden faltar durante la actualización."},
+          "sintoma": {
+            "type": "object",
+            "required": ["titulo"],
+            "properties": {"titulo": {"type": "string"}, "evidencia": {"type": "string"}},
+            "description": "detective_sintomas: lo que ve la persona usuaria, con una línea de evidencia opcional."
+          },
+          "causa": {"type": "string", "description": "detective_sintomas: la causa, en una frase."},
+          "solucion": {
+            "anyOf": [
+              {"type": "string"},
+              {"type": "object", "required": ["lineas", "explicacion"], "properties": {"lineas": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"type": "string"}}, "explicacion": {"type": "string"}}}
+            ],
+            "description": "detective_sintomas: el arreglo, una frase o un comando. reto_pistas: objeto {lineas, explicacion} que va en su propia lámina."
+          },
+          "tarea": {"type": "string", "description": "reto_pistas: qué hay que lograr, en una o dos frases."},
+          "minutos": {"type": "integer", "minimum": 1, "maximum": 120, "description": "reto_pistas: minutos estimados, opcional."},
+          "concepto_clave": {"type": "string", "description": "Tipos de Kubernetes: banda inferior con la idea clave, de unas 20 palabras."},
+          "nota_agente": {"type": "string", "description": "anatomia_agente: nota o conclusión inferior opcional."},
+          "capa_transversal": {
+            "type": "object",
+            "required": ["etiqueta", "componentes"],
+            "properties": {
+              "etiqueta": {"type": "string"},
+              "componentes": {"type": "string"},
+              "detalle": {"type": "string"},
+              "icono": {"type": "string"},
+              "color": {"type": "string"}
+            },
+            "description": "anatomia_agente: banda transversal continua inferior (por ejemplo Gobernanza transversal)."
+          },
+          "disposicion": {"type": "string", "enum": ["fila", "estrella"], "default": "fila", "description": "flujo_eventos: fila (nodos en línea) o estrella (el primer nodo al centro y todos los eventos lo tocan)."},
+          "nodos": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "required": ["id", "titulo"],
+              "properties": {
+                "id": {"type": "string", "description": "Identificador único dentro de la lámina, usado en eventos."},
+                "titulo": {"type": "string"},
+                "detalle": {"type": "string"},
+                "icono": {"type": "string", "description": "Id de SAP Fiori Horizon icon incluido en assets/icons/material-symbols/catalog.json."},
+                "icon_type": {"type": "string", "enum": ["core", "category", "community", "community"]},
+                "icon_id": {"type": "string"}
+              }
+            },
+            "description": "flujo_eventos: de 3 a 6 servicios por los que viaja el evento."
+          },
+          "eventos": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "required": ["desde", "hasta", "evento", "detalle"],
+                  "properties": {
+                    "desde": {"type": "string", "description": "Id del nodo de origen."},
+                    "hasta": {"type": "string", "description": "Id del nodo de destino. Distinto de desde."},
+                    "evento": {"type": "string"},
+                    "detalle": {"type": "string"}
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": ["accion", "real", "reaccion"],
+                  "properties": {
+                    "accion": {"type": "string"},
+                    "real": {"type": "integer", "minimum": 0, "maximum": 6},
+                    "reaccion": {"type": "string"},
+                    "final": {"type": "integer", "minimum": 0, "maximum": 6},
+                    "icono": {"type": "string", "description": "Id de SAP Fiori Horizon icon opcional al inicio de la tarjeta del evento, por ejemplo delete, cloud_off o add_circle."}
+                  }
+                }
+              ]
+            },
+            "description": "flujo_eventos: de 2 a 5 pasos. Cada clic dibuja una flecha y escribe una línea en el registro de eventos. bucle_reconciliacion: de 1 a 3 eventos {accion, real, reaccion, final}, con dos clics cada uno."
+          },
+          "año": {"anyOf": [{"type": "integer"}, {"type": "string"}], "description": "origen: año en que se creó el concepto."},
+          "nombre": {"type": "string", "description": "origen: quién lo creó. Las iniciales de la tarjeta salen de este nombre."},
+          "rol": {"type": "string", "description": "origen: cargo o rol de la persona."},
+          "organizacion": {"type": "string", "description": "origen: empresa o institución."},
+          "problema": {"type": "string", "description": "origen: problema que resolvió, en tres líneas como máximo."},
+          "casos": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"type": "string"}, "description": "origen: de 1 a 3 casos reales cortos, uno por clic."},
+          "ventana": {"type": "string", "description": "maqueta: título de la barra de la ventana."},
+          "menu": {"type": "array", "minItems": 2, "maxItems": 6, "items": {"type": "string"}, "description": "maqueta: opciones de la barra lateral. La primera se muestra activa."},
+          "paneles": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": ["titulo", "icono"],
+              "properties": {
+                "titulo": {"type": "string", "description": "Se corta con puntos suspensivos si pasa de dos líneas."},
+                "icono": {"type": "string", "description": "Id de SAP Fiori Horizon icon incluido en assets/icons/material-symbols/catalog.json."},
+                "detalle": {"type": "string", "description": "Opcional, hasta tres líneas."}
+              }
+            },
+            "description": "maqueta: de 2 a 4 paneles con icono y etiqueta. Cada clic muestra uno."
+          },
+          "arbol": {
+            "type": "object",
+            "description": "arbol_decision: nodo raíz. Si cada pregunta tiene una respuesta de un lado, el árbol se dibuja como escalera sin ningún campo extra: una pregunta por fila, la respuesta a la derecha y la rama que sigue hacia abajo. Pregunta: {pregunta, si, no, etiqueta_si, etiqueta_no} donde si y no son otra pregunta o una respuesta. Respuesta: {respuesta, detalle, icono}. Cada pregunta abre un clic, con como máximo 3 preguntas en un camino y de 2 a 5 respuestas.",
+            "properties": {
+              "pregunta": {"type": "string"},
+              "si": {"type": "object"},
+              "no": {"type": "object"},
+              "etiqueta_si": {"type": "string", "description": "Por defecto Sí."},
+              "etiqueta_no": {"type": "string", "description": "Por defecto No."},
+              "respuesta": {"type": "string"},
+              "detalle": {"type": "string"},
+              "icono": {"type": "string", "description": "Id de SAP Fiori Horizon icon incluido en assets/icons/material-symbols/catalog.json."}
+            }
+          },
+          "progreso": {
+            "type": "object",
+            "required": ["actual", "total"],
+            "properties": {
+              "actual": {"type": "integer", "minimum": 1},
+              "total": {"type": "integer", "minimum": 1, "maximum": 8}
+            },
+            "description": "Cualquier lámina de contenido: barra de bloques en el pie (Bloque N de M). actual no supera total y total llega a 8."
+          },
+          "insignias": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "required": ["texto"],
+              "properties": {
+                "texto": {"type": "string"},
+                "icono": {"type": "string", "description": "Id de SAP Fiori Horizon icon incluido en assets/icons/material-symbols/catalog.json."},
+                "color": {"type": "string", "description": "Nombre de color de la marca (blue, green, yellow, red). Por defecto yellow."}
+              }
+            },
+            "description": "Cualquier lámina de contenido: hasta 2 insignias a la derecha de la fila de píldoras."
+          },
+          "fases": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "required": ["fase", "horizonte", "entregable"],
+              "properties": {
+                "fase": {"type": "string"},
+                "horizonte": {"type": "string"},
+                "entregable": {"type": "string"},
+                "color": {"type": "string", "description": "azul, verde, amarillo, rojo, oscuro o HEX de la paleta (#4285F4, #34A853, #FBBC04, #EA4335)."},
+                "icono": {"type": "string", "description": "Id de SAP Fiori Horizon icon incluido en assets/icons/material-symbols/catalog.json (se dibuja como vector nativo)."}
+              }
+            }
+          },
+          "conclusion": {"type": "string", "description": "Conclusión ejecutiva en 2 líneas que responde la tesis."},
+          "decisiones": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "required": ["decision", "responsable", "semana"],
+              "properties": {
+                "decision": {"type": "string"},
+                "responsable": {"type": "string"},
+                "semana": {"type": "string"},
+                "icono": {"type": "string", "description": "Id de SAP Fiori Horizon icon opcional que reemplaza el número de la decisión."}
+              }
+            }
+          },
+          "etiqueta_responsable": {"type": "string", "default": "Responsable"},
+          "terminos": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "required": ["termino", "definicion"],
+              "properties": {
+                "termino": {"type": "string"},
+                "definicion": {"type": "string"}
+              }
+            },
+            "description": "Máximo 12 términos y todos deben aparecer en el mazo (el linter falla con términos huérfanos)."
+          },
+          "variante": {"type": "string", "description": "matriz_capas: 'torre_capas' o 'responsabilidad'."},
+          "leyenda_usuario": {"type": "string"},
+          "leyenda_proveedor": {"type": "string"},
+          "notas": {"type": "string", "minLength": 1, "description": "Notas del orador (Escenario + Diccionario). Obligatorias."}
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "portada"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["titulo"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "portadilla_capitulo"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["capitulo"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "kpi_heroe"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["titular", "kpis"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "antes_despues"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["titular", "criterios"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "tabla"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["titular", "encabezados", "filas"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "capas"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["titular", "capas"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "origen"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["titular", "año", "nombre", "rol", "organizacion", "problema", "casos"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "maqueta"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["titular", "ventana", "menu", "paneles"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "concepto_visual"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["titular", "visual", "pasos"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "caso_financiero"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["titular", "actual", "propuesta", "inversion_inicial"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "desglose_financiero"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["titular", "desglose"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "pilares"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["titular"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "riesgos"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["titular", "tarjetas"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "tarjetas"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["titular", "tarjetas"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "repaso"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["titular", "preguntas"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "quiz"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["titular", "pregunta", "alternativas", "explicacion"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "prediccion"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["titular", "opciones", "explicacion"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "pausa"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["titular", "minutos", "acciones", "al_volver"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "mapa_progreso"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["titular", "bloques", "actual", "meta"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "codigo_paso"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["titular", "archivo", "lineas", "focos"]
+            }
+          },
+          {
+            "if": {"properties": {"tipo": {"const": "caza_error"}}, "required": ["tipo"]},
+            "then": {"required": ["titular", "archivo", "lineas", "error", "arreglo"]}
+          },
+          {
+            "if": {"properties": {"tipo": {"const": "terminal_paso"}}, "required": ["tipo"]},
+            "then": {"required": ["titular", "pasos"]}
+          },
+          {
+            "if": {"properties": {"tipo": {"const": "linea_instancias"}}, "required": ["tipo"]},
+            "then": {"required": ["titular", "carriles", "tramos"]}
+          },
+          {
+            "if": {"properties": {"tipo": {"const": "anatomia_pregunta"}}, "required": ["tipo"]},
+            "then": {"required": ["titular", "fuente", "enunciado", "pistas", "opciones", "respuesta", "por_que"]}
+          },
+          {
+            "if": {"properties": {"tipo": {"const": "completa_comando"}}, "required": ["tipo"]},
+            "then": {"required": ["titular", "lineas", "opciones", "respuesta", "por_que"]}
+          },
+          {
+            "if": {"properties": {"tipo": {"const": "matriz_permisos"}}, "required": ["tipo"]},
+            "then": {"required": ["titular", "identidades", "destinos", "celdas"]}
+          },
+          {
+            "if": {"properties": {"tipo": {"const": "ordena_pasos"}}, "required": ["tipo"]},
+            "then": {"required": ["titular", "pasos", "desorden"]}
+          },
+          {
+            "if": {"properties": {"tipo": {"const": "mito_realidad"}}, "required": ["tipo"]},
+            "then": {"required": ["titular", "frases"]}
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "flujo_eventos"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["titular", "nodos", "eventos"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "arbol_decision"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["titular", "arbol"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "hoja_de_ruta"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["titular", "fases"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "cierre"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["titular", "conclusion", "decisiones"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tipo": {"const": "glosario"}
+              },
+              "required": ["tipo"]
+            },
+            "then": {
+              "required": ["terminos"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "anexo": {"const": true}
+              },
+              "required": ["anexo"]
+            },
+            "then": {
+              "required": ["codigo", "titulo_indice"]
+            }
+          }
+        ]
+      }
+    },
+    "estructura_capitulos": {
+      "type": "array",
+      "description": "Capítulos para el modo clásico ('diapositivas').",
+      "items": {
+        "type": "object",
+        "required": ["numero", "titulo", "subtitulo"],
+        "properties": {
+          "numero": {"type": "string"},
+          "titulo": {"type": "string"},
+          "subtitulo": {"type": "string"},
+          "incluir_portadilla": {"type": "boolean", "default": true},
+          "subsecciones": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "diapositivas": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Claves de 'diapositivas' que pertenecen a este capítulo (separador automático)."
+          }
+        }
+      }
+    },
+    "diapositivas": {
+      "type": "object",
+      "description": "Modo clásico ejecutivo preestructurado (compatible con v2.1).",
+      "required": [
+        "portada",
+        "resumen_ejecutivo",
+        "arquitectura",
+        "comparativa",
+        "seguridad",
+        "finops",
+        "hoja_de_ruta",
+        "proximos_pasos"
+      ],
+      "properties": {
+        "portada": {
+          "type": "object",
+          "required": ["titulo", "subtitulo"],
+          "properties": {
+            "titulo": {"type": "string"},
+            "subtitulo": {"type": "string"},
+            "fondo": {"type": "string", "description": "Ignorado desde v3: la portada usa siempre M01_Cover_Dark (#202124)."},
+            "etiqueta": {"type": "string"}
+          }
+        },
+        "resumen_ejecutivo": {
+          "type": "object",
+          "required": ["titular_hallazgo", "tesis_central", "objetivo", "impacto", "metricas", "notas_diccionario"],
+          "properties": {
+            "titular_hallazgo": {"type": "string"},
+            "tesis_central": {"type": "string"},
+            "objetivo": {"type": "string"},
+            "impacto": {"type": "string"},
+            "metricas": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "required": ["valor", "etiqueta", "referencia_comparativa", "veredicto", "color_hex"],
+                "properties": {
+                  "valor": {"type": "string"},
+                  "etiqueta": {"type": "string"},
+                  "referencia_comparativa": {"type": "string"},
+                  "veredicto": {"type": "string"},
+                  "color_hex": {
+                    "type": "string",
+                    "enum": ["#4285F4", "#34A853", "#202124", "#1F1F1F", "#FBBC04"]
+                  }
+                }
+              }
+            },
+            "notas_diccionario": {"type": "string"}
+          }
+        },
+        "arquitectura": {
+          "type": "object",
+          "required": ["titular_hallazgo", "servicios_2026", "puntos_flujo", "micro_justificacion", "notas_diccionario"],
+          "properties": {
+            "titular_hallazgo": {"type": "string"},
+            "servicios_2026": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["servicio", "icon_type", "icon_id", "zona"],
+                "properties": {
+                  "servicio": {"type": "string"},
+                  "icon_type": {
+                    "type": "string",
+                    "enum": ["core", "category", "community", "community"],
+                    "description": "core y category = sistema 2026. legacy solo ids de catalog.json -> legacy_semantic y para el grupo completo. community solo ids de community_icons."
+                  },
+                  "icon_id": {"type": "string"},
+                  "zona": {"type": "string"},
+                  "funcion_cotidiana": {"type": "string"}
+                }
+              }
+            },
+            "puntos_flujo": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {"type": "string"}
+            },
+            "micro_justificacion": {"type": "string"},
+            "notas_diccionario": {"type": "string"},
+            "respaldos": {
+              "type": "array",
+              "items": {"type": "string"}
+            }
+          }
+        },
+        "comparativa": {
+          "type": "object",
+          "required": ["titular_hallazgo", "filas", "notas_diccionario"],
+          "properties": {
+            "titular_hallazgo": {"type": "string"},
+            "filas": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "required": ["criterio", "actual", "sap", "veredicto"],
+                "properties": {
+                  "criterio": {"type": "string"},
+                  "actual": {"type": "string"},
+                  "sap": {"type": "string"},
+                  "veredicto": {"type": "string"}
+                }
+              }
+            },
+            "notas_diccionario": {"type": "string"}
+          }
+        },
+        "seguridad": {
+          "type": "object",
+          "required": ["titular_hallazgo", "bloques", "notas_diccionario"],
+          "properties": {
+            "titular_hallazgo": {"type": "string"},
+            "bloques": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "required": ["pilar", "vinetas"],
+                "properties": {
+                  "pilar": {"type": "string"},
+                  "vinetas": {
+                    "type": "array",
+                    "maxItems": 4,
+                    "items": {"type": "string"}
+                  },
+                  "icono": {"type": "string", "description": "Id de SAP Fiori Horizon icon incluido en assets/icons/material-symbols/catalog.json (se dibuja como vector nativo)."},
+                  "icon_type": {
+                    "type": "string",
+                    "enum": ["core", "category", "community", "community"],
+                    "description": "core y category = sistema 2026. legacy solo ids de catalog.json -> legacy_semantic y para el grupo completo. community solo ids de community_icons."
+                  },
+                  "icon_id": {"type": "string"}
+                }
+              }
+            },
+            "notas_diccionario": {"type": "string"},
+            "respaldos": {
+              "type": "array",
+              "items": {"type": "string"}
+            }
+          }
+        },
+        "finops": {
+          "type": "object",
+          "required": [
+            "categorias",
+            "costo_actual",
+            "costo_sap",
+            "fecha",
+            "inversion_inicial",
+            "micro_justificacion",
+            "notas_diccionario",
+            "tipo_grafico",
+            "titular_hallazgo"
+          ],
+          "properties": {
+            "titular_hallazgo": {"type": "string"},
+            "tipo_grafico": {
+              "type": "string",
+              "enum": ["barras", "tabla"]
+            },
+            "categorias": {
+              "type": "array",
+              "items": {"type": "string"}
+            },
+            "costo_actual": {
+              "type": "array",
+              "items": {"type": "number"}
+            },
+            "costo_sap": {
+              "type": "array",
+              "items": {"type": "number"}
+            },
+            "micro_justificacion": {"type": "string"},
+            "fecha": {"type": "string"},
+            "notas_diccionario": {"type": "string"},
+            "inversion_inicial": {"type": "number"},
+            "palancas": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {"type": "string"}
+            },
+            "respaldos": {
+              "type": "array",
+              "items": {"type": "string"}
+            }
+          }
+        },
+        "hoja_de_ruta": {
+          "type": "object",
+          "required": ["titular_hallazgo", "fases", "notas_diccionario"],
+          "properties": {
+            "titular_hallazgo": {"type": "string"},
+            "fases": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "required": ["fase", "horizonte", "entregable"],
+                "properties": {
+                  "fase": {"type": "string"},
+                  "horizonte": {"type": "string"},
+                  "entregable": {"type": "string"}
+                }
+              }
+            },
+            "notas_diccionario": {"type": "string"},
+            "respaldos": {
+              "type": "array",
+              "items": {"type": "string"}
+            }
+          }
+        },
+        "alcance_y_objeciones": {
+          "type": "object",
+          "required": ["titular_hallazgo", "etapas", "objeciones"],
+          "properties": {
+            "titular_hallazgo": {"type": "string"},
+            "etapas": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {"type": "string"},
+                  {
+                    "type": "object",
+                    "required": ["estado", "titulo"],
+                    "properties": {
+                      "estado": {"type": "string"},
+                      "horizonte": {"type": "string"},
+                      "titulo": {"type": "string"},
+                      "detalle": {"type": "string"}
+                    }
+                  }
+                ]
+              }
+            },
+            "objeciones": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "required": ["pregunta_probable", "respuesta_directa"],
+                "properties": {
+                  "pregunta_probable": {"type": "string"},
+                  "respuesta_directa": {"type": "string"}
+                }
+              }
+            },
+            "titular_objeciones": {"type": "string", "maxLength": 140, "description": "Titular de acción de máximo 14 palabras. Resalta 2 o 3 palabras o cifras con [[azul]] o {{verde}}."}
+          }
+        },
+        "proximos_pasos": {
+          "type": "object",
+          "required": ["titular_hallazgo", "cierre_circular", "acciones"],
+          "properties": {
+            "titular_hallazgo": {"type": "string"},
+            "cierre_circular": {"type": "string"},
+            "acciones": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "required": ["accion", "responsable", "fecha_objetivo"],
+                "properties": {
+                  "accion": {"type": "string"},
+                  "responsable": {"type": "string"},
+                  "fecha_objetivo": {"type": "string"}
+                }
+              }
+            }
+          }
+        },
+        "anexo_qa": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["categoria", "pregunta", "veredicto", "estado", "criterio_decision"],
+            "properties": {
+              "categoria": {"type": "string"},
+              "pregunta": {"type": "string"},
+              "veredicto": {"type": "string"},
+              "estado": {
+                "type": "string",
+                "enum": ["Actual", "Descartado", "Mejora futura"]
+              },
+              "criterio_decision": {"type": "string"}
+            }
+          }
+        },
+        "agenda": {
+          "type": "object",
+          "properties": {
+            "titular": {"type": "string", "maxLength": 140, "description": "Titular de acción de máximo 14 palabras. Resalta 2 o 3 palabras o cifras con [[azul]] o {{verde}}."},
+            "notas": {"type": "string"}
+          }
+        },
+        "glosario": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "required": ["termino", "definicion"],
+            "properties": {
+              "termino": {"type": "string"},
+              "definicion": {"type": "string"}
+            }
+          },
+          "description": "Se convierte en el diccionario 'terminos' (notas al pie en la primera aparición)."
+        }
+      }
+    },
+    "capitulos_nav": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": {"type": "string"},
+      "description": "Formato anterior. Usa 'capitulos'."
+    },
+    "anexo_qa": {
+      "type": "array",
+      "description": "Respaldos Q&A o tarjetas de autoevaluación/estudio en modo modular (sin límite de cantidad).",
+      "items": {
+        "type": "object",
+        "required": ["categoria", "pregunta", "veredicto", "estado", "criterio_decision"],
+        "properties": {
+          "categoria": {"type": "string"},
+          "pregunta": {"type": "string"},
+          "veredicto": {"type": "string"},
+          "estado": {
+            "type": "string",
+            "enum": ["Actual", "Descartado", "Mejora futura", "Elegido"]
+          },
+          "criterio_decision": {"type": "string"},
+          "notas": {"type": "string"},
+          "alternativas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["estado", "titulo", "detalle"],
+              "properties": {
+                "estado": {"type": "string"},
+                "titulo": {"type": "string"},
+                "detalle": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "glosario": {
+      "type": "array",
+      "description": "Columnas opcionales del Glosario interactivo con retorno automático.",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["categoria", "terminos"],
+        "properties": {
+          "categoria": {"type": "string"},
+          "color_hex": {"type": "string"},
+          "terminos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["termino", "definicion"],
+              "properties": {
+                "termino": {"type": "string"},
+                "definicion": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "terminos": {
+      "type": "array",
+      "description": "Diccionario de siglas y conceptos en inglés. Cada término se explica una sola vez, al pie de la lámina donde aparece por primera vez (máximo 3 notas por lámina). No hay lámina ni botón de glosario. Un término que nunca aparece hace fallar el render.",
+      "items": {
+        "type": "object",
+        "required": ["termino", "definicion"],
+        "properties": {
+          "termino": {"type": "string", "description": "Usa 'A / B' para variantes (por ejemplo 'Cloud IAM / IAM')."},
+          "definicion": {"type": "string"}
+        }
+      }
+    }
+  }
+}

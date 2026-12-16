@@ -1,0 +1,235 @@
+{
+  "titulo_presentacion": "Guía Visual de Estudio: SAP BTP Solution Architect y Clean Core",
+  "modo_uso": "aprendizaje_sap",
+  "organizacion_autora": "",
+  "pie_marca": "Guía de estudio SAP BTP y Clean Core | Edición 2026",
+  "tesis_central": "¿Cómo elegir con criterio el servicio correcto de SAP BTP, aplicar Clean Core y asegurar cuentas sin memorizar catálogos dispersos?",
+  "fecha_estimacion": "Edición 2026",
+  "creditos_incluidos": true,
+  "transiciones": {"modo": "morph_y_fade", "animaciones_progresivas": true, "revelado": "clic"},
+  "capitulos": [
+    {"titulo": "Fundamentos BTP", "resumen": "Jerarquía de cuentas, modelos cloud y CLI btp", "icono": "cloud"},
+    {"titulo": "Clean Core y Build", "resumen": "Extensibilidad side-by-side, integración e IA", "icono": "s4hana"},
+    {"titulo": "Seguridad y Práctica", "resumen": "Identidad, conectividad y repasos rápidos de examen", "icono": "education"}
+  ],
+  "laminas": [
+    {
+      "tipo": "portada",
+      "etiqueta": "Guía de estudio 2026",
+      "titulo": "Dominar [[SAP BTP]] y Clean Core con criterio",
+      "subtitulo": "Jerarquía de cuentas, extensibilidad, integración, CLI btp y repasos al clic",
+      "notas": "PORTADA DE ESTUDIO SAP: demuestra modo aprendizaje (una idea por clic, terminal btp CLI y repasos interactivos)."
+    },
+    {
+      "tipo": "agenda",
+      "titular": "Tres capítulos conectan fundamentos de SAP BTP con decisiones de examen",
+      "notas": "AGENDA: mapa claro de estudio en 3 bloques."
+    },
+    {"tipo": "portadilla_capitulo", "capitulo": 1, "notas": "SEPARADOR 1: cómo se organiza SAP BTP por dentro."},
+    {
+      "tipo": "kpi_heroe",
+      "capitulo": 1,
+      "subtema": "Por qué así",
+      "titular": "Estudiar por decisiones reales acelera el dominio de [[SAP BTP]]",
+      "pregunta": "¿Cómo elegir con criterio el servicio correcto de SAP BTP y aplicar Clean Core sin memorizar listas sueltas?",
+      "kpis": [
+        {"valor": "4 niveles", "etiqueta": "Jerarquía de cuenta", "evidencia": "Global Account, Directory, Subaccount y Space", "color": "azul"},
+        {"valor": "3 entornos", "etiqueta": "Runtimes principales", "evidencia": "Cloud Foundry, Kyma y ABAP Environment", "color": "teal"},
+        {"valor": "Free Tier", "etiqueta": "Práctica sin costo inicial", "evidencia": "Planes gratuitos verificables en SAP Discovery Center", "color": "verde"}
+      ],
+      "notas": "Verificar planes gratuitos actualizados en https://discovery-center.cloud.sap/services."
+    },
+    {
+      "tipo": "tarjetas",
+      "capitulo": 1,
+      "subtema": "Jerarquía",
+      "titular": "Toda aplicación en SAP BTP vive dentro de una [[Subaccount]] con región propia",
+      "idea_clave": {"etiqueta": "Regla clave", "texto": "Los derechos (Entitlements) se asignan desde la Global Account hacia cada Subaccount."},
+      "tarjetas": [
+        {"etiqueta": "Nivel superior", "titulo": "Global Account y Directories", "detalle": "Agrupan contratos, derechos y unidades de negocio para gobernar costos.", "color_hex": "#0070F2", "icono": "org-chart"},
+        {"etiqueta": "Unidad operativa", "titulo": "Subaccount", "detalle": "Define región, hiperescalador, identidad IAS y entornos habilitados.", "color_hex": "#07838F", "icono": "cloud"},
+        {"etiqueta": "Ejecución", "titulo": "Spaces y Namespaces", "detalle": "Aíslan aplicaciones, servicios y cuotas dentro de Cloud Foundry o Kyma.", "color_hex": "#5D36FF", "icono": "widgets"}
+      ],
+      "notas": "Buena práctica de examen: separa siempre subcuentas distintas para Desarrollo, Calidad y Producción."
+    },
+    {
+      "tipo": "matriz_capas",
+      "variante": "responsabilidad",
+      "capitulo": 1,
+      "subtema": "Modelos SAP Cloud",
+      "titular": "Elegir On-Premises, Private Cloud o Public Cloud define qué opera [[SAP]]",
+      "leyenda_usuario": "Administrado por tu equipo",
+      "leyenda_proveedor": "Administrado por SAP",
+      "columnas": [
+        {"titulo": "On-Premises", "subtitulo": "SAP ECC", "capas_usuario": ["Extensiones y datos", "Upgrades ERP", "Base HANA", "Infraestructura"], "capas_proveedor": []},
+        {"titulo": "Private Cloud", "subtitulo": "RISE with SAP", "capas_usuario": ["Extensiones y datos", "Ventanas de upgrade"], "capas_proveedor": ["Base HANA", "Infraestructura"]},
+        {"titulo": "Public Cloud", "subtitulo": "GROW with SAP", "capas_usuario": ["Configuración y datos"], "capas_proveedor": ["Upgrades automáticos", "Base HANA", "Infraestructura"]},
+        {"titulo": "PaaS", "subtitulo": "SAP BTP", "capas_usuario": ["Apps Clean Core"], "capas_proveedor": ["Runtime gestionado", "Plataforma", "Infraestructura"]}
+      ],
+      "notas": "A mayor estandarización hacia la derecha, menor esfuerzo de mantenimiento operativo y mayor velocidad de innovación."
+    },
+    {
+      "tipo": "concepto_visual",
+      "capitulo": 1,
+      "subtema": "CLI btp",
+      "titular": "Tres comandos de [[btp CLI]] automatizan el gobierno de subcuentas",
+      "visual": {
+        "terminal": [
+          "$ btp login --url https://cli.btp.cloud.sap --subdomain prod-ga",
+          "$ btp list accounts/subaccount",
+          "$ btp assign accounts/entitlement --to-subaccount <id> --for-service hana-cloud --plan hana"
+        ]
+      },
+      "pasos": [
+        {"titulo": "1. Autenticación", "detalle": "btp login autentica tu sesión contra el Global Account.", "icono": "key"},
+        {"titulo": "2. Inventario", "detalle": "btp list consulta subcuentas, regiones y directorios.", "icono": "list"},
+        {"titulo": "3. Derechos", "detalle": "btp assign distribuye cuotas sin errores manuales.", "icono": "command-line-interfaces"}
+      ],
+      "hallazgo": "automatizar cuentas con btp CLI o Terraform evita desvíos entre entornos.",
+      "notas": "Comandos oficiales documentados en SAP Help Portal: btp CLI reference."
+    },
+    {
+      "tipo": "quiz",
+      "capitulo": 1,
+      "subtema": "Repaso rápido",
+      "titular": "Repaso rápido: dónde se define la región en SAP BTP",
+      "pregunta": "¿En qué nivel de la jerarquía de SAP BTP se elige el hiperescalador y la región?",
+      "alternativas": [
+        {"letra": "A", "texto": "En la Global Account al firmar el contrato."},
+        {"letra": "B", "texto": "En cada Subaccount al crearla.", "correcta": true},
+        {"letra": "C", "texto": "En cada instancia individual de servicio."},
+        {"letra": "D", "texto": "En el proveedor corporativo de identidad."}
+      ],
+      "explicacion": "Una misma Global Account puede alojar subcuentas en regiones e hiperescaladores distintos. La región se define al crear cada Subaccount.",
+      "notas": "PREGUNTA DE REPASO 1: la respuesta correcta y explicación aparecen únicamente al hacer clic."
+    },
+    {"tipo": "portadilla_capitulo", "capitulo": 2, "notas": "SEPARADOR 2: Clean Core, SAP Build, integración e inteligencia artificial."},
+    {
+      "tipo": "mapa_progreso",
+      "capitulo": 2,
+      "subtema": "Mapa del capítulo",
+      "titular": "Este capítulo recorre cuatro decisiones clave de arquitectura Clean Core",
+      "bloques": [
+        {"titulo": "Decisión", "icono": "decision"},
+        {"titulo": "SAP Build", "icono": "workflow-tasks"},
+        {"titulo": "Integración", "icono": "chain-link"},
+        {"titulo": "Business AI", "icono": "ai"}
+      ],
+      "actual": 1,
+      "meta": "decidir cuándo usar extensibilidad in-app o side-by-side en SAP BTP",
+      "notas": "Ubica visualmente al estudiante en los cuatro bloques del capítulo."
+    },
+    {
+      "tipo": "arbol_decision",
+      "capitulo": 2,
+      "subtema": "Árbol Clean Core",
+      "titular": "Tres preguntas definen si la extensión va [[in-app]] o [[side-by-side]] en SAP BTP",
+      "arbol": {
+        "pregunta": "¿Solo añade campos o lógica ligera ligada a una pantalla estándar?",
+        "si": {
+          "respuesta": "Extensión In-App",
+          "detalle": "Campos o ABAP Cloud en el ERP.",
+          "icono": "s4hana",
+          "color": "azul"
+        },
+        "no": {
+          "pregunta": "¿Requiere flujos multi-sistema o automatización visual?",
+          "si": {
+            "respuesta": "SAP Build en BTP",
+            "detalle": "Desacopla apps y procesos sin tocar el ERP.",
+            "icono": "workflow-tasks",
+            "color": "verde"
+          },
+          "no": {
+            "respuesta": "SAP CAP o ABAP Env",
+            "detalle": "Microservicios en Cloud Foundry o Kyma.",
+            "icono": "source-code",
+            "color": "teal"
+          }
+        }
+      },
+      "notas": "Árbol simplificado de SAP Application Extension Methodology."
+    },
+    {
+      "tipo": "concepto_visual",
+      "capitulo": 2,
+      "subtema": "SAP Build en acción",
+      "titular": "SAP Build Process Automation orquesta aprobaciones sin modificar [[S/4HANA]]",
+      "visual": {"imagen": "assets/photos/collected/sap-teched-build-process-automation-ui.png"},
+      "pasos": [
+        {"titulo": "Disparador por evento", "detalle": "Una orden de venta sobre el umbral inicia el flujo.", "icono": "bell"},
+        {"titulo": "Reglas y formulario", "detalle": "El aprobador revisa el pedido en una vista SAP Fiori.", "icono": "approvals"},
+        {"titulo": "Actualización por API", "detalle": "El resultado vuelve a S/4HANA usando OData liberado.", "icono": "synchronize"}
+      ],
+      "hallazgo": "el núcleo ERP permanece limpio mientras el negocio adapta sus reglas en horas.",
+      "notas": "Captura real del laboratorio SAP TechEd 2025 XP262 (Apache 2.0)."
+    },
+    {
+      "tipo": "concepto_visual",
+      "capitulo": 2,
+      "subtema": "SAP Business AI",
+      "titular": "Generative AI Hub conecta modelos fundacionales con datos [[gobernados]] de SAP",
+      "visual": {"imagen": "assets/photos/collected/sap-ac-generative-ai-architecture.png"},
+      "pasos": [
+        {"titulo": "SAP AI Core", "detalle": "Gestiona el acceso gobernado a múltiples modelos LLM.", "icono": "ai"},
+        {"titulo": "Grounding de negocio", "detalle": "SAP HANA Cloud Vector Engine aporta contexto verificado.", "icono": "database"},
+        {"titulo": "Confianza y control", "detalle": "Enmascaramiento de datos y trazabilidad por usuario.", "icono": "shield"}
+      ],
+      "hallazgo": "la IA empresarial genera valor real cuando se apoya en datos semánticos gobernados.",
+      "notas": "Diagrama oficial de SAP Architecture Center (Apache 2.0)."
+    },
+    {"tipo": "portadilla_capitulo", "capitulo": 3, "notas": "SEPARADOR 3: seguridad en SAP BTP, conectividad híbrida y cierre del estudio."},
+    {
+      "tipo": "capas",
+      "capitulo": 3,
+      "subtema": "Seguridad BTP",
+      "titular": "Cuatro servicios esenciales resuelven identidad, túnel, secretos y auditoría",
+      "capas": [
+        {"titulo": "Identity Authentication", "icon_type": "core", "icon_id": "identity-authentication", "detalle": "Autenticación SAML/OIDC y confianza hacia el IdP corporativo."},
+        {"titulo": "Cloud Connector", "icon_type": "core", "icon_id": "cloud-connector", "detalle": "Túnel saliente cifrado desde tu red local hacia SAP BTP."},
+        {"titulo": "SAP Credential Store", "icon_type": "core", "icon_id": "sap-credential-store", "detalle": "Bóveda segura para llaves, tokens y certificados."},
+        {"titulo": "SAP Audit Log Service", "icon_type": "core", "icon_id": "sap-audit-log-service", "detalle": "Evidencia auditable de accesos y cambios sensibles."}
+      ],
+      "notas": "Resumen esencial para preguntas de seguridad en el examen de SAP BTP Solution Architect."
+    },
+    {
+      "tipo": "quiz",
+      "capitulo": 3,
+      "subtema": "Repaso final",
+      "titular": "Repaso rápido: conectar SAP BTP con SAP ECC local",
+      "pregunta": "¿Qué componente permite a una app en SAP BTP consumir un servicio local sin abrir puertos entrantes?",
+      "alternativas": [
+        {"letra": "A", "texto": "Publicar el servidor ERP directamente en Internet con HTTPS."},
+        {"letra": "B", "texto": "Instalar SAP Cloud Connector con túnel inverso TLS hacia la subcuenta.", "correcta": true},
+        {"letra": "C", "texto": "Copiar toda la base de datos manualmente cada noche."},
+        {"letra": "D", "texto": "Usar únicamente SAP Analytics Cloud sin destinos."}
+      ],
+      "explicacion": "SAP Cloud Connector inicia un túnel TLS saliente desde la red local hacia SAP BTP y expone solo los recursos autorizados.",
+      "notas": "PREGUNTA DE REPASO 2: respuesta oculta al clic."
+    },
+    {
+      "tipo": "cierre",
+      "capitulo": 3,
+      "subtema": "Ruta práctica",
+      "titular": "Tres pasos consolidan tu dominio de SAP BTP y Clean Core esta semana",
+      "conclusion": "Dominar SAP BTP exige decidir por arquitectura: jerarquía limpia en [[Subaccounts]], extensiones [[Clean Core]] y seguridad con Cloud Connector e IAS.",
+      "decisiones": [
+        {"decision": "Configurar SAP BTP Free Tier y probar btp CLI", "responsable": "Práctica guiada", "semana": "Semana 1"},
+        {"decision": "Construir un flujo en SAP Build Process Automation", "responsable": "Laboratorio Clean Core", "semana": "Semana 2"},
+        {"decision": "Completar el simulacro en SAP Learning", "responsable": "Evaluación oficial", "semana": "Semana 3"}
+      ],
+      "notas": "CIERRE DE ESTUDIO: conecta la pregunta inicial con los tres laboratorios prácticos en learning.sap.com y developers.sap.com."
+    }
+  ],
+  "terminos": [
+    {"termino": "ABAP", "definicion": "Lenguaje empresarial de SAP para lógica y extensiones ERP."},
+    {"termino": "SAP BTP", "definicion": "Plataforma cloud de SAP para extensión, datos, integración e IA."},
+    {"termino": "Clean Core", "definicion": "Mantener el núcleo ERP estándar y extender fuera en SAP BTP."},
+    {"termino": "IAS", "definicion": "Identity Authentication para autenticación única SAML/OIDC."},
+    {"termino": "SAP CAP", "definicion": "Marco estándar de SAP para servicios Node.js y Java."},
+    {"termino": "OData", "definicion": "Protocolo REST estándar para APIs liberadas de SAP."},
+    {"termino": "LLM", "definicion": "Modelo de lenguaje grande usado en IA generativa."},
+    {"termino": "IdP", "definicion": "Proveedor corporativo de identidades y directorio."},
+    {"termino": "TLS", "definicion": "Cifrado seguro de transporte para túneles de red."}
+  ]
+}

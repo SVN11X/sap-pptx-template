@@ -1,0 +1,326 @@
+{
+  "schema_version": "2.0.0",
+  "brand_kit_name": "SAP Horizon Executive 2026 (Comunitario)",
+  "language": "es",
+  "disclaimer": "Plantilla comunitaria independiente. Coloca siempre tu marca primero; no impliques respaldo oficial ni modifiques logotipos de SAP SE.",
+  "powerpoint_theme_colors": {
+    "lt1": {"slot": "Fondo claro 1", "name": "Blanco puro", "hex": "#FFFFFF", "usage": "Fondo principal de slides de contenido (bg.primary)"},
+    "dk1": {"slot": "Texto oscuro 1", "name": "SAP Fiori Grey 9", "hex": "#223548", "usage": "Títulos y texto principal en Light Mode (nunca #000000 puro)"},
+    "lt2": {"slot": "Fondo claro 2", "name": "SAP Fiori Grey 1", "hex": "#F5F6F7", "usage": "Superficie de paneles secundarios, rails laterales y tarjetas sutiles"},
+    "dk2": {"slot": "Texto oscuro 2", "name": "SAP Fiori Grey 7", "hex": "#475E75", "usage": "Subtítulos y descripciones de apoyo (contraste AA+)"},
+    "accent1": {"slot": "Acento 1 (Primario)", "name": "SAP Blue 7 Horizon", "hex": "#0070F2", "usage": "Color principal de marca, KPIs protagonistas y acentos activos"},
+    "accent2": {"slot": "Acento 2 (Éxito / Positivo)", "name": "SAP Positive Green", "hex": "#30914C", "usage": "Ahorro, métricas positivas y serie positiva en gráficos"},
+    "accent3": {"slot": "Acento 3 (Alerta / Crítico)", "name": "SAP Critical Mango", "hex": "#E26300", "usage": "Alertas en gráficos (en texto sobre #FFF3B8 usar #A93E00)"},
+    "accent4": {"slot": "Acento 4 (Negativo / Riesgo)", "name": "SAP Negative Red", "hex": "#AA0808", "usage": "Riesgo alto sobre #FFD5EA y alertas críticas"},
+    "accent5": {"slot": "Acento 5 (IA / Joule)", "name": "SAP Indigo 8 Joule", "hex": "#470CED", "usage": "Acento reservado únicamente para SAP Business AI, Joule y agentes"},
+    "accent6": {"slot": "Acento 6 (Datos / Teal)", "name": "SAP Teal 8 Horizon", "hex": "#046C7A", "usage": "Sostenibilidad, flujo de datos e integración secundaria"},
+    "hlink": {"slot": "Hipervínculo", "name": "SAP Blue 8 Hover Dark", "hex": "#0057D2", "usage": "Títulos destacados, enlaces y acentos fuertes"},
+    "folHlink": {"slot": "Hipervínculo visitado", "name": "SAP Fiori Grey 6", "hex": "#5B738B", "usage": "Metadatos, breadcrumbs, numeración y enlaces visitados"}
+  },
+  "diagram_zones": {
+    "sap_btp_l0": {"name": "Área SAP / SAP BTP (L0)", "hex": "#EBF8FF", "border_hex": "#0070F2"},
+    "sap_btp_l1": {"name": "Subcuenta / Runtime SAP BTP (L1)", "hex": "#FFFFFF", "border_hex": "#1B90FF"},
+    "non_sap": {"name": "Sistemas no-SAP / On-Premises / Hiperescalador", "hex": "#F5F6F7", "border_hex": "#475E75"},
+    "ai_joule": {"name": "SAP Business AI / Joule / AI Core", "hex": "#F1ECFF", "border_hex": "#5D36FF"},
+    "data_analytics": {"name": "SAP Datasphere / Business Data Cloud / SAC", "hex": "#DAFDF5", "border_hex": "#07838F"},
+    "security_trust": {"name": "Identidad, Confianza y Seguridad (IAS / Trust)", "hex": "#FFF0FA", "border_hex": "#CC00DC"},
+    "positive_zone": {"name": "Zona Clean Core / Validado / Autenticación", "hex": "#F5FAE5", "border_hex": "#188918"},
+    "critical_zone": {"name": "Atención / Remediación / Migración", "hex": "#FFF8D6", "border_hex": "#C35500"},
+    "negative_zone": {"name": "Riesgo / Bloqueo / Código Z crítico", "hex": "#FFEAF4", "border_hex": "#D20A0A"}
+  },
+  "diagram_connectors": {
+    "primary": {"hex": "#0070F2", "width_pt": 2.0, "style": "solid", "usage": "Flujo principal de negocio, APIs OData/REST o datos"},
+    "secondary": {"hex": "#475E75", "width_pt": 1.5, "style": "solid", "usage": "Dependencia secundaria, sistema legado o firewall"},
+    "optional": {"hex": "#475E75", "width_pt": 1.5, "style": "dashed", "usage": "Flujo opcional, asíncrono o eventos Event Mesh"},
+    "auth": {"hex": "#188918", "width_pt": 2.0, "style": "solid", "usage": "Flujo de autenticación (estándar SAP BTP Solution Diagrams)"},
+    "authz": {"hex": "#5D36FF", "width_pt": 2.0, "style": "solid", "usage": "Flujo de autorización y roles (estándar SAP BTP)"},
+    "trust": {"hex": "#CC00DC", "width_pt": 2.0, "style": "solid", "usage": "Confianza mutua SAML/OIDC o Cloud Connector"},
+    "failure": {"hex": "#D20A0A", "width_pt": 2.0, "style": "solid", "usage": "Tráfico bloqueado o ruta de fallo"}
+  },
+  "typography": {
+    "cover_title": {
+      "family": "72 Brand",
+      "weights": ["Medium", "Bold"],
+      "size_pt": "44-52"
+    },
+    "primary_titles": {
+      "family": "72 Brand",
+      "weights": ["Medium"],
+      "size_pt": "26-30"
+    },
+    "card_titles": {
+      "family": "72",
+      "weights": ["Semibold"],
+      "size_pt": "15-18"
+    },
+    "secondary_body": {
+      "family": "72",
+      "weights": ["Regular"],
+      "size_pt": "13-14"
+    },
+    "labels_pills": {
+      "family": "72",
+      "weights": ["Semibold"],
+      "size_pt": "10-11"
+    },
+    "footer_reference": {
+      "family": "72",
+      "weights": ["Regular"],
+      "size_pt": "9-10"
+    },
+    "monospace_code": {
+      "family": "72 Mono",
+      "weights": ["Regular", "Bold"],
+      "size_pt": "12-14"
+    },
+    "web_fallback": ["72", "Aptos", "Segoe UI", "Arial"],
+    "code_fallback": ["Consolas", "Cascadia Mono"],
+    "fallback_family": "72"
+  },
+  "visual_audit_rules": {
+    "projected_readability": "Cuerpo de 13 a 14 pt (nunca menos de 12 pt en contenido principal), titular de acción de 26 a 30 pt, etiquetas de 10 a 11 pt y pie de 9 a 10 pt en #475E75.",
+    "contrast": "WCAG 2.1 AA: 4.5:1 para texto normal y 3:1 para texto grande (>= 18 pt o >= 14 pt en negrita). #002A86 (Deep Cobalt), #0057D2, #256F3A, #B44F00 y #AA0808 cumplen AA sobre blanco y fondos Sky #EBF8FF. Nunca #89D1FF sobre fondo blanco.",
+    "navigation_minimalism": "Encabezado editorial limpio (Capítulo | Subtema en 10 pt Slate sin barra superior bicolor ni ícono recargado), enlaces discretos a respaldos y pie mínimo con número de lámina. Sin píldoras recargadas ni glosario al pie (las definiciones viven en Notas del orador).",
+    "language_convention": "Título principal siempre en español claro; nombre oficial del producto o servicio SAP en inglés en subtítulo o cuerpo.",
+    "icon_consistency": "Un solo estilo de icono por grupo de tarjetas: iconos circulares oficiales SAP BTP (core/ y category/) para servicios SAP, o community/ para nodos de hiperescalador sin mezclar estilos en la misma zona.",
+    "one_topic_per_slide": "Un tema por lámina; priorizar arquitectura SAP BTP L0/L1, divisiones 50/50 con patrón matricial de yunques en Deep Cobalt #002A86, paneles de transformación lado a lado con chevrón y cápsulas ejecutivas."
+  },
+  "logo_rules": [
+    "Si la presentación incluye tu marca y SAP, coloca tu logotipo primero y el de SAP después, con el mismo peso visual y sin símbolos divisores (+ o |) entre ellos.",
+    "Usa el logotipo SAP azul únicamente sobre fondo blanco puro (#FFFFFF) o claro (#F5F6F7); sobre fondos Deep Cobalt (#002A86) utiliza exclusivamente la versión invertida blanca (sap-logo-white).",
+    "No alteres proporciones, no cambies colores, no apliques sombras paralelas y no presentes material propio como publicación oficial de SAP SE."
+  ],
+  "voice_rules": {
+    "source": "SAP Fiori Design Guidelines + Assertion-Evidence",
+    "personality": "Directa, ejecutiva pero cercana, rigurosa en arquitectura, útil y enfocada en resultados medibles de negocio.",
+    "avoid": [
+      "Titulares genéricos ('Arquitectura', 'Análisis', 'Costos', 'Resultados')",
+      "Palabras vacías de marketing (seamless, revolucionario, game-changer)",
+      "Jerga innecesaria y metáforas culturales",
+      "Signos de exclamación",
+      "Frases condescendientes como 'es muy fácil' o 'simplemente haz clic'",
+      "Repetir 'por favor' en instrucciones técnicas",
+      "Tablas densas o códigos de transacción crudos amontonados en la lámina",
+      "Signo '~' para aproximaciones (usar siempre números exactos: \"5 lecciones\" en lugar de \"~5 lecciones\")"
+    ],
+    "official_hierarchy": ["Global Account", "Directory", "Subaccount", "Space / Namespace", "Instance / Application"]
+  },
+  "narrative_rules": {
+    "five_second_rule": "Cada lámina debe decodificarse visualmente en menos de 5 segundos con alto espacio en blanco.",
+    "assertion_evidence_titles": "Todo titular declara una conclusión o beneficio accionable; leer solo los titulares cuenta el 100% del argumento.",
+    "max_anchor_numbers_per_slide": 3,
+    "data_to_impact": "Emparejar siempre cada cifra con su referencia comparativa (Antes vs. Después / Meta vs. Real) y un veredicto claro.",
+    "stage_vs_dictionary": "Lo visible va al escenario (lámina); bloques CPEA/BTPEA, supuestos, fórmulas, códigos FUE y tablas extensas van únicamente a Notas del orador.",
+    "circular_closing": "Enunciar una pregunta o tesis central en el primer tercio y responderla directamente en la lámina de cierre.",
+    "micro_aids": ["Micro-justificación editorial de 1 línea", "Definiciones de siglas en Notas del orador (nunca al pie de la lámina)"],
+    "qa_appendix_rules": [
+      "Índice temático con panel lateral Deep Cobalt y motivo Q&A en yunque SAP",
+      "Enlaces explícitos '◂ Índice Q&A' y '◂ Cierre' en cada respaldo",
+      "Tarjetas Ejecutivas autocontenidas"
+    ],
+    "flexible_slide_count": "Las 24 láminas de plantilla-sap-2026.pptx (12 masters M01 a M12) son ejemplos modulares reutilizables, NO una regla estricta ni un límite máximo. Adapta libremente la extensión (6 a 50+ láminas) agregando o quitando capítulos, láminas y respaldos R1..Rn.",
+    "supported_use_cases": [
+      "Aprendizaje, estudio y certificación SAP (SAP BTP Solution Architect, Clean Core, S/4HANA)",
+      "Propuestas ejecutivas RISE with SAP, GROW with SAP y casos TCO/FinOps",
+      "Arquitecturas técnicas SAP BTP, integración y migraciones",
+      "Workshops SAP AppHaus, capacitación interna y temas definidos por el usuario"
+    ]
+  },
+  "note_steering": [
+    {
+      "slide": 1,
+      "title": "Portada dividida 50/50",
+      "instruction": "Incluir siempre al inicio con M01_Cover_Dark (mitad izquierda blanca con tu marca y título 72 Brand, mitad derecha Deep Cobalt #002A86 con patrón matricial de yunques SAP 2026). Título de máximo 2-3 líneas orientado al resultado de negocio y subtítulo de 1 línea."
+    },
+    {
+      "slide": 2,
+      "title": "Gancho inmediato y Tesis central",
+      "instruction": "Titular Assertion-Evidence. Mostrar impacto antes que teoría, banner SAP Horizon Sky con la Pregunta/Tesis central y máximo 3 números ancla comparados con filetes superiores y divisores limpios."
+    },
+    {
+      "slide": 3,
+      "title": "Arquitectura de referencia SAP BTP (L0 / L1)",
+      "instruction": "Titular como conclusión. Marco L0 SAP BTP (#EBF8FF con pestaña Deep Cobalt) conteniendo máximo 3 zonas L1 blancas con encabezado sólido azul, iconos oficiales SAP BTP, flechas izquierda a derecha y franja Teal inferior."
+    },
+    {
+      "slide": 4,
+      "title": "Transformación lado a lado (Actual vs. SAP)",
+      "instruction": "Titular como conclusión. Comparativa izquierda a derecha (Situación actual en gris neutro -> chevrón Deep Cobalt -> Propuesta SAP en Sky #EBF8FF) con máximo 4 criterios y delta visible."
+    },
+    {
+      "slide": 5,
+      "title": "Seguridad y Gobierno en capas escalonadas",
+      "instruction": "Titular como conclusión. Organizar en 4 capas escalonadas en degradado Deep Cobalt a Teal con bloques numerados 01..04 y panel de detalle a la derecha."
+    },
+    {
+      "slide": 6,
+      "title": "Costos, TCO y FinOps",
+      "instruction": "Titular declarando ahorro y retorno. Gráfico de barras sobrio en Slate vs. Deep Cobalt/Blue y tarjeta ejecutiva Sky a la derecha con encabezado Deep Cobalt de ahorro mensual, inversión inicial, payback y 3 palancas."
+    },
+    {
+      "slide": 7,
+      "title": "Hoja de ruta con barra superior de fases",
+      "instruction": "Titular como conclusión. Cinta horizontal superior con 4 bloques de fase numerados (01..04) en Deep Cobalt, Blue, Teal y Green, con tarjetas de entregables alineadas debajo."
+    },
+    {
+      "slide": 8,
+      "title": "Cierre circular y Cápsulas de decisión",
+      "instruction": "Incluir siempre al final. Encabezado Deep Cobalt #002A86 respondiendo directamente la Tesis central y 3 cápsulas horizontales SAP con medallón numerado a la izquierda, responsable y semana objetivo."
+    }
+  ],
+  "executive_design_system": {
+    "name": "SAP Horizon Executive 2026",
+    "version": "2.0.0",
+    "visual_grammar": {
+      "signature_motif": "SAP Anvil minimalista (trapezoide con corte diagonal a 45 grados) a gran escala con un único plano tonal y arista de acento, sin tramas repetitivas ni ruido geométrico.",
+      "cover_pattern": "Composición asimétrica 8+4 sobre fondo completo Deep Cobalt #002A86: bloque editorial izquierdo en blanco puro + único yunque geométrico SAP minimalista a la derecha.",
+      "section_divider_pattern": "Separador escalable (solo número y sección actual, soporta 01..99) unificado en gama oficial SAP Blue / Navy Horizon (#002A86, #0040B0, #0057D2, #0070F2, #4DB1FF, #D1EFFF), con variante opcional theme='ai' en Índigo (#470CED) reservada para capítulos de IA/Joule y modo oscuro opcional.",
+      "header_chrome": "Etiqueta editorial limpia (Capítulo | Subtema en 10 pt Slate) sin franja superior bicolor ni líneas divisorias innecesarias."
+    },
+    "canvas": {
+      "format": "16:9 widescreen",
+      "width_in": 13.333,
+      "height_in": 7.5,
+      "margins_in": {"left": 0.70, "right": 0.70, "top": 0.44, "bottom": 0.44},
+      "grid": {"columns": 12, "gutter_in": 0.20, "col_w_in": 0.811},
+      "min_whitespace_ratio": {"content": 0.35, "cover_and_section": 0.50}
+    },
+    "palette": {
+      "bg_content": "#FFFFFF",
+      "bg_cover": "#002A86",
+      "bg_architecture": "#F5F6F7",
+      "bg_current_state": "#EAECEE",
+      "bg_tertiary": "#EAECEE",
+      "bg_brand_tint": "#D1EFFF",
+      "bg_ai_tint": "#E2D8FF",
+      "dark_brand_navy": "#002A86",
+      "dark_bg_base": "#161C21",
+      "dark_bg_elevated": "#242D37",
+      "cobalt": "#002A86",
+      "cobalt_panel": "#0040B0",
+      "cobalt_mid": "#0040B0",
+      "brand_hover_dark": "#0057D2",
+      "brand_deep": "#0040B0",
+      "brand_sky": "#4DB1FF",
+      "brand_soft": "#A6E0FF",
+      "anvil_tint_light": "#D1EFFF",
+      "electric": "#4DB1FF",
+      "sky_tint": "#D1EFFF",
+      "sky_light": "#D1EFFF",
+      "violet_tint": "#E2D8FF",
+      "teal_tint": "#C2FCEE",
+      "deep_teal": "#046C7A",
+      "deep_indigo": "#2C13AD",
+      "deep_green": "#256F3A",
+      "border": "#D5DADD",
+      "border_neutral": "#D5DADD",
+      "border_strong": "#5B738B",
+      "text_primary": "#223548",
+      "text_secondary": "#475E75",
+      "text_tertiary": "#5B738B",
+      "text_muted": "#8396A8",
+      "text_inverse": "#FFFFFF",
+      "text_on_dark_muted": "#D5DADD",
+      "text_on_dark_subtle": "#A6E0FF",
+      "blue": "#0070F2",
+      "green": "#188918",
+      "yellow": "#E26300",
+      "red": "#AA0808",
+      "indigo": "#470CED",
+      "indigo_light": "#D3B6FF",
+      "teal": "#046C7A",
+      "blue_light": "#4DB1FF",
+      "green_light": "#EBF5CB",
+      "pink": "#DF1278",
+      "text_blue": "#0057D2",
+      "text_green": "#188918",
+      "text_amber": "#A93E00",
+      "text_red": "#AA0808",
+      "text_neutral": "#354A5F",
+      "muted_badge": "#758CA4",
+      "sem_pos_fg": "#256F3A",
+      "sem_pos_bg": "#EBF5CB",
+      "sem_neg_fg": "#AA0808",
+      "sem_neg_bg": "#FFD5EA",
+      "sem_crit_fg": "#A93E00",
+      "sem_crit_bg": "#FFF3B8",
+      "sem_info_fg": "#0057D2",
+      "sem_info_bg": "#D1EFFF",
+      "sem_neu_fg": "#354A5F",
+      "sem_neu_bg": "#EAECEE",
+      "chart_saving": "#30914C",
+      "chart_baseline": "#758CA4",
+      "chart_alert": "#E26300",
+      "chart_negative": "#F53232",
+      "chart_proposal": "#0070F2"
+    },
+    "chart_qualitative": ["#3278BE", "#C87B00", "#75980B", "#DF1278", "#8B47D7", "#049F9A"],
+    "semantic_pairs": {
+      "positive": {"fg": "#256F3A", "bg": "#EBF5CB"},
+      "negative": {"fg": "#AA0808", "bg": "#FFD5EA"},
+      "critical": {"fg": "#A93E00", "bg": "#FFF3B8"},
+      "info": {"fg": "#0057D2", "bg": "#D1EFFF"},
+      "neutral": {"fg": "#354A5F", "bg": "#EAECEE"}
+    },
+    "contrast_policy": "WCAG 2.1 AA/AAA estricto: prohibido usar tonos medios (#4DB1FF, #A6E0FF) como fondo de lectura. Sobre claro (#FFFFFF/#F5F6F7) texto #223548/#475E75 y acento #0057D2 (nada más claro que #5B738B). Sobre oscuro (#002A86/#0057D2/#470CED/#046C7A) solo #FFFFFF y #D1EFFF/#EAECEE. Inline bolding (**negrita**) en #223548 y [[acento]] en Bold #0057D2.",
+    "gradients": {
+      "grad.sap.blue": {
+        "stops": ["#002A86", "#0057D2", "#0070F2"],
+        "angle_deg": 90,
+        "usage": "Barras financieras destacadas, encabezados SAP y capas activas"
+      },
+      "grad.sap.border": {
+        "stops": ["#002A86", "#0070F2"],
+        "angle_deg": 0,
+        "usage": "Bordes de 1.75 a 2 pt en tarjetas destacadas"
+      },
+      "grad.sap.prism": {
+        "stops": ["#002A86", "#0070F2", "#1B90FF"],
+        "angle_deg": 315,
+        "usage": "Acentos geométricos SAP Horizon Deep Cobalt a Electric Blue"
+      }
+    },
+    "typography": {
+      "primary": "72 Brand",
+      "primary_license": "Apache License 2.0 (assets/fonts/sap-72-brand/LICENSE-APACHE-2.0.txt)",
+      "fallback": "72",
+      "mono": "72 Mono",
+      "windows_family_names": {"regular": "72", "medium": "72 Brand Medium", "semibold": "72 Semibold", "bold": "72"},
+      "scale": {
+        "display.cover": {"size_pt": 48, "range_pt": "44-52", "weight": "Medium", "max_lines": 3},
+        "display.section": {"size_pt": 48, "range_pt": "44-52", "weight": "Medium", "max_words": 4},
+        "title.action": {"size_pt": 27, "range_pt": "25-29", "weight": "Medium", "max_words": 14, "max_emphasis": 3},
+        "kpi.hero": {"size_pt": 68, "range_pt": "56-76", "weight": "Medium"},
+        "title.card": {"size_pt": 16, "range_pt": "15-18", "weight": "Semibold"},
+        "body.default": {"size_pt": 14, "range_pt": "13-14", "weight": "Regular", "min_pt": 12},
+        "label.pill": {"size_pt": 10.5, "range_pt": "10-11", "weight": "Semibold"},
+        "meta.footer": {"size_pt": 9.5, "range_pt": "9-10", "weight": "Regular", "color": "#475E75"}
+      }
+    },
+    "density_limits": {"title_words": 14, "body_words_main": 65, "body_words_backup": 85, "body_words_quiz": 130, "cards_per_row": 4, "footnote_terms_per_slide": 3},
+    "layouts": [
+      "M01_Cover_Dark",
+      "M02_Section_Break",
+      "M03_Executive_KPI_Hero",
+      "M04_Agenda_Pills",
+      "M05_Architecture_Flow",
+      "M06_Before_After_Split",
+      "M07_Layered_Stack_Detail",
+      "M08_Financial_Chart",
+      "M09_Phased_Pillars",
+      "M10_Risk_Cards_Grid",
+      "M11_Timeline_Roadmap",
+      "M12_Decision_Closure"
+    ],
+    "chapter_colors": {
+      "order": ["blue"],
+      "default_theme": "blue",
+      "optional_themes": {"ai": "#470CED"},
+      "fills": {"blue": "#002A86", "ai": "#470CED"},
+      "deep_fills": {"blue": "#002A86", "ai": "#1C0C6E"},
+      "accent_text": {"blue": "#0057D2", "ai": "#470CED"},
+      "text_on_fill": {"blue": "#FFFFFF", "ai": "#FFFFFF"},
+      "usage": "Separadores y numeración de capítulos unificados en gama SAP Blue / Navy Horizon (#002A86..#D1EFFF, número de breadcrumb en #0057D2). Tema Índigo (#470CED) reservado únicamente para capítulos con theme='ai' (IA/Joule)."
+    }
+  }
+}

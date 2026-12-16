@@ -1,0 +1,37 @@
+# Identity of this repository for the standard.
+# After editing, run: python .standards/scripts/standard.py agents .
+standard: SVN11X/standards@v1
+owner: SVN11X
+name: sap-pptx-template
+profile: software
+setup: done
+license: MIT
+content_language: es
+github:
+  description: SAP Horizon Executive PowerPoint template, Brand Kit, JSON-to-PPTX compiler, UX linter, and MCP server in Spanish.
+  homepage: ''
+  topics:
+  - software
+  - sap
+  - sap-btp
+  - powerpoint
+  - brand-kit
+  - python
+options:
+  kind: cli
+  architecture: simple
+  layout: single
+  language: python
+parts: {}
+part_options: {}
+extra_folders:
+  ai: JSON presentation schema, validated SAP example specs, and AI prompts for Copilot, Claude, and Gemini.
+  assets: Official SAP 72/72 Brand/72 Mono static fonts, SAP BTP service icons, SAP Fiori Horizon UI SVGs, logos, and curated visuals.
+  brand-kit: SAP Horizon Executive design tokens, brand guidelines, PDF manual, Copilot Skills, and ready-to-upload Copilot folders.
+  mcp: Stdio Model Context Protocol server exposing SAP icon catalogs, brand tokens, and example decks.
+  templates: Compiled PowerPoint master templates (.pptx and .potx) built from ai/ejemplo-plantilla-ejecutiva.json.
+skills:
+- repo-improve
+- code-review
+- tool-radar
+- antislop-code
