@@ -8,7 +8,7 @@ setup: done
 license: MIT
 content_language: es
 github:
-  description: SAP Horizon Executive PowerPoint template, Brand Kit, JSON-to-PPTX compiler, UX linter, and MCP server in Spanish.
+  description: Plantilla de PowerPoint para presentar proyectos de SAP, con diseños, iconos y letras listos para usar.
   homepage: ''
   topics:
   - software
